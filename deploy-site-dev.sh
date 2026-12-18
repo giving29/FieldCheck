@@ -2,7 +2,7 @@
 # Deploy branch refresh/all-sports-2026-12 to the DEV site only (Tenet 65). Never --prod.
 # Run from ~/Desktop/fieldcheck-proxy:   bash deploy-site-dev.sh
 set -euo pipefail
-BRANCH="refresh/all-sports-2026-12"
+BRANCH="${BRANCH:-tweak/home-text}"
 SITE="03408b50-33ef-4e80-b08f-a648c42eb2b4"
 DEV="https://fieldcheck-dev--fieldcheck-app.netlify.app"
 
