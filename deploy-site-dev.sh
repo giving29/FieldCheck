@@ -28,6 +28,6 @@ HOME_T=$(curl -s "$DEV/" | grep -o '<title>[^<]*' | head -1)
 for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md /.dev.vars; do
   B=$(curl -s "$DEV$p" | head -c 4000 || true); T=$(printf "%s" "$B" | grep -o '<title>[^<]*' | head -1)
   if [ -z "$B" ] || [ "$T" = "$HOME_T" ]; then echo "ok   private $p (not served)"; else echo "FAIL exposed $p"; FAIL=1; fi; done
-grep -q "crew of AI agents" <(curl -s "$DEV/") && echo "ok   home has the Agents section" || { echo "FAIL home missing Agents"; FAIL=1; }
+grep -q "crew of agents" <(curl -s "$DEV/") && echo "ok   home mentions the agents" || { echo "FAIL home missing agents line"; FAIL=1; }
 curl -s "$DEV/home-legacy" | grep -q "<title>" && echo "ok   /home-legacy (old home, one URL away)"
 [ $FAIL -eq 0 ] && echo "GATE PASSED. Review $DEV, then promote to prod only when you say so." || { echo "GATE FAILED. Do not promote."; exit 1; }
