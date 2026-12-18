@@ -22,7 +22,10 @@ for r in /verdict /players /coaches /franchises /methodology /login /lovb /lovb-
   T=$(curl -s "$DEV$r" | grep -o '<title>[^<]*' | head -1)
   if [ "$T" = "$HOME_T" ] || [ -z "$T" ]; then echo "FAIL $r"; FAIL=1; else echo "ok   $r  ${T#<title>}"; fi
 done
-for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md; do C=$(curl -s -o /dev/null -w "%{http_code}" "$DEV$p"); [ "$C" = "200" ] && { echo "FAIL exposed $p"; FAIL=1; } || echo "ok   private $p ($C)"; done
+HOME_T=$(curl -s "$DEV/" | grep -o '<title>[^<]*' | head -1)
+for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md /.dev.vars; do
+  B=$(curl -s "$DEV$p" | head -c 4000); T=$(printf "%s" "$B" | grep -o '<title>[^<]*' | head -1)
+  if [ -z "$B" ] || [ "$T" = "$HOME_T" ]; then echo "ok   private $p (not served)"; else echo "FAIL exposed $p"; FAIL=1; fi; done
 grep -q "crew of AI agents" <(curl -s "$DEV/") && echo "ok   home has the Agents section" || { echo "FAIL home missing Agents"; FAIL=1; }
 curl -s "$DEV/home-legacy" | grep -q "<title>" && echo "ok   /home-legacy (old home, one URL away)"
 [ $FAIL -eq 0 ] && echo "GATE PASSED. Review $DEV, then promote to prod only when you say so." || { echo "GATE FAILED. Do not promote."; exit 1; }
