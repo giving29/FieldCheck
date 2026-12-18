@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FieldCheck IQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: a scout's notebook from the future: calm, exact, a little reverent about greatness.
+   IDEA: every athlete has a shape, drawn against the greatest who ever played their sport.
+   PICTURE: an 8-facet polygon inside a dashed GOAT outline, live, on an athlete card.
+   COLOUR+TYPE: ink #0A0908, gold #D4A24C, cream #F4EFE4; Cormorant Garamond display, Inter body, JetBrains Mono numbers.
+   LAYOUT: one scroll story with a sticky section bar; the sport switch changes everything at once. */
+:root{color-scheme:dark;--ink:#0A0908;--ink2:#121110;--ink3:#1A1815;--line:#2A2620;--gold:#D4A24C;--gold2:#8A6A33;--cream:#F4EFE4;--muted:#A39A8A;--faint:#6E665A;--up:#7FB685;--down:#D9735B;
+--display:"Cormorant Garamond",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:var(--gold)}
+.in{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+.k{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,7vw,88px);line-height:.98;margin:14px 0 18px;letter-spacing:-.01em;text-wrap:balance}
+h1 em,h2 em{color:var(--gold)}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.6vw,56px);line-height:1.02;margin:10px 0 14px;text-wrap:balance}
+h3{margin:0;font-size:17px;font-weight:600}
+.lede{color:#CFC7B7;font-size:clamp(16px,1.5vw,19px);max-width:62ch;margin:0}
+.muted{color:var(--muted)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(10,9,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand i{width:22px;height:22px;display:inline-block}
+.brand span{color:var(--gold)}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{color:var(--cream);background:var(--ink3)}
+.sport{display:flex;gap:4px;background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.sport button{flex-shrink:0;background:none;border:0;border-radius:999px;padding:6px 10px;font-size:13px;color:var(--muted);min-height:32px;white-space:nowrap}
+.sport button[aria-pressed="true"]{background:var(--gold);color:var(--ink);font-weight:600}
+@media(min-width:0px){.nav{display:none}.topin{justify-content:space-between}}
+@media(max-width:520px){.sport{overflow-x:auto;max-width:62vw;scrollbar-width:none}.brand b{display:none}}
+/* hero */
+.hero{border-top:0;padding-top:clamp(32px,5vw,64px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#171512,#0F0E0C);border:1px solid var(--line);border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;box-shadow:inset 0 1px 0 rgba(244,239,228,.06)}
+.ath{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ath h3{font-family:var(--display);font-size:30px;font-weight:600;line-height:1}
+.ath .sub{font-size:13.5px;color:var(--muted);margin-top:6px}
+.comp{text-align:right}
+@media(max-width:520px){.comp{text-align:left;width:100%}}
+.comp b{display:block;font-family:var(--mono);font-size:clamp(44px,6vw,60px);font-weight:500;line-height:.9;color:var(--gold)}
+.comp span{font-size:12.5px;color:var(--muted)}
+.band{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:4px 10px}
+.radar{width:100%;max-width:470px;display:block;margin:6px auto 0}
+.facets{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:6px}
+@media(max-width:420px){.facets{grid-template-columns:1fr}}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13.5px}
+.fr .t{height:5px;background:var(--ink3);border-radius:3px;overflow:hidden;grid-column:1/-1;margin-top:-2px}
+.fr .t i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .5s}
+.fr .v{text-align:right;font-family:var(--mono);font-size:12.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:16px;height:2px;vertical-align:middle;margin-right:6px;background:var(--gold)}
+.legend i.d{background:none;border-top:2px dashed var(--muted);height:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:700px){.three{grid-template-columns:1fr}}
+.three div{border-left:2px solid var(--gold2);padding:2px 0 2px 12px}
+.three b{display:block;font-family:var(--display);font-size:22px;font-weight:600}
+.three span{color:var(--muted);font-size:14px}
+/* two-col */
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:30px}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.slider{width:100%;accent-color:var(--gold);height:40px}
+.seasons{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--muted);gap:4px}
+.seasons span{cursor:pointer;padding:4px 2px;text-align:center;flex:1}
+.seasons span.on{color:var(--gold)}
+.notes{display:grid;gap:10px;margin-top:16px}
+.note{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.note b{font-family:var(--mono);font-weight:500;font-size:12.5px;margin-right:6px}
+.up{color:var(--up)}.down{color:var(--down)}
+.trend{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:16px}
+.trend div{flex:1;background:var(--ink3);border-radius:6px 6px 2px 2px;position:relative;transition:height .4s,background .3s}
+.trend div.on{background:var(--gold)}
+.trend div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted)}
+/* clips */
+.clips{display:grid;gap:10px}
+.clip{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left;width:100%;color:inherit}
+.clip[aria-pressed="true"]{border-color:var(--gold)}
+@media(max-width:520px){.clip{grid-template-columns:84px minmax(0,1fr)}.clip .g{grid-column:2}}
+.thumb{aspect-ratio:16/10;border-radius:10px;background:radial-gradient(circle at 30% 40%,#2b261e,#0d0c0a 70%);position:relative;overflow:hidden}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb em{position:absolute;right:6px;bottom:4px;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--cream);background:rgba(0,0,0,.6);padding:1px 5px;border-radius:4px}
+.clip h4{margin:0;font-size:15px;font-weight:600}
+.clip p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:#CFC7B7}
+.g{text-align:right}
+.g b{display:block;font-family:var(--mono);font-size:24px;color:var(--gold);font-weight:500}
+.g span{font-size:11.5px;color:var(--muted)}
+.delta{font-family:var(--mono);font-size:13px;margin-top:10px;min-height:1.4em}
+.top100{display:grid;gap:0;margin-top:8px}
+.t1{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.t1 .r{font-family:var(--mono);color:var(--gold)}
+.badge{margin-top:16px;display:flex;justify-content:center}
+.badge svg{width:100%;max-width:360px;height:auto}
+.btn{background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px}
+.btn.line{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn.line:hover{border-color:var(--gold)}
+/* scale */
+.scale{margin-top:34px;position:relative;padding-bottom:6px}
+.sbar{height:14px;border-radius:999px;background:linear-gradient(90deg,#2a2620 0%,#4a3f2c 40%,#8A6A33 62%,#D4A24C 82%,#F4D58A 100%)}
+.ticks{position:relative;height:120px}
+.tk{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;text-align:center;width:120px}
+.tk::before{content:"";width:1px;height:16px;background:var(--muted);margin-bottom:6px}
+.tk b{font-family:var(--mono);font-size:13px;color:var(--gold)}
+.tk span{font-size:12.5px;color:#CFC7B7;line-height:1.3}
+@media(max-width:700px){.ticks{height:auto;display:grid;gap:8px;margin-top:14px}.tk{position:static;transform:none;width:auto;grid-template-columns:52px minmax(0,1fr);text-align:left;justify-items:start;align-items:baseline}.tk::before{display:none}}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+@media(max-width:900px){.bands{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.bands{grid-template-columns:1fr}}
+.bands div{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.bands b{font-family:var(--mono);color:var(--gold);font-size:14px}
+.bands p{margin:4px 0 0;font-size:13.5px;color:#CFC7B7}
+/* calibration proof */
+.toggle{display:inline-flex;gap:4px;background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:22px}
+.toggle button{background:none;border:0;border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted);min-height:40px}
+.toggle button[aria-pressed="true"]{background:var(--gold);color:var(--ink);font-weight:600}
+.calwrap{margin-top:18px}
+.calchart{width:100%;min-width:680px;height:auto;display:block}
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:900px){.checks{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.checks{grid-template-columns:1fr}}
+.chk2{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.chk2 b{display:block;font-family:var(--mono);font-size:13px}
+.chk2 span{font-size:13px;color:#CFC7B7}
+.chk2.ok b{color:var(--up)}.chk2.bad b{color:var(--down)}
+.apexes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:18px}
+.apexes select{width:100%;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;color:var(--cream);min-height:44px}
+.apexes .eq{font-family:var(--mono);color:var(--muted)}
+.apxout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:10px}
+.apxout div{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.apxout b{display:block;font-family:var(--mono);font-size:34px;color:var(--gold);font-weight:500;line-height:1.1}
+.apxout span{font-size:13px;color:var(--muted)}
+.method{font-size:14px;color:#CFC7B7;margin-top:14px;max-width:78ch}
+/* recruit */
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+@media(max-width:960px){.filters{grid-template-columns:1fr 1fr}}
+.f label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.f select,.f input{width:100%;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;color:var(--cream);min-height:44px}
+.ask{font-family:var(--display);font-style:italic;font-size:20px;color:#CFC7B7;margin:14px 0 0}
+.table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.table td{padding:9px 6px;border-bottom:1px solid var(--line)}
+.table td.n,.table th.n{text-align:right;font-family:var(--mono)}
+.scroll{overflow-x:auto}
+.mini{width:34px;height:34px}
+.chk{width:20px;height:20px;accent-color:var(--gold)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:18px}
+@media(max-width:800px){.cmp{grid-template-columns:1fr}}
+textarea{width:100%;min-height:140px;background:var(--ink2);border:1px solid var(--line);border-radius:12px;color:var(--cream);padding:12px;font-family:var(--mono);font-size:12.5px}
+/* sports */
+.sgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr 1fr}}
+.sp{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:inherit;width:100%}
+.sp[aria-pressed="true"]{border-color:var(--gold);background:#1b1813}
+.sp b{display:block;font-family:var(--display);font-size:22px;font-weight:600}
+.sp span{font-size:12.5px;color:var(--muted)}
+.sp{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+.sp ul{margin:8px 0 0;padding-left:16px;font-size:12.5px;color:#CFC7B7}
+/* partner */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:800px){.why{grid-template-columns:1fr}}
+.why div{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.why b{font-family:var(--display);font-size:22px;font-weight:600;display:block;margin-bottom:4px}
+.why p{margin:0;color:#CFC7B7;font-size:14.5px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:800px){.paths{grid-template-columns:1fr}}
+.path{border:1px solid var(--gold2);border-radius:18px;padding:18px;background:linear-gradient(180deg,#191510,#0F0E0C)}
+.path .k{display:block;margin-bottom:6px}
+.path b{font-family:var(--display);font-size:26px;font-weight:600;display:block}
+.path p{margin:6px 0 0;color:#CFC7B7;font-size:14.5px}
+.stack{display:grid;gap:0;margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stack div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+.stack div:last-child{border-bottom:0;background:#1b1813}
+.stack b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.stack div:last-child b{color:var(--gold)}
+@media(max-width:520px){.stack div{grid-template-columns:1fr;gap:2px}}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(14px);opacity:0;background:var(--cream);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;transition:all .3s;pointer-events:none;z-index:50;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* v2: football-first, positions, profile-style card */
+.ph-banner{background:#1d1810;border-bottom:1px solid var(--gold2);color:#E9D9B5;font-size:13px;text-align:center;padding:7px 14px}
+.ph-banner b{color:var(--gold);font-weight:600}
+.posbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
+.posbar .k{margin-right:4px}
+.posbar button{background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-family:var(--mono);font-size:12.5px;color:var(--muted);min-height:34px;min-width:44px}
+.posbar button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
+.hsub{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13.5px;color:var(--muted);margin:8px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hsub i{font-style:normal;color:var(--faint)}
+.phtag{display:inline-block;margin-left:8px;vertical-align:middle;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--gold2);color:var(--gold);border-radius:6px;padding:2px 6px}
+.optrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.optrow button{background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--muted);min-height:38px}
+.optrow button[aria-pressed="true"]{border-color:var(--up);color:var(--up)}
+.optrow button[aria-pressed="false"]{border-color:var(--down);color:var(--down)}
+.deep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.dr{background:var(--ink2);border:1px dashed var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px;color:var(--faint)}
+.dr b{display:block;font-size:12px;font-family:var(--mono);letter-spacing:.04em;color:var(--muted);font-weight:500}
+.dr.on{border-style:solid;color:#CFC7B7}.dr.on b{color:var(--cream)}
+.dr:not(.on) b::before{content:"🔒 ";font-size:10px}
+.simhead{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.similar,.simrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.simi{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:6px 10px;text-align:left;color:inherit;width:100%;font-size:13px}
+button.simi:hover{border-color:var(--gold2)}
+.simi b{display:block;font-weight:600;font-size:13px}.simi em{font-style:normal;color:var(--muted);font-size:12px}
+.simi i{font-style:normal;font-family:var(--mono);color:var(--gold);font-size:12.5px}
+#herocard.private #hradar,#herocard.private #hfacets,#herocard.private .comp{filter:blur(6px);opacity:.5}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.pre{background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13.5px;color:#CFC7B7;min-height:40px}
+.pre{white-space:nowrap;flex-shrink:0}
+@media(max-width:520px){.presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}}
+.pre:hover,.pre.on{border-color:var(--gold);color:var(--cream)}
+.filters{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:960px){.filters{grid-template-columns:1fr 1fr}}
+.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sgrid{grid-template-columns:1fr}.deep,.similar,.simrow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.real{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:22px}
+.rc{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rc .rk{font-family:var(--mono);font-size:11.5px;color:#A39A8A;letter-spacing:.06em;text-transform:uppercase}
+.rc h3{margin:6px 0 2px;font-size:19px}
+.rc .rs{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.rc .rs b{font-family:var(--mono);font-size:30px;color:var(--gold)}
+.rc .rs span{font-size:13px;color:#CFC7B7}
+.rc .rf{font-size:13px;color:#A39A8A;margin-top:6px}
+.rc a{color:var(--gold);font-size:14px;font-weight:600;text-decoration:none}
+.ledger{margin-top:16px;border:1px solid #8A6A33;border-radius:14px;padding:12px 16px;background:rgba(212,162,76,.08);font-size:15px;color:#F4EFE4}
+.ledger b{color:var(--gold)}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:20px}
+.ag{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ag b{display:block;font-size:15.5px}
+.ag i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--up)}
+.ag i.soon{color:#A39A8A}
+.ag p{margin:4px 0 0;font-size:13.5px;color:#CFC7B7}
+.guard{margin-top:12px;font-size:14px;color:#CFC7B7}
+</style>
+</head>
+<body>
+<header class="top"><div class="in topin">
+  <div class="brand"><svg class="i" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polygon points="12,2 20,6.5 22,14 16,21 8,21 2,14 4,6.5" fill="none" stroke="#D4A24C" stroke-width="2"/><polygon points="12,7 16,9.5 17,13 14,17 10,16 7,13 8,9" fill="#D4A24C" opacity=".55"/></svg><b>FieldCheck <span>IQ</span></b></div>
+  <nav class="nav" aria-label="Sections"><a href="#shape">Shape</a><a href="#real">Real</a><a href="#agents">Agents</a><a href="#clips">Clips</a><a href="#calibrate">Calibration</a><a href="#recruit">Recruit</a><a href="#partner">Why now</a></nav>
+  <div class="sport" id="sportbar" role="group" aria-label="Sport"></div>
+</div></header>
+<div class="ph-banner" role="note"><b>Preview.</b> Except the six sealed 2026 draft freshmen, athletes and grades here are layout placeholders; real cards come from the FieldCheck IQ engine. All-time greats are the calibration anchors at 9; 10 stays open.</div>
+
+<section class="hero" id="shape"><div class="in hgrid">
+  <div>
+    <span class="k">The athletic intelligence layer</span>
+    <h1>How good. Against whom. <em>Where they're headed.</em></h1>
+    <p class="lede">Film and stats show what happened. FieldCheck grades every athlete against the all-time great at their position, across eight facets, and draws it as a shape that evolves over a career. Quarterbacks against Tom Brady. Receivers against Jerry Rice. One calibrated number that means the same thing on a Friday night in Texas and in a gym in Ohio.</p>
+    <div class="three">
+      <div><b>Position by position</b><span>The same eight facets in every sport, measured against the all-time great at 9, with 10 left open, so a grade never inflates. Positions change what each facet looks like, never the eight.</span></div>
+      <div><b>A shape, not a stat</b><span>Eight facets, drawn early and kept for a career. Strengths and gaps at a glance.</span></div>
+      <div><b>Free for athletes</b><span>Permanent free tier. No pay-for-placement, ever.</span></div>
+    </div>
+  </div>
+  <div class="card" id="herocard">
+    <div class="posbar" id="posbar" role="group" aria-label="Position"></div>
+    <div class="ath"><div><span class="k" id="hsport">Football</span><h3><span id="hname">Athlete A</span><span class="phtag">Placeholder</span></h3></div>
+      <div class="comp"><b class="num" id="hcomp">5.2</b><span>Composite · placeholder</span><div><span class="band" id="hband"></span></div></div></div>
+    <div class="sub hsub" id="hsub"></div>
+    <svg class="radar" id="hradar" viewBox="-40 0 520 400" role="img" aria-label="The athlete's eight-facet shape against the greatest of all time"></svg>
+    <div class="legend"><span><i></i>Athlete</span><span><i class="d"></i><span id="goatlbl">The all-time great, 9 by definition</span></span></div>
+    <div class="facets" id="hfacets"></div>
+    <div class="optrow"><button type="button" id="optbtn" aria-pressed="true">Recruiting: opted in</button><button type="button" id="conbtn" aria-pressed="true">Guardian consent: on file</button></div>
+    <div class="deep" id="deep" aria-live="polite"></div>
+    <div class="simhead"><span class="k">Similar athletes · by shape</span><span class="muted" style="font-size:12px">tap to compare</span></div>
+    <div class="similar" id="similar"></div>
+  </div>
+</div></section>
+
+<section id="real"><div class="in">
+  <span class="k">Real athletes, real engine</span>
+  <h2>On record before the outcome. <em>Graded hard on purpose.</em></h2>
+  <p class="lede">The engine grades real athletes today. These six were sealed June 11, 2026, before the NBA Draft, under the freshman cap: all six at 7.4 STAR. All six landed in their called range.</p>
+  <div class="ledger"><b>Sealed ledger: 6 of 6.</b> Range calls sealed before the 2026 NBA Draft, all resolved correct. These were tier-level calls; ordering inside a tier is the next test, and every miss gets published.</div>
+  <div class="real"><div class="rc"><div class="rk">Basketball · sealed Jun 11, 2026</div><h3>AJ Dybantsa</h3><div class="rf">Wing · BYU</div><div class="rs"><b>7.4</b><span>STAR</span></div><div class="rf">Called: picks 1–5. Drafted: #1 · Washington. Hit.</div><div class="rf">Facets: see the live verdict</div></div><div class="rc"><div class="rk">Basketball · sealed Jun 11, 2026</div><h3>Darryn Peterson</h3><div class="rf">Guard · Kansas</div><div class="rs"><b>7.4</b><span>STAR</span></div><div class="rf">Called: picks 1–10. Drafted: #2 · Utah. Hit.</div><div class="rf">Facets: see the live verdict</div></div><div class="rc"><div class="rk">Basketball · sealed Jun 11, 2026</div><h3>Cameron Boozer</h3><div class="rf">Forward · Duke</div><div class="rs"><b>7.4</b><span>STAR</span></div><div class="rf">Called: picks 1–7. Drafted: #3 · Memphis. Hit.</div><div class="rf">Facets: see the live verdict</div></div><div class="rc"><div class="rk">Basketball · sealed Jun 11, 2026</div><h3>Caleb Wilson</h3><div class="rf">Forward · North Carolina</div><div class="rs"><b>7.4</b><span>STAR</span></div><div class="rf">Called: Round 1. Drafted: #4 · Chicago. Hit.</div><div class="rf">Facets: see the live verdict</div></div><div class="rc"><div class="rk">Basketball · sealed Jun 11, 2026</div><h3>Mikel Brown Jr.</h3><div class="rf">Guard · Louisville</div><div class="rs"><b>7.4</b><span>STAR</span></div><div class="rf">Called: Round 1. Drafted: #6 · Brooklyn. Hit.</div><div class="rf">Facets: see the live verdict</div></div><div class="rc"><div class="rk">Basketball · sealed Jun 11, 2026</div><h3>Nate Ament</h3><div class="rf">Forward · Tennessee</div><div class="rs"><b>7.4</b><span>STAR</span></div><div class="rf">Called: Round 1. Drafted: #13 · Miami. Hit.</div><div class="rf">Facets: see the live verdict</div></div></div>
+  <p class="lede" style="margin-top:28px">Football is next. The engine already holds a curated college football cohort; run any of them live.</p>
+  <div class="real"><div class="rc"><div class="rk">Football · curated in the engine</div><h3>Arch Manning</h3><div class="rf">No number shown here: the grade is computed live from the evidence.</div><div style="margin-top:10px"><a href="https://fieldcheck-app.netlify.app/verdict?q=Arch%20Manning&amp;sport=football" target="_blank" rel="noopener">Run the live verdict →</a></div></div><div class="rc"><div class="rk">Football · curated in the engine</div><h3>Jeremiah Smith</h3><div class="rf">No number shown here: the grade is computed live from the evidence.</div><div style="margin-top:10px"><a href="https://fieldcheck-app.netlify.app/verdict?q=Jeremiah%20Smith&amp;sport=football" target="_blank" rel="noopener">Run the live verdict →</a></div></div><div class="rc"><div class="rk">Football · curated in the engine</div><h3>Caleb Downs</h3><div class="rf">No number shown here: the grade is computed live from the evidence.</div><div style="margin-top:10px"><a href="https://fieldcheck-app.netlify.app/verdict?q=Caleb%20Downs&amp;sport=football" target="_blank" rel="noopener">Run the live verdict →</a></div></div><div class="rc"><div class="rk">Football · curated in the engine</div><h3>Jeremiyah Love</h3><div class="rf">No number shown here: the grade is computed live from the evidence.</div><div style="margin-top:10px"><a href="https://fieldcheck-app.netlify.app/verdict?q=Jeremiyah%20Love&amp;sport=football" target="_blank" rel="noopener">Run the live verdict →</a></div></div><div class="rc"><div class="rk">Football · curated in the engine</div><h3>Dante Moore</h3><div class="rf">No number shown here: the grade is computed live from the evidence.</div><div style="margin-top:10px"><a href="https://fieldcheck-app.netlify.app/verdict?q=Dante%20Moore&amp;sport=football" target="_blank" rel="noopener">Run the live verdict →</a></div></div><div class="rc"><div class="rk">Football · curated in the engine</div><h3>Peter Woods</h3><div class="rf">No number shown here: the grade is computed live from the evidence.</div><div style="margin-top:10px"><a href="https://fieldcheck-app.netlify.app/verdict?q=Peter%20Woods&amp;sport=football" target="_blank" rel="noopener">Run the live verdict →</a></div></div></div>
+</div></section>
+
+<section id="agents"><div class="in">
+  <span class="k">AI-native</span>
+  <h2>A crew of AI agents. <em>People make the call.</em></h2>
+  <div class="agents">
+    <div class="ag"><i>Runs today</i><b>Verdict agent</b><p>Reads the evidence and grades the eight facets.</p></div>
+    <div class="ag"><i>Runs today</i><b>Scout copilot</b><p>Plain-English search, compare and shortlists.</p></div>
+    <div class="ag"><i>Runs today</i><b>Development coach</b><p>A facet-by-facet plan for the athlete and family.</p></div>
+    <div class="ag"><i>Runs today</i><b>Recruiting agent</b><p>Matches athletes to program fit.</p></div>
+    <div class="ag"><i>Runs today</i><b>Ledger keeper</b><p>Seals predictions before outcomes and publishes misses.</p></div>
+    <div class="ag"><i class="soon">Coming</i><b>Clip grader</b><p>Grades uploads; catches duplicates and mislabels.</p></div>
+  </div>
+  <p class="guard">Guardrails: every agent action is logged, minors stay private without a guardian's consent, no grade is for sale, and people decide.</p>
+</div></section>
+
+<section id="career"><div class="in">
+  <span class="k">Career shape</span>
+  <h2>A shape drawn early, <em>kept for a career.</em></h2>
+  <p class="lede">The same eight facets from the first varsity film to a college starter. Drag through the seasons and watch what changed, and why.</p>
+  <div class="g2">
+    <div class="card"><svg class="radar" id="cradar" viewBox="-40 0 520 400" role="img" aria-label="Shape for the selected season"></svg>
+      <label class="k" for="season" style="display:block;margin-top:6px">Season</label>
+      <input type="range" class="slider" id="season" min="0" max="4" step="1" value="3">
+      <div class="seasons" id="seasonlbl"></div></div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 id="cname" style="font-family:var(--display);font-size:28px;font-weight:600"></h3><span class="num" style="font-size:34px;color:var(--gold)" id="ccomp"></span></div>
+      <div class="muted" id="cband" style="font-size:14px"></div>
+      <div class="trend" id="trend" aria-hidden="true"></div>
+      <div class="notes" id="cnotes"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="clips"><div class="in">
+  <span class="k">The clips moat</span>
+  <h2>Athletes bring the film. <em>The grades build the dataset.</em></h2>
+  <p class="lede">Exposure is what athletes want, so they volunteer their best clips, or the film is already on the platform. Each clip is graded against the all-time great at that facet, tagged, and folded into the shape. That's a graded-performance dataset nobody else has, and it fills itself.</p>
+  <div class="g2">
+    <div><div class="clips" id="cliplist"></div><div class="delta" id="clipdelta"></div></div>
+    <div class="card">
+      <span class="k" id="t100h">Top 100 Clips · this week</span>
+      <div class="top100" id="top100"></div>
+      <div class="badge" id="badge"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="btn line" type="button" id="sharebadge">Copy badge link</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="scale"><div class="in">
+  <span class="k">Calibration</span>
+  <h2>A 4 is a compliment. <em>The GOATs sit at 9. 10 stays open.</em></h2>
+  <p class="lede">Most rankings grade on a curve inside one class, one state, one season. FieldCheck grades against the best who ever played, so the number holds its meaning across ages, levels and years, and nobody's grade drifts up because the field got weaker.</p>
+  <div class="scale"><div class="sbar"></div><div class="ticks" id="ticks"></div></div>
+  <div class="bands" id="bands"></div>
+</div></section>
+
+<section id="calibrate"><div class="in">
+  <span class="k">Calibration proof</span>
+  <h2>Every position's all-time great lands at <em>exactly 10.</em></h2>
+  <p class="lede">A scale that spans positions and sports only works if each one's apex is pinned to the same point and every level underneath lines up too. Below: every football position plus five more sports, each in its own raw units, mapped onto one scale. Flip to "Before" to see the failure this fixes. The numbers are a method illustration, not engine output.</p>
+  <div class="toggle" role="group" aria-label="Calibration method"><button type="button" data-m="anchored" aria-pressed="true">After · GOAT-anchored</button><button type="button" data-m="naive" aria-pressed="false">Before · pool-fit</button></div>
+  <div class="card calwrap scroll"><svg class="calchart" id="calchart" viewBox="0 0 1000 420" role="img" aria-label="Reference levels for every football position and five more sports on one 0 to 10 scale"></svg></div>
+  <div class="checks" id="checks"></div>
+  <div class="apexes"><select id="apxA" aria-label="First row"></select><span class="eq">vs</span><select id="apxB" aria-label="Second row"></select></div>
+  <div class="apxout" id="apxout"></div>
+  <p class="method" id="method"></p>
+</div></section>
+
+<section id="recruit"><div class="in">
+  <span class="k">For college coaches</span>
+  <h2>Search by shape, <em>not by highlight reel.</em></h2>
+  <p class="lede">The questions coaches actually ask, one tap each. Search by position, facet, measurables and what's rising; find similar athletes by shape.</p>
+  <div class="presets" id="presets" role="group" aria-label="Example searches"></div>
+  <div class="filters">
+    <div class="f"><label for="fpos">Position</label><select id="fpos"></select></div>
+    <div class="f"><label for="ffacet">Facet</label><select id="ffacet"></select></div>
+    <div class="f"><label for="fmin">At least</label><select id="fmin"><option>4.0</option><option>5.0</option><option selected>6.0</option><option>7.0</option></select></div>
+    <div class="f"><label for="fht">Height up to</label><select id="fht"></select></div>
+    <div class="f"><label for="frise">Rising facet</label><select id="frise"></select></div>
+    <div class="f"><button class="btn" type="button" id="fgo" style="width:100%">Search</button></div>
+  </div>
+  <p class="ask" id="ask"></p>
+  <div class="scroll"><table class="table"><thead><tr><th></th><th>Athlete</th><th>Class · pos.</th><th class="n">Height</th><th class="n" id="thf">Facet</th><th class="n">Composite</th><th>Trend</th><th>Shape</th></tr></thead><tbody id="results"></tbody></table></div>
+  <div class="muted" style="font-size:13px;margin-top:8px">Tick two to compare. Athletes and grades are placeholders until the engine is connected.</div>
+  <div class="cmp" id="cmp" hidden><div class="card"><svg class="radar" id="cmpradar" viewBox="-40 0 520 400" role="img" aria-label="Two shapes compared"></svg><div class="legend" id="cmplegend"></div></div><div id="cmptext"></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn line" type="button" id="export">Export shortlist</button></div>
+  <div id="exportbox" hidden style="margin-top:12px"><textarea id="csv" readonly aria-label="Shortlist as CSV"></textarea><button class="btn line" type="button" id="copycsv" style="margin-top:8px">Copy</button></div>
+</div></section>
+
+<section id="sports"><div class="in">
+  <span class="k">Cross-sport</span>
+  <h2>Six sports. Every position. <em>One way of seeing.</em></h2>
+  <p class="lede">Football first, because that's where most high school film already lives. Volleyball is where FieldCheck was born. Every position gets its own all-time-great anchor at 9 on the same eight facets, on one scale.</p>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<section id="partner"><div class="in">
+  <span class="k" id="pK">Why now · for a video platform</span>
+  <h2 id="pH">The film is already captured. <em>The judgment layer is the missing piece.</em></h2>
+  <p class="lede" id="pLede">Hudl sits at the center of high school sports: the dominant share of high school football, more than 16,000 programs, plus 40-plus sports and over 230,000 teams. It has built the capture, the data and the analysis, from Hudl IQ for evaluating football recruits to StatsBomb and Wyscout in soccer, Fastmodel in basketball, and Volleymetrics and Balltime in volleyball. FieldCheck is designed to sit on top of all of that.</p>
+  <div class="why" id="pWhy">
+    <div><b>Film shows what happened</b><p>Every snap is already on film. Stats and Hudl IQ describe it in detail. Coaches still have to decide for themselves how good a player is and where he's headed.</p></div>
+    <div><b>FieldCheck adds the judgment</b><p>A calibrated grade at every position, against the all-time great at 9, so a 5.5 quarterback and a 5.5 defensive back mean the same level, and so do a 5.5 in football and in volleyball.</p></div>
+    <div><b>Built on film you already have</b><p>No new cameras, no new uploads. Graded clips fold into a shape that follows the athlete from varsity film to college.</p></div>
+    <div><b>Athletes and families stay in control</b><p>A minor's card goes public only with a guardian's consent; deeper recruiting fields appear only after the athlete opts in. Free for athletes, no pay-for-placement.</p></div>
+  </div>
+  <div class="stack" aria-label="Where FieldCheck sits">
+    <div><b>Capture</b><span>Cameras, sideline video, wearables, uploads</span></div>
+    <div><b>Data</b><span>Events, tracking, stats, recruiting data</span></div>
+    <div><b>Summaries</b><span>AI that describes what happened</span></div>
+    <div><b>Judgment · FieldCheck</b><span>How good, at each position, against the all-time great, and where the career is headed: one calibrated scale across positions and sports</span></div>
+  </div>
+  <h2 style="font-size:clamp(28px,3.4vw,40px);margin-top:44px">Three ways to work together</h2>
+  <div class="paths" id="pPaths">
+    <div class="path"><span class="k">01 · Data</span><b>Grade on your film</b><p>Start with one sport, football, at a handful of programs. FieldCheck grades from film and stats you already hold; your product shows the shape.</p></div>
+    <div class="path"><span class="k">02 · Product</span><b>Built in</b><p>The shape on every athlete profile, recruiting search by position and shape, similar athletes, the clips loop. FieldCheck runs the grading and calibration.</p></div>
+    <div class="path"><span class="k">03 · Ownership</span><b>Make it yours</b><p>The engine, the calibration across positions and sports, and the graded-clips dataset become part of your platform.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="in">FieldCheck IQ by ThinkDifferent. Real grades shown here are only the six sealed 2026 draft calls (7.4 STAR, sealed June 11, 2026); every other athlete and grade is a layout placeholder. All-time greats are calibration anchors at 9; 10 stays open. Calibration numbers are a method illustration.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600);}
+
+/* ---------- sports, positions, facets (placeholder athletes, real all-time-great anchors) ---------- */
+const SEASONS=["Freshman","Sophomore","Junior","Senior","College yr 1"];
+// P(facets, senior placeholder grades, per-season growth, notes {facet:meaning}, example clips, anchor name, class, height in)
+function P(o){return o;}
+const DATA={
+ football:{label:"Football",short:"Football",anchor:"Jerry Rice",order:["QB","RB","WR","TE","OL","DL","LB","DB"],pos:{
+  QB:P({name:"Quarterback",anchor:"Tom Brady",cls:"2027",ht:74,
+   facets:["Arm talent","Accuracy","Processing","Pocket presence","Mobility","Under pressure","Command","Growth"],
+   sr:[5.4,5.2,5.6,4.8,4.4,5.0,5.3,5.8],gr:[.5,.6,.8,.6,.3,.7,.6,.7],
+   notes:{"Processing":"Pre-snap reads of the coverage and the safety rotation, graded from film.","Accuracy":"Ball placement by route and depth, not just completions.","Under pressure":"Decisions and accuracy when the rush gets home or the blitz comes free.","Mobility":"Extending plays and escaping the pocket."},
+   clips:[["Reads the safety rotation, throws the deep out on time","Processing · Accuracy",7.4,"Post safety rotates late; the out is thrown before the break.",[2,1],0.12],["Hot throw vs. zero blitz, 3rd and 7","Under pressure · Processing",7.1,"Free rusher identified, hot slant on rhythm.",[5,2],0.10],["Climbs the pocket, 45-yard dig","Pocket presence · Arm talent",6.8,"Steps up through edge pressure, drives it on a line.",[3,0],0.08],["Audible out of a run into the quick game","Command",6.3,"Loaded box, checks to the right play.",[6],0.06]]}),
+  RB:P({name:"Running back",anchor:"Jim Brown",cls:"2027",ht:70,
+   facets:["Vision","Burst","Contact balance","Elusiveness","Ball security","Receiving","Pass protection","Long speed"],
+   sr:[5.6,5.8,5.2,5.4,5.0,4.4,3.9,5.3],gr:[.7,.4,.6,.5,.4,.5,.5,.3],
+   notes:{"Vision":"Pressing the hole, patience, and finding the cutback.","Contact balance":"Yards after contact; staying up through hits.","Pass protection":"Finding the right man in blitz pickup."},
+   clips:[["Cutback off the backside A-gap, 38 yards","Vision · Burst",7.3,"Presses outside, linebacker overruns, cuts back.",[0,1],0.12],["Breaks two tackles at the sticks","Contact balance",6.7,"Low pad level, keeps the feet through contact.",[2],0.09],["Wheel route out of the backfield","Receiving · Long speed",6.4,"Beats the linebacker over the top.",[5,7],0.07],["Blitz pickup saves the sack","Pass protection",5.6,"Right man, square and firm.",[6],0.05]]}),
+  WR:P({name:"Wide receiver",anchor:"Jerry Rice",cls:"2027",ht:71,
+   facets:["Route running","Hands","Speed","Separation","After catch","Blocking","Football IQ","Clutch"],
+   sr:[4.9,5.0,4.9,5.0,4.6,3.4,4.7,4.6],gr:[.7,.6,.3,.7,.5,.3,.7,.7],
+   notes:{"Route running":"Sharpness of breaks and tempo, route by route.","Separation":"Winning at the line and at the top of the route.","Football IQ":"Converting option routes against the right coverage.","Blocking":"Effort and technique on the perimeter."},
+   clips:[["Back-shoulder TD, 3rd and goal","Hands · Clutch",7.3,"Tracks late, two hands through contact.",[1,7],0.11],["Stutter-go vs. press","Route running · Separation",7.0,"Sells the hitch, wins the release.",[0,3],0.10],["Slant, 40 yards after the catch","After catch · Speed",6.6,"First cut makes the safety miss.",[4,2],0.07],["Crack block springs the sweep","Blocking",5.4,"Right target, holds the fit.",[5],0.04]]}),
+  TE:P({name:"Tight end",anchor:"Tony Gonzalez",cls:"2026",ht:77,
+   facets:["Inline blocking","Route running","Hands","Contested catch","After catch","Size & length","Football IQ","Versatility"],
+   sr:[5.0,4.6,5.2,5.5,4.5,5.8,4.8,5.0],gr:[.6,.6,.5,.5,.4,.3,.6,.5],
+   notes:{"Inline blocking":"Down blocks and edge seals from the line.","Route running":"Seam and option routes against linebackers and safeties."},
+   clips:[["Seam route splits the safeties","Route running · Contested catch",7.0,"Attacks the seam, catches it through the hit.",[1,3],0.10],["Down block seals the edge","Inline blocking",6.4,"Hands inside, turns the end.",[0],0.08],["Sits in the void vs. the linebacker","Football IQ · Hands",6.2,"Settles in the zone, catches away from the body.",[6,2],0.07]]}),
+  OL:P({name:"Offensive line",anchor:"Anthony Muñoz",cls:"2027",ht:77,
+   facets:["Pass protection","Run blocking","Anchor","Footwork","Hand usage","Pulling","Awareness","Finish"],
+   sr:[5.2,5.6,5.4,4.8,5.0,4.4,5.1,5.7],gr:[.6,.5,.6,.7,.6,.4,.6,.4],
+   notes:{"Footwork":"Kick-slide and set depth against speed.","Awareness":"Passing off twists and stunts, picking up the blitz."},
+   clips:[["Picks up the stunt, clean pocket","Awareness · Pass protection",6.9,"Passes off the tackle, catches the looper.",[6,0],0.10],["Drives the 3-technique on the duo","Run blocking · Finish",6.6,"Off the ball and finishes.",[1,7],0.08],["Anchors vs. the bull rush","Anchor",6.2,"Sinks the hips, stops the push.",[2],0.07]]}),
+  DL:P({name:"Defensive line",anchor:"Reggie White",cls:"2026",ht:76,
+   facets:["Get-off","Hand usage","Power","Bend","Run defense","Motor","Pass rush plan","Finish"],
+   sr:[5.8,5.0,5.4,5.2,5.0,6.0,4.6,5.3],gr:[.4,.7,.5,.5,.5,.3,.8,.6],
+   notes:{"Hand usage":"Moves and counters, rep by rep.","Pass rush plan":"Setting up a counter across a series, not just effort."},
+   clips:[["Strip sack off the edge, 4th quarter","Bend · Finish",7.4,"Dips under the punch, takes the ball.",[3,7],0.12],["Long-arm to swipe counter","Hand usage · Pass rush plan",6.8,"Shows the long-arm, beats the late hands inside.",[1,6],0.09],["Stacks and sheds on the zone run","Run defense · Power",6.3,"Locks out, finds the ball.",[4,2],0.07]]}),
+  LB:P({name:"Linebacker",anchor:"Lawrence Taylor",cls:"2027",ht:74,
+   facets:["Instincts","Run fits","Tackling","Coverage","Blitzing","Range","Communication","Physicality"],
+   sr:[5.5,5.3,5.6,4.6,5.0,5.2,5.4,5.5],gr:[.6,.6,.5,.6,.4,.4,.6,.4],
+   notes:{"Instincts":"How fast the run keys trigger.","Coverage":"Carrying the seam and reading the quarterback's eyes."},
+   clips:[["Fills the A-gap, stop for no gain","Run fits · Tackling",6.9,"Reads the guard pull, beats the block to the hole.",[1,2],0.10],["Robs the dig over the middle","Coverage · Instincts",6.7,"Reads the eyes, breaks on the throw.",[3,0],0.08],["Delayed blitz, sack","Blitzing",6.2,"Timed off the back's release.",[4],0.06]]}),
+  DB:P({name:"Defensive back",anchor:"Deion Sanders",cls:"2027",ht:72,
+   facets:["Man coverage","Zone eyes","Ball skills","Speed","Tackling","Hip fluidity","Football IQ","Competitiveness"],
+   sr:[5.4,5.0,6.1,5.8,4.6,5.5,5.0,5.6],gr:[.6,.7,.7,.3,.5,.5,.6,.5],
+   notes:{"Ball skills":"Playing the ball at the catch point.","Zone eyes":"Reading the quarterback from zone instead of guessing."},
+   clips:[["High-point pick on the go route","Ball skills · Competitiveness",7.6,"Stays in phase, wins at the catch point.",[2,7],0.12],["Press, mirrors the slant","Man coverage · Hip fluidity",6.8,"Patient feet, flips the hips without a grab.",[0,5],0.09],["Reads the QB, breaks on the curl","Zone eyes · Football IQ",6.6,"Spot-drops, breaks on the throw.",[1,6],0.08],["Open-field tackle on the screen","Tackling",5.7,"Breaks down, wraps.",[4],0.05]]})}},
+ basketball:{label:"Basketball",short:"Hoops",anchor:"Michael Jordan",order:["G","W","B"],pos:{
+  G:P({name:"Guard",anchor:"Michael Jordan",cls:"2027",ht:74,
+   facets:["Scoring","Shooting","Playmaking","Defense","Rebounding","IQ","Athleticism","Clutch"],
+   sr:[5.1,4.8,5.2,3.9,3.1,4.9,5.0,4.8],gr:[.6,.7,.6,.5,.3,.6,.4,.8],
+   notes:{"Shooting":"Catch-and-shoot and off-the-dribble, by spot.","Playmaking":"Reading the second defender in the pick-and-roll.","Rebounding":"Size and willingness on the glass."},
+   clips:[["Pull-up three, down 1, 0:08","Shooting · Clutch",7.4,"Rhythm pull-up off a hard left.",[1,7],0.11],["Skip pass vs. zone","Playmaking · IQ",6.8,"Weak-side corner seen before the help rotates.",[2,5],0.08],["Chase-down block","Defense · Athleticism",6.5,"Tracks from half court.",[3,6],0.07]]}),
+  W:P({name:"Wing",anchor:"LeBron James",cls:"2027",ht:78,
+   facets:["Scoring","Shooting","Slashing","Perimeter D","Rebounding","IQ","Athleticism","Clutch"],
+   sr:[5.2,5.0,5.4,5.3,4.2,4.8,5.6,4.9],gr:[.6,.7,.6,.6,.4,.6,.4,.6],
+   notes:{"Shooting":"Corner and above-the-break threes off movement."},
+   clips:[["Baseline drive, two-hand finish","Slashing · Athleticism",7.0,"Beats the closeout, finishes through the help.",[2,6],0.10],["Corner three off the pin-down","Shooting",6.6,"Square, quick release.",[1],0.08],["Guards the other team's best scorer","Perimeter D",6.3,"Fights over screens all night.",[3],0.07]]}),
+  B:P({name:"Big",anchor:"Kareem Abdul-Jabbar",cls:"2026",ht:82,
+   facets:["Post scoring","Rim protection","Rebounding","Screening","Passing","Mobility","IQ","Toughness"],
+   sr:[5.0,5.7,5.6,5.2,4.3,4.6,4.9,5.5],gr:[.6,.6,.5,.5,.6,.5,.6,.4],
+   notes:{"Rim protection":"Verticality and rotation timing."},
+   clips:[["Weak-side block, outlet","Rim protection",7.1,"Rotates on time, stays vertical.",[1],0.11],["Drop-step finish","Post scoring",6.5,"Seals deep, moves before the double.",[0],0.08],["Short-roll pass to the corner","Passing · IQ",6.2,"Catches in the pocket, finds the shooter.",[4,6],0.07]]})}},
+ soccer:{label:"Soccer",short:"Soccer",anchor:"Pelé",order:["GK","D","M","F"],pos:{
+  GK:P({name:"Goalkeeper",anchor:"Lev Yashin",cls:"2027",ht:69,
+   facets:["Shot stopping","Handling","Positioning","Distribution","Command of box","1v1","Footwork","Big games"],
+   sr:[5.6,5.0,5.2,4.6,4.8,5.4,4.9,5.5],gr:[.6,.6,.6,.6,.5,.5,.5,.6],notes:{},
+   clips:[["Fingertip save, top corner","Shot stopping · Big games",7.3,"Strong hand, full extension.",[0,7],0.11],["Claims the cross under pressure","Command of box · Handling",6.4,"Calls it early, takes it high.",[4,1],0.08],["Driven pass breaks the press","Distribution",6.0,"Finds the fullback in stride.",[3],0.06]]}),
+  D:P({name:"Defender",anchor:"Franz Beckenbauer",cls:"2027",ht:68,
+   facets:["Tackling","Positioning","Aerial","Recovery pace","Passing","1v1 defending","Reading play","Leadership"],
+   sr:[5.3,5.4,5.0,5.2,4.6,5.5,5.1,5.0],gr:[.5,.6,.5,.4,.6,.5,.6,.6],notes:{},
+   clips:[["Last-ditch sliding tackle","Tackling · Recovery pace",7.0,"Recovers from halfway, clean on the ball.",[0,3],0.10],["Steps in, intercepts the through ball","Reading play",6.5,"Sees it before it's played.",[6],0.08],["Wins the header, clears the corner","Aerial",6.1,"Attacks the ball at the near post.",[2],0.06]]}),
+  M:P({name:"Midfielder",anchor:"Zinedine Zidane",cls:"2026",ht:66,
+   facets:["Passing","Vision","Ball retention","Press resistance","Defending","Work rate","Shooting","Tempo"],
+   sr:[5.6,5.5,5.4,5.0,4.4,5.3,4.6,5.2],gr:[.6,.7,.5,.6,.4,.4,.5,.6],notes:{},
+   clips:[["Half-turn, line-breaking pass","Press resistance · Vision",7.2,"Receives on the half turn, splits two lines.",[3,1],0.11],["Switch of play, 50 yards","Passing",6.6,"Weighted to the far winger.",[0],0.08],["Wins it back, starts the counter","Defending · Work rate",6.0,"Counter-presses right after the loss.",[4,5],0.06]]}),
+  F:P({name:"Forward",anchor:"Pelé",cls:"2027",ht:66,
+   facets:["Finishing","Passing","Dribbling","Vision","Defending","Work rate","Athleticism","Big games"],
+   sr:[5.3,4.5,5.2,4.6,2.9,4.9,4.8,4.9],gr:[.7,.5,.5,.7,.3,.5,.4,.9],notes:{"Finishing":"Composure one-on-one and shot placement."},
+   clips:[["Curled finish, far post, in a final","Finishing · Big games",7.5,"Opens the hips, places it.",[0,7],0.12],["Through ball between the lines","Vision · Passing",6.9,"Disguised weight and timing.",[3,1],0.09],["Nutmeg and go, 1v1","Dribbling",6.4,"Sells the outside, goes through.",[2],0.06]]})}},
+ volleyball:{label:"Volleyball",short:"Volleyball",anchor:"Karch Kiraly",order:["S","OH","MB","L","OPP"],pos:{
+  S:P({name:"Setter",anchor:"Karch Kiraly",cls:"2027",ht:71,
+   facets:["Set accuracy","Tempo","Decision-making","Serve","Block","Defense","Leadership","Clutch"],
+   sr:[5.6,5.3,5.5,4.8,4.2,4.6,5.4,5.0],gr:[.6,.6,.7,.5,.4,.4,.6,.6],notes:{},
+   clips:[["Back-set to the opposite, 24–24","Decision-making · Clutch",7.2,"Reads the middle's commit, goes the other way.",[2,7],0.11],["Quick set off a bad pass","Set accuracy · Tempo",6.7,"Runs it down, still hits the window.",[0,1],0.09],["Jump-float ace","Serve",6.1,"Finds the seam.",[3],0.06]]}),
+  OH:P({name:"Outside hitter",anchor:"Karch Kiraly",cls:"2027",ht:73,
+   facets:["Attack","Serve","Block","Dig","Pass","Set IQ","Athleticism","Clutch"],
+   sr:[5.4,4.4,3.7,4.6,5.3,4.7,5.3,5.2],gr:[.7,.5,.4,.6,.7,.6,.4,1.1],notes:{"Attack":"Kills and shot range off the block.","Pass":"Serve-receive platform under pressure.","Block":"Timing and seal at the net."},
+   clips:[["Line kill off the block, 24–23","Attack · Clutch",7.6,"Reads the middle's hands, takes the line.",[0,7],0.12],["Pancake dig, cross-court","Dig · Athleticism",6.9,"Full extension, keeps it alive.",[3,6],0.09],["Perfect pass to target, 3 in a row","Pass",6.1,"Platform angle holds.",[4],0.05]]}),
+  MB:P({name:"Middle blocker",anchor:"Karch Kiraly",cls:"2026",ht:75,
+   facets:["Block","Attack","Transition","Serve","Footwork","Read","Athleticism","Clutch"],
+   sr:[5.7,5.3,4.8,4.4,5.0,5.2,5.6,4.9],gr:[.6,.6,.5,.4,.6,.6,.4,.6],notes:{},
+   clips:[["Solo stuff on the outside","Block · Read",7.3,"Closes the seam, seals the net.",[0,5],0.11],["Slide attack, first tempo","Attack",6.6,"Off one foot behind the setter.",[1],0.08],["Transition kill after a dig","Transition",6.0,"Off the net fast.",[2],0.06]]}),
+  L:P({name:"Libero",anchor:"Karch Kiraly",cls:"2027",ht:65,
+   facets:["Pass","Dig","Range","Serve-receive IQ","Ball control","Communication","Serve","Clutch"],
+   sr:[5.8,5.6,5.4,5.5,5.2,5.6,4.6,5.0],gr:[.6,.6,.5,.6,.6,.5,.4,.6],notes:{},
+   clips:[["Pancake dig, set point","Dig · Clutch",7.4,"Full extension, ball stays alive.",[1,7],0.11],["Perfect pass on a jump serve","Pass",6.8,"Platform angle holds.",[0],0.08],["Organizes the floor before the attack","Communication",6.0,"Calls the seams.",[5],0.06]]}),
+  OPP:P({name:"Opposite",anchor:"Karch Kiraly",cls:"2027",ht:73,
+   facets:["Attack","Block","Serve","Defense","Shot selection","Athleticism","Out-of-system","Clutch"],
+   sr:[5.6,5.0,4.8,4.4,5.0,5.4,5.2,5.1],gr:[.6,.5,.5,.4,.6,.4,.6,.6],notes:{},
+   clips:[["High-ball kill out of system","Out-of-system · Attack",7.1,"Hits a bad set hard, off the block.",[6,0],0.10],["Right-side block on the outside","Block",6.4,"Takes away the cross.",[1],0.08],["Topspin ace, deep corner","Serve",6.0,"Heavy and deep.",[2],0.06]]})}},
+ baseball:{label:"Baseball",short:"Baseball",anchor:"Babe Ruth",order:["P","PP"],pos:{
+  P:P({name:"Pitcher",anchor:"Babe Ruth",cls:"2027",ht:75,
+   facets:["Velocity","Command","Breaking ball","Changeup","Pitchability","Durability","Fielding","Composure"],
+   sr:[5.4,5.0,5.5,4.4,5.0,5.2,4.4,5.3],gr:[.5,.7,.6,.6,.6,.4,.3,.6],notes:{},
+   clips:[["Back-door slider for strike three","Breaking ball · Command",7.1,"Starts it at the hip, catches the corner.",[2,1],0.10],["Escapes bases loaded, no runs","Composure · Pitchability",6.7,"Pitches backward, gets the double play.",[7,4],0.09],["Elevated fastball, swing and miss","Velocity",6.2,"Up with life.",[0],0.06]]}),
+  PP:P({name:"Position player",anchor:"Babe Ruth",cls:"2027",ht:72,
+   facets:["Contact","Power","Plate discipline","Speed","Fielding","Arm","Baseball IQ","Clutch"],
+   sr:[5.3,5.1,5.0,5.5,5.4,5.2,4.9,5.0],gr:[.6,.6,.7,.3,.5,.4,.6,.6],notes:{},
+   clips:[["Opposite-field double, two strikes","Contact · Clutch",6.9,"Stays inside the ball.",[0,7],0.10],["Backhand in the hole, throw on the run","Fielding · Arm",6.6,"Plants and throws across the body.",[4,5],0.08],["Full-count walk vs. the ace","Plate discipline",6.2,"Lays off the chase slider.",[2],0.07]]})}},
+ softball:{label:"Softball",short:"Softball",anchor:"Lisa Fernandez",order:["P","PP"],pos:{
+  P:P({name:"Pitcher",anchor:"Lisa Fernandez",cls:"2026",ht:70,
+   facets:["Speed","Command","Rise ball","Drop ball","Changeup","Pitchability","Fielding","Composure"],
+   sr:[5.4,5.2,5.6,5.0,4.6,5.1,4.4,5.4],gr:[.5,.6,.6,.6,.6,.6,.3,.6],notes:{},
+   clips:[["Rise ball, strike three, bases loaded","Rise ball · Composure",7.3,"Changes eye level, gets under the swing.",[2,7],0.11],["Drop ball, ground-ball double play","Drop ball · Pitchability",6.6,"Down in the zone.",[3,5],0.08],["Changeup freezes the cleanup hitter","Changeup",6.1,"Same arm speed, late fade.",[4],0.06]]}),
+  PP:P({name:"Position player",anchor:"Lisa Fernandez",cls:"2027",ht:67,
+   facets:["Contact","Power","Slap & short game","Speed","Fielding","Arm","Softball IQ","Clutch"],
+   sr:[5.4,4.8,5.2,5.7,5.3,4.9,5.0,5.1],gr:[.6,.6,.6,.3,.5,.4,.6,.6],notes:{},
+   clips:[["Slap single, beats the throw","Slap & short game · Speed",7.0,"Soft slap to the left side.",[2,3],0.10],["Diving catch in the gap","Fielding",6.5,"Good route, full extension.",[4],0.08],["Two-out RBI single","Contact · Clutch",6.3,"Short swing, up the middle.",[0,7],0.07]]})}}
+ ,tennis:{label:"Tennis",short:"Tennis",anchor:"Serena Williams / Novak Djokovic",order:["W","M"],pos:{
+  W:P({name:"Women's singles",anchor:"Serena Williams",cls:"2027",ht:69,
+   facets:["Serve","Return","Forehand","Backhand","Movement","Point construction","Composure","Growth"],
+   sr:[5.3,5.0,5.6,5.1,5.4,4.9,5.2,5.8],gr:[.6,.5,.6,.5,.4,.6,.6,.6],notes:{},
+   clips:[["Serve plus one, forehand winner","Serve · Forehand",6.9,"Wide serve, first ball into the open court.",[0,2],0.10],["Defends from the corner, flips the rally","Movement · Point construction",6.6,"Low slide, neutral ball, then takes time away.",[4,5],0.09],["Saves break point with a body serve","Composure · Serve",6.4,"Picks the right serve under pressure.",[6,0],0.08]]}),
+  M:P({name:"Men's singles",anchor:"Novak Djokovic",cls:"2026",ht:73,
+   facets:["Serve","Return","Forehand","Backhand","Movement","Point construction","Composure","Growth"],
+   sr:[5.5,5.2,5.4,5.0,5.3,5.1,5.0,5.7],gr:[.6,.6,.6,.5,.4,.6,.6,.6],notes:{},
+   clips:[["Return winner off a first serve","Return · Backhand",7.0,"Short backswing, early contact.",[1,3],0.10],["Twelve-shot rally, ends at the net","Point construction · Movement",6.5,"Builds the point, closes it forward.",[5,4],0.09],["Holds serve at 5-5 in the third","Composure · Serve",6.3,"First-serve percentage holds when it matters.",[6,0],0.08]]})}}
+};
+/* The engine's real eight facets (worker.js synthesizeEightFacets). Same eight in every sport;
+   positions change what each facet looks like, never the facets themselves. */
+const REAL8=["Talent","Physical","Mental IQ","Character","Mindset","Mental strength","Coachability","Competitiveness"];
+(function(){
+ const B={
+  Physical:/mobil|speed|athlet|burst|power|size|anchor|range|pace|velocity|durab|movement|footwork|hip|get-off|bend|motor|length/i,
+  "Mental IQ":/process|iq|vision|decision|read|instinct|position|zone eyes|construction|pitchab|awareness|discipline|selection|run fits|tempo|press resist/i,
+  Competitiveness:/clutch|big games|under pressure|finish|competit|physicality|toughness|composure|work rate|contested/i,
+  Character:/leader|command|communic/i,
+  Coachability:/growth|technique|hand usage|route running|footwork/i
+ };
+ const plain={Talent:"the core skills of the position",Physical:"the body: speed, strength, size, range and durability","Mental IQ":"how fast and how well they read the game",Character:"who they are when no one is watching: leadership, reliability, teammates",Mindset:"how they approach the work, the setbacks and the long climb","Mental strength":"how they hold up when it's hard: pressure, mistakes, big moments",Coachability:"how fast coaching turns into change on film",Competitiveness:"the fight: wanting the moment, finishing the play"};
+ for(const sk of Object.keys(DATA)){for(const pk of Object.keys(DATA[sk].pos)){const p=DATA[sk].pos[pk];const old=p.facets.slice();
+  const pick=k=>old.filter(x=>B[k]&&B[k].test(x));const used=new Set();const look={};
+  for(const k of ["Physical","Mental IQ","Competitiveness","Character","Coachability"]){const l=pick(k).filter(x=>!used.has(x));l.forEach(x=>used.add(x));if(l.length)look[k]=l;}
+  look.Talent=old.filter(x=>!used.has(x)).slice(0,3);
+  const posName=p.name.toLowerCase();
+  const notes={};for(const f of REAL8){const l=look[f];notes[f]=l&&l.length?`At ${posName}: ${l.map(x=>x.toLowerCase()).join(", ")}. Overall, ${plain[f]}.`:`At ${posName}: ${plain[f]}.`;}
+  p.looks=look;p.notes=notes;p.facets=REAL8.slice();
+  if(p.clips)p.clips.forEach(c=>{const hits=new Set();String(c[1]).split("·").map(t=>t.trim()).forEach(t=>{for(const f of REAL8){if((look[f]||[]).includes(t))hits.add(f);}});if(!hits.size)hits.add("Talent");c[1]=[...hits].join(" · ");c[4]=[...hits].map(f=>REAL8.indexOf(f));});
+ }}
+})();
+const SPORT_ORDER=["football","basketball","soccer","tennis","volleyball","baseball","softball"];
+let sport="football",pos="QB";
+// build placeholder seasons from senior placeholder grades and per-season growth
+Object.values(DATA).forEach(S=>Object.values(S.pos).forEach(p=>{
+  const cl=x=>Math.max(1,Math.min(9.4,Math.round(x*10)/10));
+  p.seasons=[0,1,2,3].map(k=>p.sr.map((v,i)=>cl(v-p.gr[i]*(3-k)))).concat([p.sr.map((v,i)=>cl(v+p.gr[i]*0.55))]);
+}));
+const SPORT_LEVEL=new Set(["volleyball","baseball","softball"]); // one sport-level anchor until position anchors are set with the engine
+const anchorText=(sk,p)=>SPORT_LEVEL.has(sk)?`${p.anchor}, ${DATA[sk].label.toLowerCase()}'s sport-level anchor`:`${p.anchor}, all-time great ${p.name.toLowerCase()}`;
+// the active sport + position, in the shape the renderers use
+function U(){const S=DATA[sport],p=S.pos[pos];
+  const letter="A";
+  return {label:S.label,short:S.short,unit:p.name,posKey:pos,anchor:p.anchor,facets:p.facets,clips:p.clips,
+    goat:`${p.anchor}, by facet (9 by definition)`,
+    notes:p.facets.map(f=>[f,"",p.notes[f]||`${f}: graded from tagged film against ${p.anchor} at 9.`]),
+    athlete:{name:`Athlete ${letter}`,pos:p.name,posShort:pos,jersey:JERSEY[pos]||"7",cls:p.cls,ht:p.ht,wt:WT[sport+":"+pos]||p.wt||null,seasons:p.seasons}};}
+const JERSEY={QB:"12",RB:"22",WR:"11",TE:"85",OL:"74",DL:"91",LB:"44",DB:"24",G:"3",W:"23",B:"34",GK:"1",D:"4",M:"8",F:"9",S:"5",OH:"10",MB:"14",L:"2",OPP:"18",P:"21",PP:"6"};
+const WT={"football:QB":205,"football:RB":198,"football:WR":180,"football:TE":240,"football:OL":300,"football:DL":265,"football:LB":225,"football:DB":185,"basketball:G":175,"basketball:W":200,"basketball:B":230,"soccer:GK":160,"soccer:D":145,"soccer:M":135,"soccer:F":135,"volleyball:S":150,"volleyball:OH":160,"volleyball:MB":170,"volleyball:L":135,"volleyball:OPP":165,"baseball:P":195,"baseball:PP":180,"softball:P":165,"softball:PP":150,"tennis:W":140,"tennis:M":175};
+const BANDS=[[10,"Once a generation"],[7,"Hall of Fame trajectory"],[5,"A real track"],[4,"Best in the country (HS)"],[0,"Building the base"]];
+function band(c){if(c>=9)return "The GOAT tier";if(c>=7)return "Hall of Fame trajectory";if(c>=5)return "A real track";if(c>=4)return "Best-in-the-country high schooler";return "Building the base";}
+// composite: synthesis of facets, rewards real strengths without hiding gaps
+function composite(v){const s=[...v].sort((a,b)=>b-a);const mean=v.reduce((a,b)=>a+b,0)/v.length;const top=(s[0]+s[1]+s[2])/3;return Math.round((0.72*mean+0.28*top)*10)/10;}
+const ft=h=>`${Math.floor(h/12)}'${h%12}"`;
+
+/* ---------- radar ---------- */
+const GOAT=Array(8).fill(9); // the all-time great is the outline: 9 by definition; 10 stays open
+function radarSvg(labels,series,opts={}){
+  const W=440,H=400,cx=220,cy=205,R=150,n=labels.length;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R*r,cy+Math.sin(a)*R*r];};
+  const poly=v=>v.map((x,i)=>pt(i,x/10).map(z=>z.toFixed(1)).join(",")).join(" ");
+  let s="";
+  [2.5,5,7.5].forEach(k=>s+=`<polygon points="${poly(Array(n).fill(k))}" fill="none" stroke="#221f1a" stroke-width="1"/>`);
+  for(let i=0;i<n;i++){const[x,y]=pt(i,1);s+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#221f1a"/>`;}
+  s+=`<polygon points="${poly(GOAT)}" fill="none" stroke="#A39A8A" stroke-width="1.5" stroke-dasharray="5 5" opacity=".85"/>`;
+  series.forEach((ser,k)=>{s+=`<polygon points="${poly(ser.v)}" fill="${ser.fill}" stroke="${ser.stroke}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    if(k===0&&!opts.nodots)ser.v.forEach((x,i)=>{const[px,py]=pt(i,x/10);s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="${ser.stroke}"/>`;});});
+  labels.forEach((l,i)=>{const[x,y]=pt(i,1.13);const a=Math.cos(-Math.PI/2+i*2*Math.PI/n);const anchor=Math.abs(a)<.2?"middle":a>0?"start":"end";
+    s+=`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${anchor}" font-family="Inter, sans-serif" font-size="12.5" font-weight="500" fill="#CFC7B7">${esc(l)}</text>`;});
+  return s;
+}
+const anim={};
+function tween(key,from,to,draw){cancelAnimationFrame(anim[key]);if(RM||!from||from.length!==to.length){draw(to);return;}const t0=performance.now(),D=520;
+  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);draw(to.map((v,i)=>from[i]+(v-from[i])*e));if(k<1)anim[key]=requestAnimationFrame(step);};anim[key]=requestAnimationFrame(step);}
+const GOLD={fill:"rgba(212,162,76,.28)",stroke:"#D4A24C"},CREAM={fill:"rgba(244,239,228,.12)",stroke:"#F4EFE4"};
+function miniShape(v){const n=8,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[17+Math.cos(a)*15*r,17+Math.sin(a)*15*r];};return `<svg class="mini" viewBox="0 0 34 34" aria-hidden="true"><polygon points="${pt(0,1)&&GOAT.map((x,i)=>pt(i,1).map(z=>z.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#4a4338" stroke-dasharray="2 2"/><polygon points="${v.map((x,i)=>pt(i,x/10).map(z=>z.toFixed(1)).join(",")).join(" ")}" fill="rgba(212,162,76,.4)" stroke="#D4A24C"/></svg>`;}
+function similarity(a,b){const d=Math.sqrt(a.reduce((s,x,i)=>s+(x-b[i])**2,0)/a.length);return Math.max(0,Math.round((1-d/3)*100));}
+
+/* ---------- position bar ---------- */
+function renderPosbar(){const S=DATA[sport];
+  const html=S.order.map(k=>`<button type="button" data-p="${k}" aria-pressed="${k===pos}" title="${esc(S.pos[k].name)}">${esc(k)}</button>`).join("");
+  $("posbar").innerHTML=`<span class="k">Position</span>`+html;
+  $("fpos").innerHTML=S.order.map(k=>`<option value="${k}" ${k===pos?"selected":""}>${esc(S.pos[k].name)}</option>`).join("");}
+
+/* ---------- hero: the athlete card ---------- */
+let heroV=null,optIn=true,consent=true;
+function headerLine(A,u){return [A.name,`${u.unit}`,`#${A.jersey}`,`Class of ${A.cls}`,"School from profile",`${ft(A.ht)}${A.wt?` / ${A.wt} lb`:""}`];}
+function renderHero(){const u=U(),A=u.athlete,v=A.seasons[3];
+  $("hsport").textContent=`${u.label} · ${u.unit}`;
+  const h=headerLine(A,u);
+  $("hname").textContent=consent?h[0]:"Private athlete";
+  $("hsub").innerHTML=consent?h.slice(1).map(x=>`<span>${esc(x)}</span>`).join(`<i aria-hidden="true">·</i>`):`<span>Minor without guardian consent: visible only to the athlete and family</span>`;
+  const c=composite(v);$("hcomp").textContent=c.toFixed(1);$("hband").textContent=band(c);
+  $("goatlbl").textContent=`${anchorText(sport,DATA[sport].pos[pos])} · 9 by definition, 10 open`;
+  tween("hero",heroV,v,vv=>{$("hradar").innerHTML=radarSvg(u.facets,[{v:vv,...GOLD}]);});heroV=v;
+  $("hfacets").innerHTML=u.facets.map((f,i)=>`<div class="fr"><span>${esc(f)}</span><span class="v">${v[i].toFixed(1)}</span><div class="t"><i style="width:${v[i]*10}%"></i></div></div>`).join("");
+  $("herocard").classList.toggle("private",!consent);
+  renderOptin();renderSimilar();}
+function renderOptin(){
+  $("optbtn").setAttribute("aria-pressed",optIn);$("optbtn").textContent=optIn?"Recruiting: opted in":"Recruiting: not opted in";
+  $("conbtn").setAttribute("aria-pressed",consent);$("conbtn").textContent=consent?"Guardian consent: on file":"Guardian consent: none";
+  const rows=[["Contact","Email and phone for coaches"],["Academics","GPA, test scores, transcript"],["Full game film","Every snap, not just highlights"],["Coach notes","Verified references"]];
+  $("deep").innerHTML=(consent&&optIn)
+    ?rows.map(([a,b])=>`<div class="dr on"><b>${a}</b><span>${b}</span></div>`).join("")
+    :rows.map(([a])=>`<div class="dr"><b>${a}</b><span>${!consent?"Private until a guardian consents":"Shown only after the athlete opts in to recruiting"}</span></div>`).join("");}
+$("optbtn").onclick=()=>{optIn=!optIn;renderOptin();toast(optIn?"Opted in: deeper recruiting fields now visible.":"Not opted in: profile shows the public card only.");};
+$("conbtn").onclick=()=>{consent=!consent;renderHero();toast(consent?"Guardian consent on file: card can be public.":"No guardian consent: a minor's card stays private.");};
+
+/* ---------- similar athletes ---------- */
+function renderSimilar(){const u=U(),v=heroV||u.athlete.seasons[3];
+  if(!POOL.length||!consent){$("similar").innerHTML=consent?"":`<p class="muted" style="font-size:13px;margin:0">Similar athletes appear once the card is public.</p>`;return;}
+  const best=POOL.map((a,i)=>({a,i,s:similarity(a.v,v)})).sort((x,y)=>y.s-x.s).slice(0,4);
+  $("similar").innerHTML=best.map(({a,i,s})=>`<button type="button" class="simi" data-sim="${i}">${miniShape(a.v)}<span><b>${esc(a.name)}</b><em>${esc(a.cls)} · ${a.c.toFixed(1)}</em></span><i>${s}%</i></button>`).join("");}
+$("similar").addEventListener("click",e=>{const b=e.target.closest("[data-sim]");if(!b)return;const i=+b.dataset.sim;
+  picked=[-1,i];renderCompare();document.getElementById("recruit").scrollIntoView({behavior:RM?"auto":"smooth"});});
+
+/* ---------- career ---------- */
+let carV=null;
+function renderCareer(){const u=U(),A=u.athlete,i=+$("season").value,v=A.seasons[i];
+  $("cname").textContent=`${A.name} · ${u.unit}`;const c=composite(v);$("ccomp").textContent=c.toFixed(1);
+  $("cband").textContent=`${SEASONS[i]} · ${band(c)}`;
+  tween("car",carV,v,vv=>{$("cradar").innerHTML=radarSvg(u.facets,[{v:vv,...GOLD}]);});carV=v;
+  $("seasonlbl").innerHTML=SEASONS.map((s,k)=>`<span data-s="${k}" class="${k===i?"on":""}">${s.replace("College yr 1","College")}</span>`).join("");
+  $("trend").innerHTML=A.seasons.map((sv,k)=>{const cc=composite(sv);return `<div class="${k<=i?"on":""}" style="height:${cc*9+8}%"><span>${cc.toFixed(1)}</span></div>`;}).join("");
+  if(i===0){$("cnotes").innerHTML=`<div class="note">The first shape is drawn from the earliest film on file. It's a starting point, not a verdict.</div>`;return;}
+  const prev=A.seasons[i-1];const diffs=u.facets.map((f,k)=>[f,v[k]-prev[k]]).sort((a,b)=>b[1]-a[1]);
+  const rows=diffs.slice(0,3).map(([f,d])=>{const n=u.notes.find(x=>x[0]===f);return `<div class="note"><b class="${d>=0?"up":"down"}">${esc(f)} ${d>=0?"+":""}${d.toFixed(1)}</b>${esc(n[2])}</div>`;});
+  const low=diffs[diffs.length-1];const nl=u.notes.find(x=>x[0]===low[0]);
+  rows.push(`<div class="note"><b class="muted">${esc(low[0])} ${low[1]>=0?"+":""}${low[1].toFixed(1)}</b>Slowest-moving facet this season. ${esc(nl[2])}</div>`);
+  $("cnotes").innerHTML=rows.join("");}
+$("season").addEventListener("input",renderCareer);
+$("seasonlbl").addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(s){$("season").value=s.dataset.s;renderCareer();}});
+
+/* ---------- clips ---------- */
+let clipCur=null;
+function thumb(seed){let s="";for(let k=0;k<5;k++){const x=10+((seed*37+k*53)%80),y=20+((seed*17+k*29)%55);s+=`<circle cx="${x}%" cy="${y}%" r="${2+k%2}" fill="#D4A24C" opacity="${.35+k*.1}"/>`;}
+  return `<svg viewBox="0 0 100 62" preserveAspectRatio="none"><path d="M0 52 L100 46" stroke="#3a342b" stroke-width=".8"/><path d="M50 10 L50 62" stroke="#3a342b" stroke-width=".6" stroke-dasharray="2 2"/>${s}<polygon points="44,24 58,31 44,38" fill="#F4EFE4" opacity=".85"/></svg>`;}
+function renderClips(){const u=U();clipCur=[...u.athlete.seasons[3]];
+  $("cliplist").innerHTML=u.clips.map((c,i)=>`<button class="clip" type="button" data-c="${i}" aria-pressed="false"><div class="thumb">${thumb(i+3)}<em>0:${(8+i*3).toString().padStart(2,"0")}</em></div><div><h4>${esc(c[0])}</h4><p>${esc(c[3])}</p><div class="tags">${c[1].split(" · ").map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div><div class="g"><b>${c[2].toFixed(1)}</b><span>vs. ${esc(u.anchor.split(" ").slice(-1)[0])} at 9</span></div></button>`).join("");
+  $("clipdelta").innerHTML=`<span class="muted">Tap a clip to fold it into ${esc(u.athlete.name)}'s shape.</span>`;
+  $("top100").innerHTML=[0,1,2,3,4].map(k=>{const c=u.clips[k%u.clips.length];const n=String(((k*7+sport.length*3+pos.length)%60)+10).padStart(2,"0");return `<div class="t1"><span class="r">${String(k+1).padStart(2,"0")}</span><span>Athlete ${n} <span class="muted">· ${esc(pos)} · ${esc(c[1].split(" · ")[0])}</span></span><span class="num" style="color:var(--gold)">${(7.9-k*0.18).toFixed(1)}</span></div>`;}).join("");
+  $("t100h").textContent=`Top 100 clips · ${u.label} · ${u.unit} · this week`;
+  renderBadge();}
+function renderBadge(){const u=U(),A=u.athlete,v=clipCur,c=composite(v);
+  const n=8,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[90+Math.cos(a)*62*r,98+Math.sin(a)*62*r];};
+  const poly=vv=>vv.map((x,i)=>pt(i,x/10).map(z=>z.toFixed(1)).join(",")).join(" ");
+  $("badge").innerHTML=`<svg viewBox="0 0 360 200" role="img" aria-label="Shareable badge"><rect x="1" y="1" width="358" height="198" rx="18" fill="#13110E" stroke="#8A6A33"/><polygon points="${poly(GOAT)}" fill="none" stroke="#6E665A" stroke-dasharray="3 3"/><polygon points="${poly(v)}" fill="rgba(212,162,76,.35)" stroke="#D4A24C" stroke-width="2"/>
+  <text x="178" y="56" font-family="JetBrains Mono,monospace" font-size="10" fill="#D4A24C" letter-spacing="2">FIELDCHECK IQ · ${esc(u.label.toUpperCase())} · ${esc(pos)}</text>
+  <text x="178" y="88" font-family="Cormorant Garamond,serif" font-size="28" font-weight="600" fill="#F4EFE4">${esc(A.name)}</text>
+  <text x="178" y="140" font-family="JetBrains Mono,monospace" font-size="42" fill="#D4A24C">${c.toFixed(1)}</text>
+  <text x="178" y="164" font-family="Inter,sans-serif" font-size="12" fill="#A39A8A">${esc(band(c))}</text></svg>`;}
+$("cliplist").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const u=U(),c=u.clips[+b.dataset.c];
+  if(b.getAttribute("aria-pressed")==="true")return;b.setAttribute("aria-pressed","true");
+  const before=composite(clipCur);const prev=[...clipCur];c[4].forEach(i=>clipCur[i]=Math.min(10,Math.round((clipCur[i]+c[5]*2.2)*100)/100));
+  const after=composite(clipCur);
+  $("clipdelta").innerHTML=`<span class="up">${c[4].map(i=>`${esc(u.facets[i])} +${(clipCur[i]-prev[i]).toFixed(2)}`).join(" · ")}</span> <span class="muted">· composite ${before.toFixed(1)} → ${after.toFixed(1)}. One clip moves the shape a little; a season of them moves it a lot.</span>`;
+  tween("hero",heroV,clipCur,vv=>{$("hradar").innerHTML=radarSvg(u.facets,[{v:vv,...GOLD}]);});heroV=[...clipCur];
+  $("hcomp").textContent=after.toFixed(1);$("hband").textContent=band(after);renderBadge();renderSimilar();});
+$("sharebadge").onclick=async()=>{const url=`https://fieldcheck.example/b/${sport}-${pos.toLowerCase()}-athlete-a`;try{await navigator.clipboard.writeText(url);toast("Badge link copied (demo link).");}catch{toast(url);}};
+
+/* ---------- scale ---------- */
+const ANCH=[[2.5,"Varsity starter"],[4,"Best HS player in the country"],[5.2,"D1 starter"],[7,"Hall of Fame trajectory"],[7.4,"Olympian / pro star"],[9,"The GOAT tier: the all-time greats (Michael Jordan in basketball)"],[10,"Open: the ceiling stays open"]];
+function renderScale(){$("ticks").innerHTML=ANCH.map(([v,l])=>`<div class="tk" style="left:${Math.min(96,Math.max(4,v*10))}%;${v===7.4?"top:44px":""}"><b>${v.toFixed(1)}</b><span>${esc(l)}</span></div>`).join("");
+  $("bands").innerHTML=[["Under 4","Building the base. Where every great career starts; the shape shows what to build."],["4","Good, and about the best high-schooler in the country. A 4 is a compliment."],["5–6","A real track: college starter, pro potential in the right facets."],["7+","Hall of Fame trajectory. Elite college around 7.3; Olympians and pro stars above 7.4."],["9","The GOAT tier. The all-time great at the position is the anchor, 9 by definition. Nothing above 9.0 without a Hall-of-Fame-level career."],["10","Open. The ceiling stays open; nobody has reached it."]].map(([a,b])=>`<div><b>${a}</b><p>${esc(b)}</p></div>`).join("");}
+
+/* ---------- recruiting pool (placeholder athletes, deterministic) ---------- */
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function hash(str){let h=7;for(const ch of str)h=(h*31+ch.charCodeAt(0))>>>0;return h;}
+let POOL=[];
+function buildPool(){const u=U(),r=rng(hash(sport+":"+pos));POOL=[];
+  const base=u.athlete.seasons[3];
+  for(let i=0;i<40;i++){const lvl=1.6+r()*4.6;const v=base.map(b=>Math.max(1,Math.min(9.2,Math.round((lvl+(b-4.8)*0.6+(r()-.5)*1.8)*10)/10)));
+    const prev=v.map(x=>Math.max(1,Math.round((x-(0.1+r()*0.9))*10)/10));
+    const cls=["2026","2027","2028"][Math.floor(r()*3)];const ht=u.athlete.ht-4+Math.floor(r()*9);
+    POOL.push({name:`Athlete ${String(i+10).padStart(2,"0")}`,cls,pos:u.unit,posKey:pos,ht,v,prev,c:composite(v)});}
+  const sel=$("ffacet");const pre=PRESET_DEFAULT[sport+":"+pos];
+  sel.innerHTML=u.facets.map((f,i)=>`<option value="${i}" ${(pre?pre.f===i:i===0)?"selected":""}>${esc(f)}</option>`).join("");
+  $("frise").innerHTML=`<option value="-1">Any</option>`+u.facets.map((f,i)=>`<option value="${i}" ${(pre?pre.rise===i:false)?"selected":""}>${esc(f)}</option>`).join("");
+  $("fmin").value=pre?pre.min.toFixed(1):"5.0";
+  const hs=[-4,-2,0,2,4].map(d=>u.athlete.ht+d);$("fht").innerHTML=`<option value="99">Any</option>`+hs.map(h=>`<option value="${h}">${ft(h)}</option>`).join("");}
+let picked=[];
+function search(){const u=U(),f=+$("ffacet").value,min=+$("fmin").value,ht=+$("fht").value,rise=+$("frise").value;
+  $("ask").textContent=`“Show me ${pos} ${min.toFixed(1)}+ ${u.facets[f].toLowerCase()}${ht<99?` up to ${ft(ht)}`:""}${rise>=0?`, ${u.facets[rise].toLowerCase()} rising`:""}.”`;
+  $("thf").textContent=u.facets[f];
+  let res=POOL.filter(a=>a.v[f]>=min&&a.ht<=ht&&(rise<0||a.v[rise]-a.prev[rise]>=0.4)).sort((a,b)=>b.v[f]-a.v[f]);
+  if(!res.length)res=POOL.filter(a=>a.ht<=ht).sort((a,b)=>b.v[f]-a.v[f]).slice(0,5).map(a=>({...a,near:true}));
+  picked=[];$("cmp").hidden=true;
+  $("results").innerHTML=res.slice(0,8).map(a=>{const i=POOL.findIndex(p=>p.name===a.name);const d=rise>=0?a.v[rise]-a.prev[rise]:a.c-composite(a.prev);
+    return `<tr><td><input type="checkbox" class="chk" data-i="${i}" aria-label="Compare ${esc(a.name)}"></td><td><b>${esc(a.name)}</b>${a.near?` <span class="muted" style="font-size:12px">(closest)</span>`:""}</td><td class="muted">${a.cls} · ${esc(a.posKey)}</td><td class="n">${ft(a.ht)}</td><td class="n">${a.v[f].toFixed(1)}</td><td class="n" style="color:var(--gold)">${a.c.toFixed(1)}</td><td class="${d>=0?"up":"down"} num" style="font-size:13px">${d>=0?"▲":"▼"} ${Math.abs(d).toFixed(1)}</td><td>${miniShape(a.v)}</td></tr>`;}).join("");}
+$("fgo").onclick=search;
+$("fpos").onchange=()=>setPos($("fpos").value);
+$("results").addEventListener("change",e=>{const c=e.target.closest(".chk");if(!c)return;const i=+c.dataset.i;
+  if(c.checked){picked=picked.filter(x=>x>=0);picked.push(i);if(picked.length>2){const drop=picked.shift();const el=document.querySelector(`.chk[data-i="${drop}"]`);if(el)el.checked=false;}}else picked=picked.filter(x=>x!==i);
+  renderCompare();});
+function poolOrCard(i){if(i>=0)return POOL[i];const u=U();const v=heroV||u.athlete.seasons[3];return {name:u.athlete.name,v,c:composite(v),cls:u.athlete.cls};}
+function renderCompare(){const u=U();if(picked.length<2){$("cmp").hidden=true;return;}const[a,b]=picked.map(poolOrCard);$("cmp").hidden=false;
+  $("cmpradar").innerHTML=radarSvg(u.facets,[{v:a.v,...GOLD},{v:b.v,...CREAM}],{nodots:true});
+  $("cmplegend").innerHTML=`<span><i></i>${esc(a.name)}</span><span><i style="background:#F4EFE4"></i>${esc(b.name)}</span><span><i class="d"></i>${esc(u.anchor)} · 10</span>`;
+  const diffs=u.facets.map((f,k)=>[f,a.v[k]-b.v[k]]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,3);
+  const sims=POOL.map((p,i)=>({p,s:similarity(p.v,a.v)})).filter(x=>x.p.name!==a.name&&x.p.name!==b.name).sort((x,y)=>y.s-x.s).slice(0,3);
+  $("cmptext").innerHTML=`<h3 style="font-family:var(--display);font-size:26px;font-weight:600">${esc(a.name)} <span class="muted">vs</span> ${esc(b.name)}</h3><p class="muted" style="margin:6px 0 12px">Composite ${a.c.toFixed(1)} vs ${b.c.toFixed(1)} · shape similarity ${similarity(a.v,b.v)}%. Where the shapes differ most:</p>`+diffs.map(([f,d])=>`<div class="note" style="margin-bottom:8px"><b class="${d>=0?"up":"down"}">${esc(f)}</b>${esc(d>=0?a.name:b.name)} by ${Math.abs(d).toFixed(1)}</div>`).join("")+
+   `<span class="k" style="display:block;margin-top:14px">Similar athletes to ${esc(a.name)}</span><div class="simrow">${sims.map(({p,s})=>`<span class="simi">${miniShape(p.v)}<span><b>${esc(p.name)}</b><em>${esc(p.cls)} · ${p.c.toFixed(1)}</em></span><i>${s}%</i></span>`).join("")}</div>`;}
+$("export").onclick=()=>{const u=U();const rows=[...document.querySelectorAll("#results tr")].map(tr=>POOL[+tr.querySelector(".chk").dataset.i]);
+  const head=["athlete","class","position","height",...u.facets.map(f=>f.toLowerCase().replace(/[^a-z0-9]+/g,"_")),"composite"];
+  $("csv").value=[head.join(","),...rows.map(a=>[a.name,a.cls,a.posKey,ft(a.ht).replace('"','in'),...a.v.map(x=>x.toFixed(1)),a.c.toFixed(1)].join(","))].join("\n");
+  $("exportbox").hidden=false;toast(`Shortlist of ${rows.length} ready (placeholder data).`);};
+$("copycsv").onclick=async()=>{try{await navigator.clipboard.writeText($("csv").value);toast("Copied.");}catch{$("csv").select();toast("Select all and copy.");}};
+
+/* presets: one tap to a coach's real question */
+const PRESETS=[
+ ["football","QB","QB 5.0+, processing rising",2,5,2],["football","DB","DB with ball skills 6+",2,6,-1],["football","RB","RB vision 5.0+, burst rising",0,5,1],
+ ["football","DL","Edge with bend 6+",3,6,-1],["football","OL","OL pass pro 5.0+, footwork rising",0,5,3],["basketball","G","Guard shooting 5.0+, clutch rising",1,5,7],
+ ["basketball","B","Big with rim protection 6+",1,6,-1],["soccer","M","Midfielder press resistance 5.0+",3,5,-1],["volleyball","OH","Outside hitter pass 5.0+",4,5,-1],
+ ["baseball","P","Pitcher command 5.0+, rising",1,5,1],["softball","PP","Slapper short game 6+",2,6,-1]];
+const PRESET_DEFAULT={};PRESETS.forEach(([s,p,,f,min,rise])=>{if(!PRESET_DEFAULT[s+":"+p])PRESET_DEFAULT[s+":"+p]={f,min,rise};});
+$("presets").innerHTML=PRESETS.map((p,i)=>`<button type="button" class="pre" data-pre="${i}">${esc(p[2])}</button>`).join("");
+$("presets").addEventListener("click",e=>{const b=e.target.closest("[data-pre]");if(!b)return;const[s,p,,f,min,rise]=PRESETS[+b.dataset.pre];
+  sport=s;pos=p;heroV=null;carV=null;renderAll();$("ffacet").value=f;$("fmin").value=min.toFixed(1);$("frise").value=rise;$("fht").value="99";search();
+  document.querySelectorAll(".pre").forEach(x=>x.classList.toggle("on",x===b));});
+
+/* ---------- sports ---------- */
+function renderSports(){$("sgrid").innerHTML=SPORT_ORDER.map(k=>{const S=DATA[k];return `<button class="sp" type="button" data-s="${k}" aria-pressed="${k===sport}"><b>${esc(S.label)}</b><span>${k==="football"||k==="basketball"||k==="soccer"?"GOAT at 9: the all-time great at each position":`GOAT at 9: ${esc(S.anchor)} (sport level; position anchors set with the engine)`}</span><ul>${S.order.map(p=>`<li>${esc(S.pos[p].name)}${SPORT_LEVEL.has(k)?"":` <span class="muted">· ${esc(S.pos[p].anchor)}</span>`}</li>`).join("")}</ul></button>`;}).join("");
+  $("sportbar").innerHTML=SPORT_ORDER.map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===sport}">${esc(DATA[k].short)}</button>`).join("");}
+function setSport(k){if(k===sport)return;sport=k;pos=DATA[k].order[0];heroV=null;carV=null;renderAll();}
+function setPos(p){if(p===pos)return;pos=p;heroV=null;carV=null;renderAll();}
+document.addEventListener("click",e=>{const b=e.target.closest("#sgrid [data-s], #sportbar [data-s]");if(b){setSport(b.dataset.s);toast(`${DATA[sport].label}: positions, facets and anchors changed.`);return;}
+  const p=e.target.closest("#posbar [data-p]");if(p){setPos(p.dataset.p);toast(`${DATA[sport].pos[pos].name}: eight facets, anchored to ${DATA[sport].pos[pos].anchor} at 9${SPORT_LEVEL.has(sport)?" (sport level)":""}.`);}});
+
+function renderAll(){renderSports();renderPosbar();buildPool();renderHero();renderCareer();renderClips();search();}
+renderScale();renderAll();
+
+/* ---------- calibration (method illustration) ---------- */
+const LEVELS=["Varsity starter","Best HS in country","D1 starter","Elite college","Olympian / pro star","Apex: all-time great"];
+const SHORT=["Varsity","Best HS","D1","Elite col.","Olympian/pro","Apex"];
+const TARGET=[2.5,4.0,5.2,7.3,7.45,9];
+const CAL=[["football:QB","Football · QB"],["football:RB","Football · RB"],["football:WR","Football · WR"],["football:TE","Football · TE"],["football:OL","Football · OL"],["football:DL","Football · DL"],["football:LB","Football · LB"],["football:DB","Football · DB"],["basketball:G","Basketball"],["soccer:F","Soccer"],["volleyball:OH","Volleyball"],["baseball:PP","Baseball"],["softball:P","Softball"]];
+const anchorOf=key=>{const[s,p]=key.split(":");return DATA[s].pos[p].anchor;};
+const UNITS={},JIT={},HEAD={};
+CAL.forEach(([key],ri)=>{const r=rng(hash(key)+11);UNITS[key]=[[41,118,63,0.82,1540,7.2,96,3.4,212,58,0.37,880,19][ri],0.9+r()*0.2];
+  JIT[key]=[0,(r()-.5)*.14,(r()-.5)*.14,(r()-.5)*.14,(r()-.5)*.1,0];
+  HEAD[key]=key==="basketball:G"?1.03:1.25+r()*0.6;});
+function rawFor(key,g){const[u,k]=UNITS[key];return u*Math.exp(k*Math.log(1+((g-2.5)/6.5)*6.2));}
+const RAW={};CAL.forEach(([key])=>RAW[key]=TARGET.map((g,i)=>rawFor(key,g+JIT[key][i])));
+function anchored(key,raw){const r=RAW[key],lo=Math.log(r[0]),hi=Math.log(r[5]);const[,k]=UNITS[key];
+  const t=(Math.exp((Math.log(raw)-lo)/k)-1)/(Math.exp((hi-lo)/k)-1);return Math.round((2.5+6.5*Math.max(0,t))*100)/100;}
+function naive(key,raw){const r=RAW[key],pool=r[4];const c=Math.min(raw,pool*HEAD[key]);
+  return Math.round((2.5+4.95*(Math.log(c/r[0])/Math.log(pool/r[0])))*100)/100;}
+let calMode="anchored";
+function grades(key){return RAW[key].map(x=>calMode==="anchored"?anchored(key,x):naive(key,x));}
+function renderCal(){const keys=CAL.map(c=>c[0]),L=170,R=970,top=40,rowH=46,X=g=>L+(R-L)*g/10,H=top+rowH*keys.length+30;
+  $("calchart").setAttribute("viewBox",`0 0 1000 ${H}`);
+  let s="";for(let g=0;g<=10;g++){s+=`<line x1="${X(g)}" y1="${top-14}" x2="${X(g)}" y2="${top+rowH*keys.length-20}" stroke="${g===9?"#8A6A33":g===10?"#4a4338":"#221f1a"}" ${g===10?'stroke-dasharray="2 4"':g===9?'stroke-dasharray="4 4"':""}/><text x="${X(g)}" y="${top-20}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#6E665A">${g}</text>`;}
+  CAL.forEach(([key,lbl],ri)=>{const y=top+ri*rowH+14,g=grades(key);const fb=key.startsWith("football");
+    s+=`<text x="0" y="${y+5}" font-family="Inter,sans-serif" font-size="14" font-weight="${fb?600:500}" fill="${fb?"#F4EFE4":"#CFC7B7"}">${esc(lbl)}</text><line x1="${X(0)}" y1="${y}" x2="${X(10)}" y2="${y}" stroke="#2A2620"/>`;
+    g.forEach((v,i)=>{const apex=i===5;s+=`<circle cx="${X(v).toFixed(1)}" cy="${y}" r="${apex?8:5}" fill="${apex?"#D4A24C":"#F4EFE4"}" opacity="${apex?1:.55+i*.08}" ${apex?'stroke="#0A0908" stroke-width="2"':""}><title>${esc(lbl)} · ${LEVELS[i]}${apex?` (${anchorOf(key)})`:""}: ${v.toFixed(2)}</title></circle>`;});
+    s+=`<text x="${X(g[5])-(g[5]>8?13:-13)}" y="${y-10}" text-anchor="${g[5]>8?"end":"start"}" font-family="JetBrains Mono,monospace" font-size="11" fill="#D4A24C">${esc(anchorOf(key))} ${g[5].toFixed(2)}</text>`;});
+  const yb=top+rowH*keys.length-2;
+  [1,2,3,4].forEach(i=>{const m=keys.reduce((a,k)=>a+grades(k)[i],0)/keys.length;s+=`<text x="${X(m)}" y="${yb+(i%2?0:16)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#A39A8A">${SHORT[i]}</text>`;});
+  $("calchart").innerHTML=s;
+  const G=Object.fromEntries(keys.map(k=>[k,grades(k)]));
+  const apexErr=Math.max(...keys.map(k=>Math.abs(G[k][5]-9)));
+  const spread=Math.max(...[1,2,3,4].map(i=>{const v=keys.map(k=>G[k][i]);return Math.max(...v)-Math.min(...v);}));
+  const mono=keys.every(k=>G[k].every((v,i)=>i===0||v>G[k][i-1]));
+  const gap=Math.min(...keys.map(k=>G[k][5]-G[k][4]));
+  const C=[[apexErr<=0.05,`Every GOAT = 9.00 ± 0.05`,`worst row off by ${apexErr.toFixed(2)}`],[spread<=0.3,`Levels align across sports and positions`,`max spread at one level: ${spread.toFixed(2)} (limit 0.30)`],[mono,`Order preserved`,mono?"every level above the one below, in every row":"a level fell below the one beneath it"],[gap>=1.5,`Apex not flat`,`smallest gap apex vs next level: ${gap.toFixed(2)} (needs ≥ 1.5)`]];
+  $("checks").innerHTML=C.map(([ok,t,d])=>`<div class="chk2 ${ok?"ok":"bad"}"><b>${ok?"✓ PASS":"✗ FAIL"} · ${esc(t)}</b><span>${esc(d)}</span></div>`).join("");
+  $("method").textContent=calMode==="anchored"
+   ?"How: each sport and each football position is pinned at two fixed reference points (an average varsity starter at 2.5, the all-time great at 9), and every athlete is placed between them on that row's own curve. The all-time great is a fixed input to calibration, 9 by definition, and 10 stays open: the ceiling nobody has reached yet. These checks run on every recalibration, and a release that fails any of them is blocked. Numbers on this chart are a method illustration, not engine output."
+   :"What went wrong: the curve was fit to the athlete pool, and facet ceilings were learned from the best athlete in that pool. The all-time great sits outside the pool, so their facets get clipped to the pool's best and they come back barely above a pro star. That's a flat anchor. Basketball, where the apex is furthest from the pool, flattens the most.";
+  renderApex();}
+function renderApex(){const a=$("apxA").value,b=$("apxB").value;const ga=grades(a)[5],gb=grades(b)[5];const lb=k=>CAL.find(c=>c[0]===k)[1];
+  $("apxout").innerHTML=[[a,ga],[b,gb]].map(([k,g])=>`<div><span>${esc(lb(k))} · ${esc(anchorOf(k))} · raw ${RAW[k][5].toPrecision(4)} in this row's own units</span><b>${g.toFixed(2)}</b><span>${Math.abs(g-9)<=0.05?"Pinned to the GOAT line of the shared scale, 9":"Off the GOAT line by "+(9-g).toFixed(2)}</span></div>`).join("");}
+{const opts=CAL.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");$("apxA").innerHTML=opts;$("apxB").innerHTML=opts;$("apxA").value="football:QB";$("apxB").value="basketball:G";}
+$("apxA").onchange=renderApex;$("apxB").onchange=renderApex;
+document.querySelector(".toggle").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;calMode=b.dataset.m;document.querySelectorAll(".toggle button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderCal();});
+renderCal();
+
+}
+</script>
+
+<script>
+(function(){
+const PARTNERS={"default": {"k": "For platforms \u00b7 why now", "h": "Every platform shows what happened. <em>FieldCheck IQ adds how good.</em>", "lede": "Video, stats, tracking and recruiting profiles are everywhere now. What no one offers is a calibrated judgment: how good an athlete is, against whom, and where they are headed, on one scale that means the same thing across positions and sports. FieldCheck IQ is built to sit on top of the data a platform already has.", "why": [["Measurement is solved", "Capture, stats and AI summaries describe what happened in detail. The decision about how good someone is still sits with whoever is watching."], ["Judgment is the gap", "A grade at every position against the all-time great at 9, so a 5.5 means the same level in football, basketball or volleyball."], ["Proof on the record", "Six calls sealed June 11, 2026, before the NBA Draft. All six resolved as called."], ["Athletes stay in control", "Free for athletes, no pay-to-rank, minors private without a guardian's consent, recruiting depth only after opt-in."]], "paths": [["01 \u00b7 Data", "Grade on your data", "Start with one sport at a handful of programs. FieldCheck IQ grades from film and stats you already hold."], ["02 \u00b7 Product", "Built in", "The shape on every athlete profile, search by position and shape, similar athletes, the clips loop."], ["03 \u00b7 Ownership", "Make it yours", "The engine, the calibration and the graded-clips dataset become part of your platform."]]}, "hudl": {"k": "Why now \u00b7 for Hudl", "h": "The film is already captured. <em>The judgment layer is the missing piece.</em>", "lede": "Hudl sits at the center of high school sports: more than 16,000 high school football programs, 40-plus sports and over 230,000 teams. It has built the capture, the data and the analysis, from Hudl IQ for evaluating football recruits to StatsBomb and Wyscout in soccer, Fastmodel in basketball, and Volleymetrics and Balltime in volleyball. FieldCheck IQ is designed to sit on top of all of that, as one judgment layer across those sports.", "why": [["Film shows what happened", "Every snap is already on film. Stats and Hudl IQ describe it in detail. Coaches still decide for themselves how good a player is and where he's headed."], ["FieldCheck IQ adds the judgment", "A calibrated grade at every position against the all-time great at 9, so a 5.5 quarterback and a 5.5 setter mean the same level."], ["Built on film you already have", "No new cameras. Graded clips fold into a shape that follows the athlete from varsity film to college."], ["Athletes and families stay in control", "Public profile basics, recruiting depth after opt-in, minors private without a guardian's consent. Free, no pay-for-placement."]], "paths": [["01 \u00b7 Data", "Grade on your film", "Football first, at a handful of high school programs. FieldCheck IQ grades from film and stats Hudl already holds."], ["02 \u00b7 Product", "Built in", "The shape on every athlete profile, recruiting search by position and shape, similar athletes, the clips loop."], ["03 \u00b7 Ownership", "Make it yours", "The engine, the cross-sport calibration and the graded-clips dataset become part of Hudl."]]}, "teamworks": {"k": "Why now \u00b7 for Teamworks", "h": "One athlete record from the top down. <em>FieldCheck IQ brings the bottom up.</em>", "lede": "Teamworks serves more than 7,000 organizations and has brought Synergy, PFF's enterprise business, Zelus, Telemetry and Sportlogiq under one roof, built for pro and college teams. The high school and amateur years, where every college roster starts, are the part of the athlete record that is still thin. FieldCheck IQ grades those years on the same calibrated scale the athlete carries forward.", "why": [["The record starts late", "College and pro data is deep. The years before college, where evaluation decides who gets a chance, have no consistent grade."], ["One scale, carried forward", "A high school grade and a college grade on the same eight facets against the same anchor, so development is measurable."], ["Fits recruiting workflows", "Search by position, shape and trajectory, compare athletes side by side, and export a shortlist."], ["Trust built in", "Free for athletes, no pay-to-rank, every prediction sealed before the outcome. Six calls sealed June 11, 2026, before the NBA Draft. All six resolved as called."]], "paths": [["01 \u00b7 Data", "Feed the record", "Football first: FieldCheck IQ grades for incoming recruits inside the athlete record."], ["02 \u00b7 Product", "Built in", "The shape and trajectory on each recruit, search by shape, similar athletes."], ["03 \u00b7 Ownership", "Make it yours", "The engine, calibration and amateur dataset become the front end of the Teamworks athlete record."]]}, "catapult": {"k": "Why now \u00b7 for Catapult", "h": "Physical data says what the body did. <em>FieldCheck IQ says how good the player is.</em>", "lede": "Catapult leads in athlete wearables and has moved into scouting with IMPECT, and its CEO has said scouting could become bigger than the core business. FieldCheck IQ adds an evaluation layer: a calibrated grade across eight facets, physical included, against the all-time great at each position, on one scale across sports.", "why": [["Physical is one of eight", "Speed and load matter. Talent, Mental IQ, Mindset and the rest decide who becomes great."], ["One scale across sports", "The same grade means the same level in soccer, basketball and football, which helps a multi-sport scouting product."], ["Explainable", "Every grade comes with the evidence that moved it and a plan to grow."], ["On the record", "Six calls sealed June 11, 2026, before the NBA Draft. All six resolved as called."]], "paths": [["01 \u00b7 Data", "Pair with physical", "Basketball or college football first: FieldCheck IQ grades alongside Catapult physical data at a few programs."], ["02 \u00b7 Product", "Built in", "The shape and trajectory inside the scouting product, search by shape."], ["03 \u00b7 Ownership", "Make it yours", "The engine and calibration become Catapult's evaluation layer."]]}, "on3": {"k": "Why now \u00b7 for On3 and Rivals", "h": "Families want an honest read. <em>An independent, free scale can sit next to the stars.</em>", "lede": "On3 and Rivals own the recruiting audience, with ratings and rankings that families and coaches follow closely. FieldCheck IQ is an independent scale that grades every athlete for free and can never be bought, shown alongside existing ratings rather than replacing them.", "why": [["Covers the rest of the field", "Stars cover the top prospects. FieldCheck IQ grades every athlete who has evidence, at every level."], ["Explains itself", "Eight facets and the evidence behind them, not just a rank."], ["Can't be bought", "No paid evaluations, no premium boosts. Every grade change is logged."], ["On the record", "Six calls sealed June 11, 2026, before the NBA Draft. All six resolved as called."]], "paths": [["01 \u00b7 Data", "Side by side", "Football first: show the FieldCheck IQ grade next to existing ratings on a set of profiles."], ["02 \u00b7 Product", "Built in", "Shape, trajectory and plain-language reasons on athlete pages."], ["03 \u00b7 Licensing", "License the scale", "An independent, free scale licensed to sit inside the recruiting experience, with FieldCheck IQ's independence kept."]]}, "playon": {"k": "Why now \u00b7 for PlayOn and MaxPreps", "h": "Every high school box score already lives here. <em>The grade belongs next to it.</em>", "lede": "MaxPreps carries stats, scores and rankings across 29 sports, with athlete profiles for high school players nationwide. FieldCheck IQ adds what a box score can't: a calibrated grade of how good the athlete is and where they're headed, on one scale across sports.", "why": [["Stats show production", "Points and yards depend on the team and the scheme. A grade separates the player from the situation."], ["One scale across 29 sports", "The same grade means the same level in every sport MaxPreps covers."], ["Free for families", "No pay-to-rank, ever. Minors private without a guardian's consent."], ["On the record", "Six calls sealed June 11, 2026, before the NBA Draft. All six resolved as called."]], "paths": [["01 \u00b7 Data", "Grade on your stats", "Football first, in a few states: grades from the stats MaxPreps already holds."], ["02 \u00b7 Product", "Built in", "The shape on athlete profiles, beside the box score."], ["03 \u00b7 Ownership", "Make it yours", "The engine and calibration become part of MaxPreps profiles."]]}, "veo": {"k": "Why now \u00b7 for Veo", "h": "Every match is filmed and tracked. <em>Now give each player a grade.</em>", "lede": "Veo puts AI cameras with clubs everywhere, with per-player stats, heat maps, highlight reels and Coach Assist. FieldCheck IQ turns that footage into a calibrated player grade, so a club, a player and a parent can see how good someone is and how to grow.", "why": [["Footage to judgment", "Per-player stats describe a match. The grade describes the player across matches."], ["Soccer first, every sport next", "The same scale works in basketball, football and beyond."], ["A plan, not just a number", "Each facet comes with a plain-language reason and a development plan."], ["Built for youth", "Minors private without a guardian's consent, free for players, no pay-to-rank."]], "paths": [["01 \u00b7 Data", "Grade on your footage", "Soccer first, at a handful of clubs already filming with Veo."], ["02 \u00b7 Product", "Built in", "A player grade inside Veo's analytics, next to the highlights."], ["03 \u00b7 Ownership", "Make it yours", "The engine and calibration become Veo's player grade."]]}, "utr": {"k": "Why now \u00b7 for UTR Sports", "h": "UTR proved one universal scale can win a sport. <em>FieldCheck IQ adds the why behind the number.</em>", "lede": "UTR rates players regardless of age, gender, geography or level, with more than 800,000 players rated. It is the closest thing to what FieldCheck IQ is building across sports. FieldCheck IQ adds eight explainable facets and a development plan behind the number, and a way to compare a tennis player's level with any other sport.", "why": [["Results say who wins", "A results-based rating is the gold standard for level. Facets explain why, and what to work on."], ["Same philosophy", "One scale for everyone, anchored and honest. FieldCheck IQ anchors the all-time great at 9."], ["Development plans", "Each facet comes with a plan, useful for juniors, parents and coaches."], ["Free for players", "No pay-to-rank, minors private without a guardian's consent."]], "paths": [["01 \u00b7 Data", "Tennis first", "A pilot with a set of junior and college players, showing FieldCheck IQ facets next to UTR."], ["02 \u00b7 Product", "Built in", "Facets and plans on player profiles."], ["03 \u00b7 Partnership", "Cross-sport", "UTR's rating plus FieldCheck IQ's facets as the bridge to other sports."]]}};
+const q=new URLSearchParams(location.search);let key=(q.get('for')||'').toLowerCase();
+if(!key){const m=location.hash.match(/for=([a-z0-9]+)/i);if(m)key=m[1].toLowerCase();}
+const P=PARTNERS[key]||PARTNERS['default'];
+const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+set('pK',esc(P.k));set('pH',P.h);set('pLede',esc(P.lede));
+set('pWhy',P.why.map(w=>'<div><b>'+esc(w[0])+'</b><p>'+esc(w[1])+'</p></div>').join(''));
+set('pPaths',P.paths.map(w=>'<div class="path"><span class="k">'+esc(w[0])+'</span><b>'+esc(w[1])+'</b><p>'+esc(w[2])+'</p></div>').join(''));
+document.documentElement.dataset.for=PARTNERS[key]?key:'default';
+})();
+</script>
+</body>
+</html>
