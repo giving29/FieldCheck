@@ -7,8 +7,10 @@ read -r -p "Deploy branch $(git rev-parse --abbrev-ref HEAD) to PROD? Type PROD 
 bash build-public.sh
 netlify deploy --prod --dir dist --functions netlify/functions --site "$SITE"
 FAIL=0
-for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md; do
-  C=$(curl -s -o /dev/null -w "%{http_code}" "$PROD$p"); [ "$C" = "200" ] && { echo "FAIL exposed $p"; FAIL=1; } || echo "ok   private $p ($C)"; done
+HOME_T=$(curl -s "$PROD/" | grep -o '<title>[^<]*' | head -1)
+for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md /.dev.vars; do
+  B=$(curl -s "$PROD$p" | head -c 4000); T=$(printf "%s" "$B" | grep -o '<title>[^<]*' | head -1)
+  if [ -z "$B" ] || [ "$T" = "$HOME_T" ]; then echo "ok   private $p (not served)"; else echo "FAIL exposed $p"; FAIL=1; fi; done
 for r in / /verdict /players /coaches /franchises /methodology /lovb /nba-draft /leaderboard; do
   C=$(curl -s -o /dev/null -w "%{http_code}" "$PROD$r"); [ "$C" = "200" ] && echo "ok   $r" || { echo "FAIL $r ($C)"; FAIL=1; }; done
 [ $FAIL -eq 0 ] && echo "PROD GATE PASSED" || { echo "PROD GATE FAILED"; exit 1; }
