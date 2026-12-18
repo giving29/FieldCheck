@@ -11,7 +11,8 @@ git checkout "$BRANCH"
 git pull --ff-only origin "$BRANCH"
 
 echo "== Deploying to DEV ($DEV), not prod =="
-netlify deploy --dir . --alias fieldcheck-dev --site "$SITE"
+bash build-public.sh
+netlify deploy --dir dist --functions netlify/functions --alias fieldcheck-dev --site "$SITE"
 
 echo "== Gate: every nav route must resolve to its own page, not the home title =="
 HOME_T=$(curl -s "$DEV/" | grep -o '<title>[^<]*' | head -1)
@@ -21,6 +22,7 @@ for r in /verdict /players /coaches /franchises /methodology /login /lovb /lovb-
   T=$(curl -s "$DEV$r" | grep -o '<title>[^<]*' | head -1)
   if [ "$T" = "$HOME_T" ] || [ -z "$T" ]; then echo "FAIL $r"; FAIL=1; else echo "ok   $r  ${T#<title>}"; fi
 done
+for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md; do C=$(curl -s -o /dev/null -w "%{http_code}" "$DEV$p"); [ "$C" = "200" ] && { echo "FAIL exposed $p"; FAIL=1; } || echo "ok   private $p ($C)"; done
 grep -q "crew of AI agents" <(curl -s "$DEV/") && echo "ok   home has the Agents section" || { echo "FAIL home missing Agents"; FAIL=1; }
 curl -s "$DEV/home-legacy" | grep -q "<title>" && echo "ok   /home-legacy (old home, one URL away)"
 [ $FAIL -eq 0 ] && echo "GATE PASSED. Review $DEV, then promote to prod only when you say so." || { echo "GATE FAILED. Do not promote."; exit 1; }

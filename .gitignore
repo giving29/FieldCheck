@@ -42,3 +42,4 @@ node_modules/
 .netlify/netlify.toml.damaged.*
 *.bak.*
 .netlify/
+dist/
