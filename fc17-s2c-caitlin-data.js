@@ -134,7 +134,7 @@ const CAITLIN_V17 = {
       confidence: "HIGH",
       generated_at: "2026-05-19T00:00:00Z",
       next_refresh: "2026-09-01",
-      reviewed_by: "25-PhD panel",
+      reviewed_by: "FieldCheck IQ engine",
       paragraphs: [
         "Caitlin Clark is a compressed-risk ICON profile — elite signal across Mindset, Talent, Mental/IQ, Competitiveness, with the Physical pillar acting as the gravity-well that defines her ceiling and floor. The 9.05 composite with 8.20–9.65 credible interval reflects exceptional skill and competitive engine balanced against frame-driven Physical ceiling (7.2 effective).",
         "Five active refinements (R1, R2, R3, R4, R5) make this one of the most actively-corrected profiles in the v1.7 cohort. R3 fires because of the 2.4-delta between Talent (9.6) and Physical (7.2) — interaction tension, not multiplicative gain. R1 compresses Physical for injury history + frame. R2 widens Mental Strength CI for #1-pick spotlight pressure. R4 blends Coachability across coach + teammate + observer. R5 widens Character CI on Harm-avoid (untested adult stress) and Composure (documented ref-frustration pattern).",

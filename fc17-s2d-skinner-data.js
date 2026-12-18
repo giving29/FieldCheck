@@ -130,7 +130,7 @@ const SKINNER_V17 = {
       confidence: "HIGH",
       generated_at: "2026-05-20T00:00:00Z",
       next_refresh: "2026-09-01",
-      reviewed_by: "25-PhD panel",
+      reviewed_by: "FieldCheck IQ engine",
       paragraphs: [
         "Avery Skinner is the clean-profile ELITE+ established-pro archetype — the v1.7 cohort's reference example of what 'no red flags, all signals positive' looks like at age 27. The 8.80 composite with 8.20–9.30 credible interval reflects elite Captain DNA (9.5), Coachability (9.5 with the tightest CI in the entire cohort), Character (9.0 MIN-floor with all sub-dims 9.0+), and Court IQ (8.8) — balanced against good-but-not-elite Talent (8.2) and Size + Reach (8.2) athletic ceiling.",
         "Only one active refinement — R4 Coachability bias correction — and it tightens her score rather than lowering it (coach quotes 9.7 + anonymous teammates 9.4 + independent observers 9.4 converge near-perfectly). R1, R2, R3, R5, R6 are all inactive: no injury history flags Physical, no compressed-pressure context spotlights Mental Strength, Talent and Physical sit at parity (delta 0.0 well below the 0.8 threshold so R3 doesn't fire), Character signals are fully tested at adult-stress level across college and pro, and Character MIN 9.0 sits well above the 7.0 cascade threshold. This is what a low-refinement clean profile looks like in v1.7 — contrast Caitlin Clark's 5-refinement compressed-risk profile or Caleb Williams' 3-refinement transition profile.",

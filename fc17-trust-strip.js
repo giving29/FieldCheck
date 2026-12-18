@@ -48,11 +48,6 @@
       label: 'canonical facets',
       detail: 'Character · Mindset · Mental Strength · Talent · Physical · Mental/IQ · Coachability · Competitiveness'
     },
-    phd_reviewers: {
-      value: '25',
-      label: 'PhD panel',
-      detail: 'reviewed framework + first cohort verdicts · documented dissents (1: Vance on Flagg)'
-    },
     pre_registered: {
       value: '50',
       label: 'pre-registered predictions',

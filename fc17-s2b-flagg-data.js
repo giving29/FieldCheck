@@ -133,7 +133,7 @@ const FLAGG_V17 = {
       confidence: "HIGH",
       generated_at: "2026-05-17T00:00:00Z",
       next_refresh: "2026-09-01",
-      reviewed_by: "25-PhD panel",
+      reviewed_by: "FieldCheck IQ engine",
       paragraphs: [
         "Cooper Flagg is the strongest pre-NBA profile we've scored since LeBron 2003. The 9.30 composite with 8.46–9.95 credible interval reflects elite measurements across seven of eight facets — Mindset, Mental Strength, Talent, Physical, Mental/IQ, Coachability, and Competitiveness all post above 9.0 with high observer agreement.",
         "The Character pillar is where the story tightens. MIN function returns 8.5, dragged down by Harm-avoidance — not because of any documented event, but because we have no adult-stress signal. The R5 refinement appropriately widens the credible interval rather than penalizing the score, but the flag stays visible. Honest is not the same as bearish.",

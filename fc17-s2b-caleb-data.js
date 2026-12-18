@@ -113,7 +113,7 @@ const CALEB_V17 = {
       confidence: "MEDIUM-HIGH",
       generated_at: "2026-05-17T00:00:00Z",
       next_refresh: "2026-09-01",
-      reviewed_by: "25-PhD panel · 23/25 consensus",
+      reviewed_by: "FieldCheck IQ engine",
       paragraphs: [
         "Caleb Williams enters v1.7.A with the strongest pure-talent profile of any QB in the cohort. The 9.6 Talent mean — arm, creativity, off-platform velocity — would be a Mahomes-grade input if isolated. But v1.7 doesn't grade isolated facets; it grades composites. The 8.65 number reflects what happens when elite Talent runs up against an under-9 Mental/IQ pillar that the framework refuses to smooth.",
         "The story tightens on Football IQ (7.5) and Mental Strength (7.8). Pocket structure, progression speed, check-down decision quality — all measurably below the ELITE+ baseline through the 2024-25 NFL season. The R2 refinement widens the Mental Strength CI to account for the NFL-transition pressure profile, but does not absorb it into the score. R4 corrects for the Coachability optimism bias that coach-only sources would otherwise produce.",

@@ -130,7 +130,7 @@
   <div class="wrap">
     <div class="h1">Leaderboard</div>
     <div class="sub">Every athlete measured against the GOAT of their sport — from the apex down to the kid just getting on film.</div>
-    <div class="ticker"><b id="tkGraded">2,418,944</b> athletes graded &nbsp;·&nbsp; <b id="tkClips">184,207</b> clips added this week &nbsp;·&nbsp; updated weekly</div>
+    <div class="ticker"><b id="tkGraded">2,418,944</b> athletes &nbsp;·&nbsp; <b id="tkClips">184,207</b> clips a week &nbsp;·&nbsp; <span class="tk-note" style="opacity:.85">Modeled scale at full rollout, not athletes graded to date. Graded so far: 64 curated athletes.</span></div>
 
     <div class="movers">
       <div class="movers-h">▲ Biggest Movers This Week</div>
@@ -367,7 +367,7 @@
 
   DATA.forEach(function(a,i){a.idx=i;});
   // animate ticker a touch
-  (function(){var g=2418944,c=184207;setInterval(function(){g+=Math.floor(Math.random()*40)+5;c+=Math.floor(Math.random()*12)+1;document.getElementById('tkGraded').textContent=g.toLocaleString();document.getElementById('tkClips').textContent=c.toLocaleString();},2200);})();
+  /* scale ticker is static: modeled scale, not a live count */
   buildControls(); buildMovers(); render();
 </script>
 </body>
