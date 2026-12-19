@@ -1,7 +1,11 @@
+/sealed-calls                      /sealed-calls.html                   200
+/agents                            /fc-agents.html                      200
+/accuracy                          /sealed-calls                        301!
+/accuracy.html                     /sealed-calls                        301!
+/track-record                      /sealed-calls                        301
 /v5-algorithm                      /v5-algorithm.html                   200
 /draft-intelligence                /fc-draft-intelligence.html          200
 /calibration                       /fc-calibration.html                 200
-/accuracy                          /fc-calibration.html                 200
 /trajectory                        /fieldcheck-trajectory.html          200
 /voice                             /fieldcheck-athlete-voice.html       200
 /add-me                            /fieldcheck-athlete-voice.html       200
