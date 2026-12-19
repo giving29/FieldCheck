@@ -1,3 +1,15 @@
+/about.html                        /about                               301!
+/fieldcheck-for-coaches.html       /coaches                             301!
+/fieldcheck-for-players.html       /players                             301!
+/fieldcheck-index.html             /                                    301!
+/fieldcheck-lovb.html              /lovb                                301!
+/fieldcheck-methodology.html       /methodology                         301!
+/calibration                       /sealed-calls                        301!
+/fc-calibration.html               /sealed-calls                        301!
+/gems                              /leaderboard                         301!
+/fieldcheck-gems.html              /leaderboard                         301!
+/diverge                           /sealed-calls                        301!
+/fieldcheck-diverge.html           /sealed-calls                        301!
 /sealed-calls                      /sealed-calls.html                   200
 /agents                            /fc-agents.html                      200
 /accuracy                          /sealed-calls                        301!
@@ -5,7 +17,6 @@
 /track-record                      /sealed-calls                        301
 /v5-algorithm                      /v5-algorithm.html                   200
 /draft-intelligence                /fc-draft-intelligence.html          200
-/calibration                       /fc-calibration.html                 200
 /trajectory                        /fieldcheck-trajectory.html          200
 /voice                             /fieldcheck-athlete-voice.html       200
 /add-me                            /fieldcheck-athlete-voice.html       200
@@ -25,7 +36,6 @@
 /lovb                              /lovb.html          200
 /players                           /for-players.html                    200
 /franchises                        /for-franchises.html                 200
-/gems                              /fieldcheck-gems.html                200
 /video-iq                          /fieldcheck-video-iq.html            200
 /fit                               /fieldcheck-fit.html                 200
 /class                             /fieldcheck-class.html               200
@@ -60,7 +70,6 @@
 /d/vc-8e2f11                        /d-vc-8e2f11.html                    200
 /gp/lovb-k7m2x9                     /gp-lovb-k7m2x9.html                 200
 /gp/deal-x8k3m1                     /lovb                                301
-/diverge                           /fieldcheck-diverge.html             200
 /home-legacy                       /                                    301
 # ── existing pages that had no route (2026-12-18 audit) ──
 /coach                             /fieldcheck-coach.html               200

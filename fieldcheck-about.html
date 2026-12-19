@@ -1,143 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About · FieldCheck IQ</title>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="FieldCheck IQ">
+<meta name="description" content="Built for the athlete nobody has seen yet: one honest grade, the same way for everyone, free for athletes.">
 <meta property="og:title" content="About · FieldCheck IQ">
-<meta property="og:description" content="Why FieldCheck exists. What it will never do. Who it&#x27;s for.">
-<meta property="og:url" content="https://fieldcheck-app.netlify.app/about">
+<meta property="og:description" content="Built for the athlete nobody has seen yet: one honest grade, the same way for everyone, free for athletes.">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="About · FieldCheck IQ">
-<meta name="twitter:description" content="Why FieldCheck exists. What it will never do. Who it&#x27;s for.">
-<meta name="description" content="Why FieldCheck exists. What it will never do. Who it's for.">
-<meta name="copyright" content="© 2026 ThinkDifferent Holdings">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09080A;--bg1:#100F14;--bg2:#181620;--ge:rgba(255,252,245,.12);--ge2:rgba(255,252,245,.06);--t:#F5F1E8;--t2:rgba(245,241,232,.70);--t3:rgba(245,241,232,.45);--t4:rgba(245,241,232,.25);--gold:#F5B800;--golds:rgba(245,184,0,.12);--goldl:rgba(245,184,0,.28);--moss:#6BAA5A;}
-*{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}
-body{background:var(--bg);color:var(--t);font-family:'Inter',-apple-system,sans-serif;line-height:1.7;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -8%,rgba(245,184,0,.065),transparent 60%);}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-.nav{position:sticky;top:0;z-index:90;background:rgba(9,8,10,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--ge)}
-.nav-i{max-width:760px;margin:0 auto;padding:0 24px;height:54px;display:flex;align-items:center;gap:24px}
-.brand{font-family:'Anton',sans-serif;font-size:18px;color:var(--t);text-decoration:none}.brand b{color:var(--gold)}
-.hero{padding:52px 0 36px}
-.ey{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:18px}.ey::before{content:"";width:18px;height:1px;background:var(--gold)}
-h1{font-family:'Anton',sans-serif;font-size:clamp(32px,5vw,58px);line-height:1.04;letter-spacing:-.016em;margin-bottom:20px}
-h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)}
-.lede{font-size:17px;color:var(--t2);line-height:1.75;margin-bottom:32px;max-width:640px}
-
-.body-section{margin-bottom:36px}
-h2{font-family:'Anton',sans-serif;font-size:clamp(18px,3vw,26px);letter-spacing:-.006em;margin-bottom:14px;color:var(--t)}
-h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)}
-p{font-size:15px;color:var(--t2);line-height:1.78;margin-bottom:14px}
-p strong{color:var(--t);font-weight:600}
-
-.six-things{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-.six-things li{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;background:var(--bg1);border:1px solid var(--ge2);border-radius:10px;font-size:14px;color:var(--t2);line-height:1.55}
-.six-things li::before{content:"✗";font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:rgba(255,92,58,.8);flex-shrink:0;margin-top:1px}
-
-.moat-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.moat-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--t2);line-height:1.55;padding:8px 0;border-bottom:1px solid var(--ge2)}
-.moat-list li:last-child{border-bottom:none}
-.moat-list li::before{content:"→";font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);flex-shrink:0;margin-top:2px}
-
-.holding-co{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--bg1);border:1px solid var(--ge);border-radius:12px;margin-bottom:16px}
-.hco-logo{font-family:'Anton',sans-serif;font-size:22px;color:var(--gold);flex-shrink:0}
-.hco-text{font-size:14px;color:var(--t2);line-height:1.6}
-.hco-text strong{color:var(--t)}
-
-.divider{height:1px;background:var(--ge2);margin:32px 0}
-
-.contact-box{padding:20px 22px;background:var(--bg1);border:1px solid var(--ge);border-radius:12px}
-.cb-label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.cb-links{display:flex;gap:14px;flex-wrap:wrap}
-.cb-link{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:8px 14px;border-radius:8px;border:1px solid var(--ge);color:var(--t3);text-decoration:none;transition:all .15s}
-.cb-link:hover{border-color:var(--goldl);color:var(--gold)}
-
-.footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--ge);font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1px;text-transform:uppercase;color:var(--t4);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.footer a{color:var(--t4);text-decoration:none}.footer a:hover{color:var(--gold)}
+:root{--bg:#0A0908;--soft:#13110E;--gold:#D4A24C;--gold-hi:#EEC067;--cream:#F5F1E8;--t2:rgba(245,241,232,.74);--muted:rgba(245,241,232,.55);--faint:rgba(245,241,232,.38);--line:rgba(212,162,76,.22);--rule:rgba(212,162,76,.1);--green:#9DBE92}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream)}
+body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(760px 520px at 50% 12%,rgba(212,162,76,.07),transparent 70%);z-index:0}
+a{color:var(--gold)}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:64px 24px 40px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);opacity:.82;text-align:center}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(38px,6vw,60px);letter-spacing:-1px;line-height:1.05;text-align:center;margin:16px 0 14px}
+h1 em,h3 em,.big em{color:var(--gold);font-style:italic;font-weight:500}
+.lede{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,2vw,19px);color:var(--t2);text-align:center;max-width:660px;margin:0 auto;line-height:1.55}
+h2{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin:64px 0 10px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:18px;height:1px;background:var(--gold)}
+h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(24px,3vw,30px);letter-spacing:-.4px;line-height:1.2;margin:0 0 12px}
+p{color:var(--t2);font-size:15.5px;margin:0 0 14px;max-width:720px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin-top:18px}
+.grid.g2{grid-template-columns:repeat(2,1fr)}.grid.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--soft);display:block;text-decoration:none;color:inherit}
+a.card:hover{border-color:rgba(212,162,76,.5)}
+.card b,.card .t{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:18px;color:var(--cream);margin-bottom:6px;line-height:1.25}
+.card span,.card .d{display:block;font-size:13.5px;line-height:1.55;color:rgba(245,241,232,.66)}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);border-radius:4px;padding:2px 6px;margin-bottom:10px}
+.tag.soon{border-color:var(--faint);color:var(--muted)}
+.num{font-family:'Playfair Display',Georgia,serif;font-size:34px;font-weight:600;color:var(--gold);line-height:1}
+.lab{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft);margin-top:18px}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:var(--faint);text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+td{padding:14px 16px;border-bottom:1px solid var(--rule);font-size:14px;vertical-align:top;color:var(--t2)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:'Playfair Display',Georgia,serif;font-size:17px;color:var(--cream)}
+td.g{font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--gold);white-space:nowrap}
+.note{border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin-top:20px;color:var(--t2);font-size:14.5px;line-height:1.65;max-width:760px}
+.ctas{margin:56px 0 10px;text-align:center}
+.cta{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#0A0908;background:var(--gold);border-radius:3px;padding:12px 18px;text-decoration:none}
+.cta:hover{background:var(--gold-hi)}
+.sec{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-left:18px;text-decoration:none}
+.sec:hover{color:var(--gold)}
+.code{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;background:#0E0C0A;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;color:#E8DCC4;white-space:pre;margin-top:14px}
+ul.clean{list-style:none;padding:0;margin:14px 0 0}
+ul.clean li{padding:9px 0;border-bottom:1px solid var(--rule);color:var(--t2);font-size:14.5px}
+ul.clean li b{color:var(--cream);font-weight:500}
+@media(max-width:820px){.grid,.grid.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{padding:40px 16px 30px}.grid,.grid.g2,.grid.g4{grid-template-columns:1fr}.sec{display:block;margin:16px 0 0}td,th{padding:11px 10px}.hide-sm{display:none}}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-i">
-  <a href="/" class="brand">Field<b>Check</b></a>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:rgba(245,241,232,.45)">About</div>
-</div></nav>
-<div class="wrap">
-<section class="hero">
-  <div class="ey">About FieldCheck</div>
-  <h1>Built for the<br>kid who doesn't<br>get <em>seen.</em></h1>
-  <p class="lede">College recruiting is a market. Markets have information asymmetry. The athletes with the best access to information — coaches, trainers, club networks, private college counselors — win that market. FieldCheck is the other side of that trade.</p>
-</section>
-
-<div class="body-section">
-  <h2>Why this <em>exists.</em></h2>
-  <p>Every year, hundreds of Division I athletes are misread. Undersized players with elite Mindset scores don't get offers because a scout saw one bad practice. First-generation athletes from rural states don't get callbacks because no one in their family knows how to navigate the process. Transfer portal prospects get dismissed because their production numbers look thin on a stat sheet that doesn't account for what system they were running in.</p>
-  <p>FieldCheck runs the public record through a five-layer model that doesn't care about your club pedigree or your AAU circuit. It cares about what the evidence says. The polygon doesn't lie. The shape is either there or it isn't.</p>
+<script src="/fc-topnav.js" data-footer="1"></script>
+<main class="wrap">
+<div class="eyebrow">Company &middot; About</div>
+<h1>Built for the athlete <em>nobody</em> has seen yet.</h1>
+<p class="lede">Recruiting and scouting run on access. The athletes with the best connections get seen first. FieldCheck IQ is the other side of that trade: one honest grade, the same way for everyone.</p>
+<h2>Why this exists</h2>
+<p>Every year, good athletes are misread. An undersized player with the competitiveness and mindset to make it gets passed over after one bad showcase. A first-generation athlete from a small town never gets a callback because nobody around them knows the process. A transfer gets dismissed because the numbers looked thin in a system that hid them.</p>
+<p>FieldCheck IQ reads the public record, local write-ups, film and the athlete's own clips, and grades eight facets against the greatest to ever play the position. It doesn't care about club pedigree or who you know. It cares about what the evidence shows.</p>
+<h2>What we will never do</h2>
+<ul class="clean">
+<li><b>Charge athletes</b> to see their own grade.</li>
+<li><b>Sell placement</b>, counseling or "guaranteed exposure" packages.</li>
+<li><b>Take advertising</b> from programs, agencies or recruiting services that could bias the grade.</li>
+<li><b>Share athlete data</b> with anyone without explicit consent, and a guardian's consent for minors.</li>
+<li><b>Inflate a grade</b> for a paying customer or partner.</li>
+<li><b>Treat pedigree as potential.</b></li>
+</ul>
+<p class="note">If FieldCheck IQ ever breaks one of these, that's the moment to stop trusting it.</p>
+<h2>What makes it different</h2>
+<div class="grid g2">
+<div class="card"><b>One strict scale</b><span>Graded against the greatest to ever play. They sit at 9; 10 stays open. A 7 means the same thing in every sport.</span></div>
+<div class="card"><b>Eight facets, not one number</b><span>Four you can see on the surface and four that only show over time. The shape shows where the number comes from.</span></div>
+<div class="card"><b>Calls sealed before the outcome</b><span>Predictions are logged first and scored in public. First batch: six of six at the 2026 NBA Draft.</span></div>
+<div class="card"><b>A crew of AI agents</b><span>Agents find the evidence, grade, build a development plan and keep score. People make the decisions.</span></div>
+<div class="card"><b>Honest about what it doesn't know</b><span>Thin evidence gets a careful, provisional read, labeled as such, never a confident guess.</span></div>
+<div class="card"><b>Free for athletes</b><span>Teams, scouts and platforms pay for their tools. Athletes never pay for their grade.</span></div>
 </div>
-
-<div class="divider"></div>
-
-<div class="body-section">
-  <h2>Six things FieldCheck<br>will <em>never</em> do.</h2>
-  <p>The recruiting industry runs on conflicts of interest. FieldCheck is designed around what we refuse to build.</p>
-  <ul class="six-things">
-    <li>Charge athletes to see their own verdict</li>
-    <li>Sell placement services, college counseling, or "guaranteed exposure" packages</li>
-    <li>Accept advertising from programs, agencies, or recruiting services that would bias the model</li>
-    <li>Share athlete data with third parties without explicit consent</li>
-    <li>Inflate scores for premium subscribers or partner programs</li>
-    <li>Build a ranking that treats potential as synonymous with pedigree</li>
-  </ul>
-  <p style="font-size:13px;color:var(--t3)">These six constraints are logged in the codebase, the roadmap, and this page. If you ever see FieldCheck violating one of them, that's the moment to stop trusting it.</p>
-</div>
-
-<div class="divider"></div>
-
-<div class="body-section">
-  <h2>What makes the<br>model <em>different.</em></h2>
-  <ul class="moat-list">
-    <li>Five-layer scoring across every sport — Physical, Mindset, Production, Defense, Pathway. Not a composite ranking system. A shape.</li>
-    <li>Opportunity-context adjustment — a walk-on from rural Mississippi with equal production to a 5-star California recruit is a different story. The model accounts for it.</li>
-    <li>Longitudinal trajectory — scores accumulate over time. A player trending from 7.5 to 8.8 over two seasons is more interesting than a static 8.5 with no movement.</li>
-    <li>Athlete voice layer — athletes can submit their own context. Not to override the model — to add what the public record can't see.</li>
-    <li>Calibration-first: 36 historical case anchors keep the number honest, and every forward call is sealed before the outcome. First sealed ledger: 6 of 6 resolved (2026 NBA Draft). The calibration dashboard is public.</li>
-    <li>Honest caveats — every verdict surfaces what the model doesn't know. Thin data is labeled thin data, not dressed up as insight.</li>
-  </ul>
-</div>
-
-<div class="divider"></div>
-
-<div class="body-section">
-  <h2>Who built it.</h2>
-  <div class="holding-co">
-    <div class="hco-logo">TDH</div>
-    <div class="hco-text"><strong>ThinkDifferent Holdings</strong> — a solo-founder AI product studio. FieldCheck is one of several tools in the XCheck portfolio built around a single thesis: trust layers where retail loses to information asymmetry. EdgeCheck, FieldCheck, RentCheck, SchoolCheck. Same framework. Different markets.</div>
-  </div>
-  <p>FieldCheck was built by a single founder using AI tools — no traditional development team. The moat isn't the code. The moat is the data layer, the calibration corpus, the scoring philosophy, and the six constraints above. The code is open to examination. The calibration is public. The methodology is documented.</p>
-</div>
-
-<div class="divider"></div>
-
-<div class="contact-box">
-  <div class="cb-label">// Get in touch</div>
-  <div class="cb-links">
-    <a href="mailto:hello@fieldcheck.ai" class="cb-link">hello@fieldcheck.ai</a>
-    <a href="/methodology" class="cb-link">Methodology →</a>
-    <a href="/calibration" class="cb-link">Calibration →</a>
-    <a href="/moat" class="cb-link">The six constraints →</a>
-    <a href="/" class="cb-link">Run a verdict →</a>
-  </div>
-</div>
-
-<div class="footer">
-  <span>© 2026 ThinkDifferent Holdings · FieldCheck IQ</span>
-  <span><a href="/methodology">Methodology</a> · <a href="/pricing">Pricing</a> · <a href="/calibration">Calibration</a></span>
-</div>
-</div>
+<h2>Who builds it</h2>
+<p>FieldCheck IQ is built by ThinkDifferent Holdings, an AI-native product studio. It's built AI-first by a solo founder working with a crew of agents, with the grade, the scale and the rules above as the core of the product.</p>
+<div class="ctas"><a class="cta" href="/#grade">Get your grade</a><a class="sec" href="/methodology">How the read works &rarr;</a><a class="sec" href="/sealed-calls">Sealed calls &rarr;</a></div>
+</main>
 </body>
 </html>

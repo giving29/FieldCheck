@@ -273,7 +273,7 @@ body::before{
 
 /* ═══════════════ COLOPHON · FOOTER ═══════════════ */
 .colophon{position:relative;z-index:2;border-top:1px solid var(--rule);padding:52px 28px 36px;text-align:left}
-.colophon-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;max-width:1240px;margin:0 auto 36px}
+.colophon-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:48px;max-width:1240px;margin:0 auto 36px}
 .colophon-brand-block{display:flex;flex-direction:column;gap:10px}
 .colophon-brand{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;letter-spacing:-.005em;color:var(--t);display:flex;align-items:baseline;gap:0;line-height:1}
 .colophon-brand .field{font-style:italic}
@@ -421,7 +421,7 @@ body::before{
 
 <!-- ═══════════════ NAV ═══════════════ -->
 <section id="ephero">
-  <nav class="fctn" aria-label="Main"><div class="fctn-menus"><div class="fctn-m"><a class="fctn-top" href="/leaderboard" aria-haspopup="true" aria-expanded="false">Leaderboard<span class="fctn-c" aria-hidden="true">▾</span></a><div class="fctn-dd" role="menu"><a role="menuitem" href="/leaderboard#scale"><span class="fctn-t">How the scale works</span><span class="fctn-s">What 4, 7 and 9 mean</span></a><a role="menuitem" href="/leaderboard#board"><span class="fctn-t">The board</span><span class="fctn-s">Every graded athlete, one scale</span></a><a role="menuitem" href="/sports/football"><span class="fctn-t">Football</span><span class="fctn-s">Live</span></a><a role="menuitem" href="/sports/basketball"><span class="fctn-t">Basketball</span><span class="fctn-s">Live</span></a><a role="menuitem" href="/sports"><span class="fctn-t">All sports</span><span class="fctn-s">Soccer, tennis, volleyball and more</span></a><a role="menuitem" href="/gems"><span class="fctn-t">Hidden gems</span><span class="fctn-s">Ahead of the consensus</span></a><a role="menuitem" href="/nba-draft"><span class="fctn-t">2026 NBA Draft call</span><span class="fctn-s">Sealed Jun 11, 6 of 6</span></a></div></div><div class="fctn-m"><a class="fctn-top" href="/methodology" aria-haspopup="true" aria-expanded="false">Intelligence<span class="fctn-c" aria-hidden="true">▾</span></a><div class="fctn-dd" role="menu"><a role="menuitem" href="/methodology"><span class="fctn-t">How the read works</span><span class="fctn-s">Eight facets, against the GOAT</span></a><a role="menuitem" href="/agents"><span class="fctn-t">The agents</span><span class="fctn-s">The crew that runs the engine</span></a><a role="menuitem" href="/sealed-calls"><span class="fctn-t">Sealed calls</span><span class="fctn-s">Graded before the outcome</span></a><a role="menuitem" href="/calibration"><span class="fctn-t">Calibration</span><span class="fctn-s">Backtest on 36 past draft cases</span></a><a role="menuitem" href="/pricing"><span class="fctn-t">Pricing</span></a></div></div><div class="fctn-m"><a class="fctn-top" href="/coaches" aria-haspopup="true" aria-expanded="false">For teams<span class="fctn-c" aria-hidden="true">▾</span></a><div class="fctn-dd" role="menu"><a role="menuitem" href="/coaches"><span class="fctn-t">Coaches &amp; programs</span><span class="fctn-s">Find players who fit</span></a><a role="menuitem" href="/franchises"><span class="fctn-t">Scouts &amp; franchises</span><span class="fctn-s">A second read on every prospect</span></a><a role="menuitem" href="/fc-iq-api"><span class="fctn-t">Platforms &amp; API</span><span class="fctn-s">The grade inside your product</span></a><a role="menuitem" href="/demo"><span class="fctn-t">See the demo</span></a></div></div></div><div class="fctn-right"><a class="fctn-login" href="/login" data-fc-auth>Log in</a><a class="fctn-cta" href="#srch" data-fctn-grade>Get your grade</a></div></nav>
+  <nav class="fctn" aria-label="Main"><div class="fctn-menus"><div class="fctn-m"><a class="fctn-top" href="/leaderboard" aria-haspopup="true" aria-expanded="false">Leaderboard<span class="fctn-c" aria-hidden="true">▾</span></a><div class="fctn-dd" role="menu"><a role="menuitem" href="/leaderboard"><span class="fctn-t">The board</span><span class="fctn-s">Every graded athlete, one scale</span></a><a role="menuitem" href="/sports/football"><span class="fctn-t">Football</span><span class="fctn-s">Live</span></a><a role="menuitem" href="/sports/basketball"><span class="fctn-t">Basketball</span><span class="fctn-s">Live</span></a><a role="menuitem" href="/sports"><span class="fctn-t">All sports</span><span class="fctn-s">Soccer, tennis, volleyball and more</span></a><a role="menuitem" href="/nba-draft"><span class="fctn-t">2026 NBA Draft call</span><span class="fctn-s">Sealed June 11, 6 of 6</span></a></div></div><div class="fctn-m"><a class="fctn-top" href="/methodology" aria-haspopup="true" aria-expanded="false">Intelligence<span class="fctn-c" aria-hidden="true">▾</span></a><div class="fctn-dd" role="menu"><a role="menuitem" href="/methodology"><span class="fctn-t">How the read works</span><span class="fctn-s">Eight facets, against the greatest</span></a><a role="menuitem" href="/methodology#scale"><span class="fctn-t">How the scale works</span><span class="fctn-s">What 4, 7 and 9 mean</span></a><a role="menuitem" href="/agents"><span class="fctn-t">The agents</span><span class="fctn-s">The crew that runs the engine</span></a><a role="menuitem" href="/sealed-calls"><span class="fctn-t">Sealed calls</span><span class="fctn-s">Graded before the outcome</span></a><a role="menuitem" href="/pricing"><span class="fctn-t">Pricing</span><span class="fctn-s">Free for athletes</span></a></div></div><div class="fctn-m"><a class="fctn-top" href="/coaches" aria-haspopup="true" aria-expanded="false">For teams<span class="fctn-c" aria-hidden="true">▾</span></a><div class="fctn-dd" role="menu"><a role="menuitem" href="/coaches"><span class="fctn-t">Coaches &amp; programs</span><span class="fctn-s">Find players who fit</span></a><a role="menuitem" href="/franchises"><span class="fctn-t">Scouts &amp; franchises</span><span class="fctn-s">A second read on every prospect</span></a><a role="menuitem" href="/fc-iq-api"><span class="fctn-t">Platforms &amp; API</span><span class="fctn-s">The grade inside your product</span></a><a role="menuitem" href="/demo"><span class="fctn-t">See the demo</span><span class="fctn-s">A guided look at the product</span></a></div></div></div><div class="fctn-right"><a class="fctn-login" href="/login" data-fc-auth>Log in</a><a class="fctn-cta" href="#srch" data-fctn-grade>Get your grade</a></div></nav>
   <main class="stage">
     <div class="hero-eyebrow">AI-native · a proprietary athletic-data moat</div>
     <a class="logo" href="/"><span class="f">Field</span><span class="c">Check</span><span class="iq">IQ</span></a>
@@ -432,7 +432,7 @@ body::before{
       <div class="ac" id="acDrop"></div>
     </div>
     <div class="tag tag-bot">Before the <span class="em">world</span> does.</div>
-    <div class="hero-ai-sub">An <b>AI-native engine</b>, run by a crew of agents, that grades every athlete in every sport, football and basketball to tennis, against the greatest to ever play &mdash; and trains on its own outcomes. <b>The data it produces is the moat.</b></div>
+    <div class="hero-ai-sub">An <b>AI-native engine</b>, run by a crew of agents, that grades every athlete in every sport, football and basketball to tennis, against the greatest to ever play &mdash; and is built to learn from its own outcomes. <b>The data it produces is the moat.</b></div>
     <div class="verdict" id="verdict">
       <div class="vz-poly"><svg id="radar" viewBox="0 0 300 300" width="340" height="340"></svg></div>
       <div class="vz-meta">
@@ -1850,7 +1850,7 @@ function verdict(n){return '/fieldcheck-verdict.html?q='+encodeURIComponent(n);}
     <a class="aud-card" href="/players">
       <div class="aud-card-tag">For</div>
       <h3 class="aud-card-h">Players<br>&amp; <i>Families</i></h3>
-      <div class="aud-card-cta">Find my verdict <span class="arrow">→</span></div>
+      <div class="aud-card-cta">Get my grade <span class="arrow">→</span></div>
     </a>
 
     <a class="aud-card" href="/coaches">
@@ -1872,36 +1872,39 @@ function verdict(n){return '/fieldcheck-verdict.html?q='+encodeURIComponent(n);}
   <div class="colophon-grid">
     <div class="colophon-brand-block">
       <div class="colophon-brand"><span class="field">Field</span><span class="check">Check</span><span class="iq">IQ</span></div>
-      <div class="colophon-tag">The AI-native athletic intelligence layer the entire sport never had. An engine that grades every athlete — and never writes anyone off.</div>
+      <div class="colophon-tag">Every athlete, every sport, graded against the greatest to ever play. Free for athletes. No grade for sale.</div>
     </div>
     <div>
-      <div class="colophon-col-title">Player</div>
+      <div class="colophon-col-title">Athletes</div>
       <a href="/#grade" class="colophon-col-link">Get your grade</a>
-      <a href="/gems" class="colophon-col-link">Hidden gems</a>
-      <a href="/video-iq" class="colophon-col-link">Video IQ</a>
+      <a href="/leaderboard" class="colophon-col-link">The leaderboard</a>
+      <a href="/sports/football" class="colophon-col-link">Football</a>
+      <a href="/sports/basketball" class="colophon-col-link">Basketball</a>
+      <a href="/sports" class="colophon-col-link">All sports</a>
     </div>
     <div>
-      <div class="colophon-col-title">For you</div>
-      <a href="/players" class="colophon-col-link">Players &amp; families</a>
-      <a href="/coaches" class="colophon-col-link">Coaches</a>
-      <a href="/franchises" class="colophon-col-link">Franchises</a>
-      <a href="/fit" class="colophon-col-link">Program fit</a>
-    </div>
-    <div>
-      <div class="colophon-col-title">Proof</div>
+      <div class="colophon-col-title">Intelligence</div>
+      <a href="/methodology" class="colophon-col-link">How the read works</a>
+      <a href="/methodology#scale" class="colophon-col-link">How the scale works</a>
+      <a href="/agents" class="colophon-col-link">The agents</a>
       <a href="/sealed-calls" class="colophon-col-link">Sealed calls</a>
-      <a href="/nba-draft" class="colophon-col-link">NBA Draft call</a>
-      <a href="/leaderboard" class="colophon-col-link">Leaderboard</a>
-      <a href="/lovb" class="colophon-col-link">LOVB</a>
-      <a href="/lovb-vs-mlv" class="colophon-col-link">LOVB vs MLV</a>
+      <a href="/nba-draft" class="colophon-col-link">2026 NBA Draft call</a>
+    </div>
+    <div>
+      <div class="colophon-col-title">Teams</div>
+      <a href="/coaches" class="colophon-col-link">Coaches &amp; programs</a>
+      <a href="/franchises" class="colophon-col-link">Scouts &amp; franchises</a>
+      <a href="/fc-iq-api" class="colophon-col-link">Platforms &amp; API</a>
+      <a href="/demo" class="colophon-col-link">See the demo</a>
+      <a href="/pricing" class="colophon-col-link">Pricing</a>
     </div>
     <div>
       <div class="colophon-col-title">Company</div>
       <a href="/about" class="colophon-col-link">About</a>
-      <a href="/methodology" class="colophon-col-link">Intelligence</a>
-      <a href="/more" class="colophon-col-link">All tools</a>
+      <a href="/lovb" class="colophon-col-link">LOVB case study</a>
+      <a href="/login" class="colophon-col-link">Log in</a>
     </div>
-  </div>
+    </div>
   <div class="colophon-bottom">
     <span>© 2026 ThinkDifferent Holdings · FieldCheck IQ</span>
   </div>
@@ -1918,31 +1921,27 @@ function verdict(n){return '/fieldcheck-verdict.html?q='+encodeURIComponent(n);}
     baseball:['CLUTCH','MINDSET','ATHLETICISM','TOOLS','DURABILITY','BASEBALL IQ','DISCIPLINE','COMPETE']
   };
   var POLY=[
-    {n:'Stephen Curry',     team:'GOLDEN STATE WARRIORS \u00B7 G \u00B7 NBA \u00B7 38', num:'9.40', tier:'ELITE+', sp:'bball',    r:[.97,.96,.74,.99,.56,.97,.92,.95]},
-    {n:'Lionel Messi',      team:'INTER MIAMI \u00B7 F \u00B7 MLS \u00B7 38',          num:'9.70', tier:'ELITE+', sp:'soccer',   r:[.96,.96,.78,.99,.62,.99,.99,.95]},
-    {n:'Novak Djokovic',    team:'ATP TOUR \u00B7 SINGLES \u00B7 TENNIS \u00B7 39',   num:'9.60', tier:'ELITE+', sp:'tennis',   r:[.98,.99,.90,.95,.92,.97,.96,.99]},
-    {n:'Tom Brady',         team:'NFL \u00B7 QB \u00B7 LEGEND',                       num:'9.60', tier:'ELITE+', sp:'fb',       r:[.99,.99,.55,.90,.86,.99,.95,.99]},
-    {n:'Serena Williams',   team:'WTA \u00B7 SINGLES \u00B7 TENNIS \u00B7 LEGEND',    num:'9.70', tier:'ELITE+', sp:'tennis',   r:[.99,.98,.95,.97,.88,.94,.90,.99]},
-    {n:'LeBron James',      team:'LOS ANGELES LAKERS \u00B7 F \u00B7 NBA \u00B7 41',  num:'9.50', tier:'ELITE+', sp:'bball',    r:[.94,.95,.96,.95,.86,.96,.88,.95]},
-    {n:'Cristiano Ronaldo', team:'AL NASSR \u00B7 F \u00B7 SOCCER \u00B7 41',         num:'9.40', tier:'ELITE+', sp:'soccer',   r:[.92,.96,.92,.95,.90,.90,.85,.99]},
-    {n:'Patrick Mahomes',   team:'KANSAS CITY CHIEFS \u00B7 QB \u00B7 NFL \u00B7 30', num:'9.20', tier:'ELITE+', sp:'fb',       r:[.95,.95,.84,.97,.80,.97,.88,.96]},
-    {n:'Shohei Ohtani',     team:'LOS ANGELES DODGERS \u00B7 DH/SP \u00B7 MLB \u00B7 31', num:'9.40', tier:'ELITE+', sp:'baseball', r:[.94,.92,.95,.99,.84,.92,.86,.96]},
-    {n:'Caitlin Clark',     team:'INDIANA FEVER \u00B7 G \u00B7 WNBA \u00B7 24',      num:'8.90', tier:'ELITE+', sp:'bball',    r:[.90,.90,.70,.95,.55,.95,.82,.92]},
-    {n:'Victor Wembanyama', team:'SAN ANTONIO SPURS \u00B7 C \u00B7 NBA \u00B7 22',  num:'8.90', tier:'ELITE+', sp:'bball',    r:[.85,.88,.92,.95,.99,.88,.85,.92]},
-    {n:'Cooper Flagg',      team:'DALLAS MAVERICKS \u00B7 F \u00B7 NBA \u00B7 19',    num:'8.70', tier:'ELITE+', sp:'bball',    r:[.80,.85,.92,.90,.90,.82,.88,.90]},
-    {n:'AJ Dybantsa',       team:'BYU \u00B7 F \u00B7 MEN\u2019S BASKETBALL \u00B7 18', num:'8.50', tier:'ELITE+', sp:'bball',  r:[.78,.80,.90,.88,.85,.76,.80,.84]},
-    {n:'Cameron Boozer',    team:'DUKE \u00B7 F \u00B7 MEN\u2019S BASKETBALL \u00B7 18', num:'8.50', tier:'ELITE+', sp:'bball', r:[.78,.82,.86,.88,.84,.80,.86,.86]},
-    {n:'JuJu Watkins',      team:'USC \u00B7 G \u00B7 WOMEN\u2019S BASKETBALL \u00B7 20', num:'8.60', tier:'ELITE+', sp:'bball', r:[.85,.86,.80,.90,.60,.88,.80,.90]},
-    {n:'Paige Bueckers',    team:'DALLAS WINGS \u00B7 G \u00B7 WNBA \u00B7 24',       num:'8.70', tier:'ELITE+', sp:'bball',    r:[.84,.88,.74,.90,.58,.92,.86,.86]},
-    {n:'Caleb Williams',    team:'CHICAGO BEARS \u00B7 QB \u00B7 NFL \u00B7 24',      num:'8.50', tier:'ELITE+', sp:'fb',       r:[.80,.82,.88,.90,.78,.85,.80,.86]},
-    {n:'Lamar Jackson',     team:'BALTIMORE RAVENS \u00B7 QB \u00B7 NFL \u00B7 29',  num:'8.90', tier:'ELITE+', sp:'fb',       r:[.88,.88,.98,.88,.72,.90,.85,.94]},
-    {n:'Carlos Alcaraz',    team:'ATP TOUR \u00B7 SINGLES \u00B7 TENNIS \u00B7 23',  num:'8.90', tier:'ELITE+', sp:'tennis',   r:[.92,.90,.96,.95,.85,.90,.92,.95]},
-    {n:'Paul Skenes',       team:'PITTSBURGH PIRATES \u00B7 SP \u00B7 MLB \u00B7 24', num:'8.70', tier:'ELITE+', sp:'baseball', r:[.88,.90,.88,.95,.80,.90,.85,.94]},
-    {n:'Breanna Stewart',   team:'NEW YORK LIBERTY \u00B7 F \u00B7 WNBA \u00B7 31',  num:'8.90', tier:'ELITE+', sp:'bball',    r:[.90,.92,.85,.92,.80,.90,.88,.94]},
-    {n:'Sabrina Ionescu',   team:'NEW YORK LIBERTY \u00B7 G \u00B7 WNBA \u00B7 28',  num:'8.50', tier:'ELITE+', sp:'bball',    r:[.86,.86,.74,.88,.60,.88,.82,.86]},
-    {n:'Darryn Peterson',   team:'KANSAS \u00B7 G \u00B7 MEN\u2019S BASKETBALL \u00B7 18', num:'8.40', tier:'ELITE+', sp:'bball', r:[.80,.80,.86,.86,.72,.80,.80,.84]},
-    {n:'Sarah Strong',      team:'UCONN \u00B7 F \u00B7 WOMEN\u2019S BASKETBALL \u00B7 19', num:'8.30', tier:'ELITE', sp:'bball', r:[.80,.82,.82,.85,.78,.82,.88,.84]},
-    {n:'Tyran Stokes',      team:'NOTRE DAME HS \u00B7 F \u00B7 MEN\u2019S BASKETBALL \u00B7 17', num:'7.40', tier:'ELITE', sp:'bball', r:[.70,.72,.82,.80,.78,.68,.74,.80]}
+    {n:'Stephen Curry', team:'GOLDEN STATE WARRIORS \u00B7 G \u00B7 NBA', num:'8.5', tier:'ELITE+', sp:'bball', r:[0.88,0.87,0.67,0.9,0.51,0.88,0.83,0.86]},
+    {n:'Lionel Messi', team:'INTER MIAMI \u00B7 F \u00B7 MLS', num:'9.0', tier:'ICON', sp:'soccer', r:[0.89,0.89,0.72,0.9,0.58,0.9,0.9,0.88]},
+    {n:'Novak Djokovic', team:'ATP TOUR \u00B7 SINGLES \u00B7 TENNIS', num:'9.0', tier:'ICON', sp:'tennis', r:[0.9,0.9,0.84,0.89,0.86,0.9,0.9,0.9]},
+    {n:'Tom Brady', team:'NFL \u00B7 QB \u00B7 LEGEND', num:'9.0', tier:'ICON', sp:'fb', r:[0.9,0.9,0.52,0.84,0.81,0.9,0.89,0.9]},
+    {n:'Serena Williams', team:'WTA \u00B7 SINGLES \u00B7 TENNIS \u00B7 LEGEND', num:'9.0', tier:'ICON', sp:'tennis', r:[0.9,0.9,0.88,0.9,0.82,0.87,0.84,0.9]},
+    {n:'LeBron James', team:'LOS ANGELES LAKERS \u00B7 F \u00B7 NBA', num:'8.6', tier:'ELITE+', sp:'bball', r:[0.85,0.86,0.87,0.86,0.78,0.87,0.8,0.86]},
+    {n:'Cristiano Ronaldo', team:'AL NASSR \u00B7 F \u00B7 SOCCER', num:'8.7', tier:'ELITE+', sp:'soccer', r:[0.85,0.89,0.85,0.88,0.83,0.83,0.79,0.9]},
+    {n:'Patrick Mahomes', team:'KANSAS CITY CHIEFS \u00B7 QB \u00B7 NFL', num:'8.6', tier:'ELITE+', sp:'fb', r:[0.89,0.89,0.79,0.9,0.75,0.9,0.82,0.9]},
+    {n:'Shohei Ohtani', team:'LOS ANGELES DODGERS \u00B7 DH/SP \u00B7 MLB', num:'8.7', tier:'ELITE+', sp:'baseball', r:[0.87,0.85,0.88,0.9,0.78,0.85,0.8,0.89]},
+    {n:'Caitlin Clark', team:'INDIANA FEVER \u00B7 G \u00B7 WNBA', num:'8.4', tier:'STAR', sp:'bball', r:[0.85,0.85,0.66,0.9,0.52,0.9,0.77,0.87]},
+    {n:'Victor Wembanyama', team:'SAN ANTONIO SPURS \u00B7 C \u00B7 NBA', num:'8.0', tier:'STAR', sp:'bball', r:[0.76,0.79,0.83,0.85,0.89,0.79,0.76,0.83]},
+    {n:'AJ Dybantsa', team:'2026 NBA DRAFT \u00B7 PICK 1 \u00B7 F', num:'7.4', tier:'STAR', sp:'bball', r:[0.68,0.7,0.78,0.77,0.74,0.66,0.7,0.73]},
+    {n:'Cameron Boozer', team:'2026 NBA DRAFT \u00B7 PICK 3 \u00B7 F', num:'7.4', tier:'STAR', sp:'bball', r:[0.68,0.71,0.75,0.77,0.73,0.7,0.75,0.75]},
+    {n:'Paige Bueckers', team:'DALLAS WINGS \u00B7 G \u00B7 WNBA', num:'8.2', tier:'STAR', sp:'bball', r:[0.79,0.83,0.7,0.85,0.55,0.87,0.81,0.81]},
+    {n:'Caleb Williams', team:'CHICAGO BEARS \u00B7 QB \u00B7 NFL', num:'8.0', tier:'STAR', sp:'fb', r:[0.75,0.77,0.83,0.85,0.73,0.8,0.75,0.81]},
+    {n:'Lamar Jackson', team:'BALTIMORE RAVENS \u00B7 QB \u00B7 NFL', num:'8.3', tier:'STAR', sp:'fb', r:[0.82,0.82,0.9,0.82,0.67,0.84,0.79,0.88]},
+    {n:'Carlos Alcaraz', team:'ATP TOUR \u00B7 SINGLES \u00B7 TENNIS', num:'8.3', tier:'STAR', sp:'tennis', r:[0.86,0.84,0.9,0.89,0.79,0.84,0.86,0.89]},
+    {n:'Paul Skenes', team:'PITTSBURGH PIRATES \u00B7 SP \u00B7 MLB', num:'8.1', tier:'STAR', sp:'baseball', r:[0.82,0.84,0.82,0.88,0.74,0.84,0.79,0.88]},
+    {n:'Breanna Stewart', team:'NEW YORK LIBERTY \u00B7 F \u00B7 WNBA', num:'8.4', tier:'STAR', sp:'bball', r:[0.85,0.87,0.8,0.87,0.76,0.85,0.83,0.89]},
+    {n:'Sabrina Ionescu', team:'NEW YORK LIBERTY \u00B7 G \u00B7 WNBA', num:'8.1', tier:'STAR', sp:'bball', r:[0.82,0.82,0.71,0.84,0.57,0.84,0.78,0.82]},
+    {n:'Darryn Peterson', team:'2026 NBA DRAFT \u00B7 PICK 2 \u00B7 G', num:'7.4', tier:'STAR', sp:'bball', r:[0.7,0.7,0.76,0.76,0.63,0.7,0.7,0.74]}
   ];
 
   var DRAW=5000, CYCLE=10000;
@@ -2136,7 +2135,7 @@ function renderAC(v){
       '<span class="ac-icon">'+a.i+'</span>'+
       '<span class="ac-name">'+a.n+'</span>'+
       '<span class="ac-detail">'+a.p+' \u00B7 '+a.s.replace(/-/g,' ')+'</span>'+
-      '<span class="ac-score">'+a.fc.toFixed(2)+'</span></div>';
+      '</div>';
   }).join('');
   _acd.classList.add('open');
 }

@@ -13,7 +13,7 @@
   --bg:#0A0908;--bg1:#110F0D;--bg2:#1A1715;--bg3:#221F1C;
   --ge:rgba(255,252,245,.13);--ge2:rgba(255,252,245,.07);
   --t:#F5F1E8;--t2:rgba(245,241,232,.70);--t3:rgba(245,241,232,.45);--t4:rgba(245,241,232,.25);
-  --gold:#F5B800;--golds:rgba(245,184,0,.12);--goldl:rgba(245,184,0,.28);
+  --gold:#D4A24C;--golds:rgba(245,184,0,.12);--goldl:rgba(245,184,0,.28);
   --moss:#6BAA5A;--mossl:rgba(107,170,90,.16);--mossd:rgba(107,170,90,.35);
   --red:#FF5C3A;
 }
@@ -29,7 +29,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 /* NAV */
 .nav{position:sticky;top:0;z-index:90;background:rgba(10,9,8,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--ge)}
 .nav-i{max-width:1060px;margin:0 auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:26px}
-.brand{font-family:'Anton',sans-serif;font-size:18px;color:var(--t);text-decoration:none}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--t);text-decoration:none;font-weight:500}
 .brand span{color:var(--gold)}
 .nav-links{display:flex;gap:20px;flex:1}
 .nav-links a{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.9px;
@@ -42,8 +42,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;
   justify-content:center;gap:10px}
 .ey::before,.ey::after{content:"";width:28px;height:1px;background:var(--gold);opacity:.6}
-h1{font-family:'Anton',sans-serif;font-size:clamp(38px,6vw,72px);line-height:1.02;
-  letter-spacing:-.018em;margin-bottom:18px}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,6vw,72px);line-height:1.02;
+  letter-spacing:-.018em;margin-bottom:18px;font-weight:500}
 h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)}
 .hero-sub{font-size:17px;color:var(--t2);max-width:620px;margin:0 auto 28px;line-height:1.7}
 
@@ -73,7 +73,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
 .tier.featured .tier-eyebrow{color:var(--gold)}
 .tier.partner .tier-eyebrow{color:var(--t3)}
 
-.tier-name{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:-.006em;margin-bottom:8px}
+.tier-name{font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:-.006em;margin-bottom:8px;font-weight:500}
 .tier-price{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--t3);
   margin-bottom:20px;letter-spacing:.3px;line-height:1.5}
 .tier.featured .tier-price{color:var(--gold)}
@@ -104,8 +104,8 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
 .phil-block{background:var(--bg1);border:1px solid var(--ge);border-radius:16px;
   padding:36px 40px;margin-bottom:52px;display:grid;grid-template-columns:1fr 1fr;gap:40px;
   align-items:start}
-.pb-left h2{font-family:'Anton',sans-serif;font-size:28px;letter-spacing:-.008em;
-  line-height:1.1;margin-bottom:14px}
+.pb-left h2{font-family:'Playfair Display',Georgia,serif;font-size:28px;letter-spacing:-.008em;
+  line-height:1.1;margin-bottom:14px;font-weight:500}
 .pb-left h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)}
 .pb-left p{font-size:14px;color:var(--t2);line-height:1.75}
 .pb-right{display:flex;flex-direction:column;gap:14px}
@@ -121,7 +121,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
   border:1px solid var(--goldl);border-radius:16px;padding:40px;
   display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;
   margin-bottom:52px}
-.connect-left h2{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:-.007em;margin-bottom:8px}
+.connect-left h2{font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:-.007em;margin-bottom:8px;font-weight:500}
 .connect-left p{font-size:14px;color:var(--t2);max-width:480px;line-height:1.7}
 .connect-left p a{color:var(--gold);text-decoration:none}
 .connect-left p a:hover{text-decoration:underline}
@@ -153,9 +153,10 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
 }
 @media(max-width:520px){.nav-links{gap:12px;overflow-x:auto;scrollbar-width:none;min-width:0}.nav-links::-webkit-scrollbar{display:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<script src="/fc-topnav.js" data-hide="body nav.nav"></script>
+<script src="/fc-topnav.js" data-hide="body nav.nav" data-hide-footer=".footer"></script>
 
 <nav class="nav">
   <div class="nav-i">
@@ -193,10 +194,10 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
     <div class="tier open">
       <div class="tier-eyebrow">// Always open</div>
       <div class="tier-name">Open Access</div>
-      <div class="tier-price">Free · No account required<br>Start a verdict, right now</div>
+      <div class="tier-price">Free · No account required<br>Get your grade, right now</div>
       <div class="tier-divider"></div>
       <ul class="tier-features">
-        <li>Full player verdict — eight facets scored</li>
+        <li>Your full grade — eight facets scored</li>
         <li>Talent · Physical · Mental IQ · Character · Mindset · Mental strength · Coachability · Competitiveness</li>
         <li>Comparable athlete match</li>
         <li>Signed audit trail (SHA-256)</li>
@@ -208,30 +209,29 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
         <li class="dim">Institutional tools</li>
       </ul>
       <div class="tier-cta">
-        <a href="/" class="btn btn-outline">Run a verdict →</a>
+        <a href="/#grade" class="btn btn-outline">Get your grade →</a>
       </div>
     </div>
 
     <!-- Pro -->
     <div class="tier featured">
-      <div class="tier-eyebrow">// Premium intelligence</div>
+      <div class="tier-eyebrow">// For scouts, analysts &amp; media</div>
       <div class="tier-name">FieldCheck Pro</div>
       <div class="tier-price">
-        Pricing TBD · We're being deliberate.<br>
-        Connect with us if you're serious about this.
+        Pricing to come · For professionals, not athletes.<br>
+        Athletes never pay for their grade.
       </div>
       <div class="tier-divider"></div>
       <ul class="tier-features">
         <li>Everything in Open Access</li>
-        <li>Priority processing — faster verdicts</li>
+        <li>Priority processing — faster grades</li>
         <li>National team signal (Olympic pipeline)</li>
         <li>Pro league roster data across sports</li>
         <li>Recruiting rank intelligence across sports</li>
-        <li>Calibration-adjusted scoring (position-aware weights)</li>
         <li>NIL market estimate</li>
         <li>Coach culture read</li>
         <li>Draft IQ access — pre-draft + historical analysis</li>
-        <li>Verdict history + longitudinal tracking</li>
+        <li>Grade history + longitudinal tracking</li>
       </ul>
       <div class="tier-cta">
         <a href="mailto:hello@fieldcheck.ai?subject=FieldCheck Pro — interest" class="btn btn-gold">Connect with us →</a>
@@ -249,7 +249,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
       <div class="tier-divider"></div>
       <ul class="tier-features">
         <li>Everything in FieldCheck Pro</li>
-        <li>Bulk verdict access — full rosters</li>
+        <li>Bulk grades — full rosters</li>
         <li>Program intelligence database</li>
         <li>Roster gap analysis</li>
         <li>League and collegiate integrations</li>
@@ -275,12 +275,12 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
         or scouting tool has done. The right pricing model for that isn't obvious — and we'd rather
         get it right than rush it.
         <br><br>
-        Some intelligence will always be free. The verdict, the five-layer read, the signed audit —
+        Some intelligence will always be free. The grade, the eight facets, the evidence behind them —
         these build trust and that trust needs to be accessible. The deeper layers, the institutional
         tools, the real-time data pipelines — those take serious resources to build and maintain,
         and they'll be priced accordingly.
         <br><br>
-        If you're a program, a scout, a league, or a serious individual user — reach out.
+        If you're a program, a scout, a league or a platform — reach out.
         We're having those conversations now.
       </p>
     </div>
@@ -288,15 +288,15 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
       <div class="pb-point">
         <div class="pb-icon">// FREE</div>
         <div class="pb-text">
-          <strong>The verdict layer is always free</strong>
-          <span>Five-layer scoring, signed audit, public-record sourcing, comparable athlete — open access, no account required.</span>
+          <strong>The grade is always free for athletes</strong>
+          <span>Eight-facet grade, the evidence behind it, public-record sourcing, comparable athletes — no account required.</span>
         </div>
       </div>
       <div class="pb-point">
         <div class="pb-icon">// PRO</div>
         <div class="pb-text">
           <strong>Premium layers for serious users</strong>
-          <span>National team signals, pro league data, calibration-adjusted scoring, draft intelligence, NIL estimates. Pricing TBD.</span>
+          <span>National team signals, pro league data, draft intelligence and grade history. For scouts, analysts and media; athletes never pay.</span>
         </div>
       </div>
       <div class="pb-point">
@@ -321,7 +321,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
     <div class="connect-left">
       <h2>Interested? Let's talk.</h2>
       <p>
-        Whether you're an individual user who wants early Pro access, a program looking for
+        Whether you're a scout or analyst who wants early Pro access, a program looking for
         a scouting intelligence partnership, or a league exploring what FieldCheck IQ could
         mean for your operations — we want to hear from you.
         <br><br>

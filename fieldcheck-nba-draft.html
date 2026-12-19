@@ -16,36 +16,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09080A;--bg1:#100F14;--bg2:#181620;--bg3:#201D2A;--ge:rgba(255,252,245,.12);--ge2:rgba(255,252,245,.06);--t:#F5F1E8;--t2:rgba(245,241,232,.70);--t3:rgba(245,241,232,.45);--t4:rgba(245,241,232,.25);--gold:#F5B800;--golds:rgba(245,184,0,.12);--goldl:rgba(245,184,0,.28);--moss:#6BAA5A;--mossl:rgba(107,170,90,.18);--mossd:rgba(107,170,90,.35);--red:#FF5C3A;}
+:root{--bg:#09080A;--bg1:#100F14;--bg2:#181620;--bg3:#201D2A;--ge:rgba(255,252,245,.12);--ge2:rgba(255,252,245,.06);--t:#F5F1E8;--t2:rgba(245,241,232,.70);--t3:rgba(245,241,232,.45);--t4:rgba(245,241,232,.25);--gold:#D4A24C;--golds:rgba(245,184,0,.12);--goldl:rgba(245,184,0,.28);--moss:#6BAA5A;--mossl:rgba(107,170,90,.18);--mossd:rgba(107,170,90,.35);--red:#FF5C3A;}
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}
 body{background:var(--bg);color:var(--t);font-family:'Inter',-apple-system,sans-serif;line-height:1.6;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 50% at 50% -8%,rgba(245,184,0,.08),transparent 55%),radial-gradient(ellipse 60% 40% at 80% 110%,rgba(74,158,255,.04),transparent 55%);}
 .wrap{max-width:1060px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
 .nav{position:sticky;top:0;z-index:90;background:rgba(9,8,10,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--ge)}
 .nav-i{max-width:1060px;margin:0 auto;padding:0 24px;height:54px;display:flex;align-items:center;gap:24px}
-.brand{font-family:'Anton',sans-serif;font-size:18px;color:var(--t);text-decoration:none}.brand b{color:var(--gold)}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--t);text-decoration:none;font-weight:500}.brand b{color:var(--gold)}
 .nav-links{display:flex;gap:18px;flex:1}.nav-links a{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--t3);text-decoration:none;transition:color .15s}.nav-links a:hover,.nav-links a.on{color:var(--gold)}
 
 /* COUNTDOWN HERO */
 .countdown-hero{padding:52px 0 36px;text-align:center}
 .ey{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
 .ey::before,.ey::after{content:"";width:28px;height:1px;background:var(--gold);opacity:.6}
-h1{font-family:'Anton',sans-serif;font-size:clamp(36px,6vw,78px);line-height:1.02;letter-spacing:-.018em;margin-bottom:14px}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(36px,6vw,78px);line-height:1.02;letter-spacing:-.018em;margin-bottom:14px;font-weight:500}
 h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)}
 .hero-sub{font-size:16px;color:var(--t2);max-width:600px;margin:0 auto 28px;line-height:1.7}
 
 .countdown-strip{display:flex;gap:2px;justify-content:center;margin:24px 0 36px}
 .cd-unit{background:var(--bg1);border:1px solid var(--goldl);border-radius:12px;padding:16px 20px;text-align:center;min-width:80px}
-.cd-num{font-family:'Anton',sans-serif;font-size:clamp(28px,5vw,48px);color:var(--gold);line-height:1;letter-spacing:-.02em}
+.cd-num{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,5vw,48px);color:var(--gold);line-height:1;letter-spacing:-.02em;font-weight:500}
 .cd-label{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--t4);margin-top:5px}
-.cd-sep{font-family:'Anton',sans-serif;font-size:36px;color:var(--goldl);display:flex;align-items:center;padding:0 4px}
+.cd-sep{font-family:'Playfair Display',Georgia,serif;font-size:36px;color:var(--goldl);display:flex;align-items:center;padding:0 4px;font-weight:500}
 
 .draft-date-pill{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 18px;border-radius:9999px;background:var(--golds);border:1px solid var(--goldl);color:var(--gold);display:inline-block;margin-bottom:28px}
 
 /* FC PREDICTION BANNER */
 .fc-call-banner{background:linear-gradient(135deg,rgba(245,184,0,.10),rgba(32,29,42,.7));border:2px solid var(--gold);border-radius:16px;padding:24px 28px;text-align:center;margin-bottom:32px}
 .fcb-ey{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.fcb-h{font-family:'Anton',sans-serif;font-size:clamp(18px,3vw,28px);letter-spacing:-.008em;margin-bottom:8px}
+.fcb-h{font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,3vw,28px);letter-spacing:-.008em;margin-bottom:8px;font-weight:500}
 .fcb-sub{font-size:13.5px;color:var(--t2);line-height:1.65;max-width:640px;margin:0 auto 16px}
 .fcb-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:9999px;background:rgba(255,92,58,.12);color:var(--red);border:1px solid rgba(255,92,58,.28);display:inline-block}
 
@@ -57,7 +57,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
 .pc-header{background:var(--bg2);padding:14px 18px;border-bottom:1px solid var(--ge2)}
 .pc-rank{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
 .pc-rank.consensus{color:var(--t4)} .pc-rank.diverge{color:var(--gold)}
-.pc-name{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:-.005em;margin-bottom:3px}
+.pc-name{font-family:'Playfair Display',Georgia,serif;font-size:20px;letter-spacing:-.005em;margin-bottom:3px;font-weight:500}
 .pc-meta{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--t3);letter-spacing:.4px}
 .pc-body{padding:16px 18px}
 .pc-scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
@@ -65,7 +65,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
 .pc-score.consensus-s{background:var(--bg3)}
 .pc-score.fc-s{background:var(--golds);border:1px solid var(--goldl)}
 .pc-score-label{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--t4);margin-bottom:4px}
-.pc-score-val{font-family:'Anton',sans-serif;font-size:22px;line-height:1}
+.pc-score-val{font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1;font-weight:500}
 .pc-score.consensus-s .pc-score-val{color:var(--t2)} .pc-score.fc-s .pc-score-val{color:var(--gold)}
 .pc-score-tier{font-family:'JetBrains Mono',monospace;font-size:7.5px;color:var(--t3);margin-top:2px}
 .pc-gap{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 9px;border-radius:9999px;display:inline-block;margin-bottom:10px}
@@ -87,7 +87,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
 
 /* PROOF SECTION */
 .proof-section{background:var(--bg1);border:1px solid var(--ge);border-radius:14px;padding:22px 24px;margin-bottom:28px}
-.proof-title{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:-.005em;margin-bottom:14px}
+.proof-title{font-family:'Playfair Display',Georgia,serif;font-size:20px;letter-spacing:-.005em;margin-bottom:14px;font-weight:500}
 .proof-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--ge2)}
 .proof-item:last-child{border-bottom:none}
 .proof-icon{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--gold);background:var(--golds);border:1px solid var(--goldl);padding:3px 9px;border-radius:6px;white-space:nowrap;flex-shrink:0;height:fit-content}
@@ -98,9 +98,10 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
 .footer a{color:var(--t4);text-decoration:none}.footer a:hover{color:var(--gold)}
 @media(max-width:760px){.prospects-grid{grid-template-columns:1fr}.lottery-grid{grid-template-columns:repeat(3,1fr)}.countdown-strip{gap:6px}.cd-unit{min-width:60px;padding:12px 14px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<script src="/fc-topnav.js" data-hide="body nav.nav"></script>
+<script src="/fc-topnav.js" data-hide="body nav.nav" data-hide-footer=".footer"></script>
 <nav class="nav"><div class="nav-i">
   <a href="/" class="brand">Field<b>Check</b></a>
   <div class="nav-links"><a href="/draft-intelligence" class="on">Draft IQ</a><a href="/calibration">Calibration</a><a href="/accuracy">Track Record</a></div>
@@ -127,7 +128,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
   <div class="fcb-ey">// On record before the draft — measured over careers</div>
   <div class="fcb-h">FC reads Darryn Peterson as the best long-term player in the 2026 class — above Dybantsa.</div>
   <p class="fcb-sub">Our ranking call, logged May 15, 2026: Peterson over Dybantsa. The Wizards took Dybantsa #1 and the Jazz took Peterson #2, so draft night went with the market; our read is about careers, and that is how it will be measured. One honest correction: the May 15 numbers below were read on our early scale. Under today's rules (nothing above 9.0 without a Hall-of-Fame-level career, and the freshman cap), all six freshmen grade 7.4 STAR, sealed June 11, 2026 before the draft. Grading is hard on purpose. That is what makes the number worth trusting.</p>
-  <div class="fcb-tag">⚡ Draft night: Dybantsa #1, Peterson #2 · The long-term read is measured over their careers</div>
+  <div class="fcb-tag">Draft night: Dybantsa #1, Peterson #2 · The long-term read is measured over their careers</div>
 </div>
 
 <!-- MAIN PROSPECTS -->
@@ -178,7 +179,7 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
         <div class="pc-score fc-s"><div class="pc-score-label">FC IQ · today</div><div class="pc-score-val">7.4</div><div class="pc-score-tier">STAR · sealed Jun 11</div><div class="pc-score-tier" style="opacity:.6">May 15 early scale: 9.1 ICON</div></div>
       </div>
       <div class="pc-gap agree">≈ FC agrees with consensus</div>
-      <div class="pc-note">Most evidence in the class. 22.5 pts / 10.2 reb / dBPM 6.0 at Duke — the production corpus is dense. Tightest CI (8.6–9.4). Legacy name (Carlos Boozer's son) adds character layer. FC scores him in the same tier as Dybantsa.</div>
+      <div class="pc-note">Most evidence in the class. 22.5 pts / 10.2 reb / dBPM 6.0 at Duke — the production corpus is dense. Tightest CI (8.6–9.4). FC scores him in the same tier as Dybantsa.</div>
       <div class="pc-score-tier" style="opacity:.6;margin-top:6px">May 15 layer reads, early scale</div><div class="pc-layers"><span class="pc-layer">Ph 9.0</span><span class="pc-layer">Mi 8.8</span><span class="pc-layer">Pr 9.2</span><span class="pc-layer">Def 8.9</span><span class="pc-layer">Pa 9.0</span></div>
     </div>
   </div>
@@ -211,40 +212,12 @@ h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)
 </div>
 
 <!-- LOTTERY PROJECTION -->
-<div class="lottery-section">
-  <div class="lottery-title">// Pre-draft lottery projection, as published before the draft</div>
-  <div class="lottery-grid">
-    <div class="lottery-pick"><div class="lp-pick">#1</div><div class="lp-team">Washington Wizards</div><div class="lp-proj">Dybantsa</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#2</div><div class="lp-team">Utah Jazz</div><div class="lp-proj">Peterson / Boozer</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#3</div><div class="lp-team">Memphis Grizzlies</div><div class="lp-proj">Boozer / Peterson</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#4</div><div class="lp-team">Chicago Bulls</div><div class="lp-proj">Wilson</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#5</div><div class="lp-team">LA Clippers</div><div class="lp-proj">TBD</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#6</div><div class="lp-team">TBD</div><div class="lp-proj">TBD</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#7</div><div class="lp-team">TBD</div><div class="lp-proj">TBD</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#8</div><div class="lp-team">TBD</div><div class="lp-proj">TBD</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#9</div><div class="lp-team">TBD</div><div class="lp-proj">TBD</div></div>
-    <div class="lottery-pick"><div class="lp-pick">#10</div><div class="lp-team">TBD</div><div class="lp-proj">TBD</div></div>
-  </div>
-</div>
-
 <!-- PROOF SECTION -->
 <div class="proof-section">
-  <div class="proof-title">Why pre-draft predictions matter</div>
-  <div class="proof-item">
-    <div class="proof-icon">Curry</div>
-    <div class="proof-text"><strong>Steph Curry, 2009:</strong> Market had him #7. FC would have scored him 9.1 ICON — top-3. 6 teams passed. Production 9.8 + Mindset 9.9 were both fully visible in the public record. The model would have seen it.</div>
-  </div>
-  <div class="proof-item">
-    <div class="proof-icon">Jokic</div>
-    <div class="proof-text"><strong>Nikola Jokić, 2014:</strong> Market had him #41. FC would have scored him 8.8 ELITE+ — top-15. Serbian league production was undersized but the Mindset 9.4 signal was there. 3× MVP. 26-slot gap.</div>
-  </div>
-  <div class="proof-item">
-    <div class="proof-icon">Russell</div>
-    <div class="proof-text"><strong>JaMarcus Russell, 2007:</strong> Market said "generational talent," #1 unanimous. FC would have scored 7.1 VERIFY. Mindset 5.5 from preparation failures at LSU — fully documented publicly. The model would have flagged it.</div>
-  </div>
+  <div class="proof-title">What this does and doesn't show</div>
   <div class="proof-item">
     <div class="proof-icon">FC IQ</div>
-    <div class="proof-text"><strong>Sealed before the draft, resolved after it:</strong> all six of FieldCheck IQ's sealed 2026 draft calls landed in their called range (6 of 6). The Peterson-over-Dybantsa long-term read stands and will be measured over their careers, not draft night.</div>
+    <div class="proof-text"><strong>Sealed before the draft, resolved after it:</strong> all six sealed calls landed in their called range. They were range calls and six is a small sample. The Peterson-over-Dybantsa read is about careers, and that's how it will be measured. <a href="/sealed-calls">See the sealed calls →</a></div>
   </div>
 </div>
 
@@ -266,7 +239,7 @@ function updateCountdown() {
     document.getElementById('cd-h').textContent = '0';
     document.getElementById('cd-m').textContent = '0';
     document.getElementById('cd-s').textContent = '0';
-    document.querySelector('.draft-date-pill').textContent = '🏀 NBA Draft 2026 — The picks are made. Check the results.';
+    document.querySelector('.draft-date-pill').textContent = 'NBA Draft 2026 · The picks are made';
     return;
   }
   const d = Math.floor(diff / 86400000);

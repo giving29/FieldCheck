@@ -22,7 +22,7 @@
     --gold:#d4a24c; --gold-hi:#e8bf70; --goldl:rgba(184,152,90,.24);
     --bone:#f3eee2; --t2:#cfc9bb; --t3:#9a9486; --t4:#6f695d;
     --line:rgba(184,152,90,.16); --moss:#84a273;
-    --cg:'Fraunces',Georgia,serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+    --cg:'Playfair Display',Georgia,serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
@@ -163,9 +163,10 @@
   }
   @media(max-width:540px){ .loops{grid-template-columns:1fr} nav .nlinks a:not(:last-child){display:none} }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<script src="/fc-topnav.js" data-hide="body > nav"></script>
+<script src="/fc-topnav.js" data-hide="body > nav" data-hide-footer="footer"></script>
 
 <nav>
   <div class="brand"><span class="logo">F</span><b>FieldCheck</b></div>
@@ -211,7 +212,7 @@
           <polygon points="220.0,228.0 248.3,239.7 260.0,268.0 248.3,296.3 220.0,308.0 191.7,296.3 180.0,268.0 191.7,239.7" fill="none" stroke="rgba(184,152,90,.16)"/>
           <polygon id="fcShape" fill="rgba(212,162,76,.18)" stroke="#e8bf70" stroke-width="1.7" stroke-linejoin="round" points="220.0,237.6 240.6,247.4 248.0,268.0 240.4,288.4 220.0,298.0 199.9,288.1 191.2,268.0 199.4,247.4"></polygon>
           <circle cx="220.0" cy="228.0" r="2.6" fill="#e8bf70"/><circle cx="248.3" cy="239.7" r="1.8" fill="rgba(184,152,90,.5)"/><circle cx="260.0" cy="268.0" r="1.8" fill="rgba(184,152,90,.5)"/><circle cx="248.3" cy="296.3" r="1.8" fill="rgba(184,152,90,.5)"/><circle cx="220.0" cy="308.0" r="2.6" fill="#e8bf70"/><circle cx="191.7" cy="296.3" r="2.6" fill="#e8bf70"/><circle cx="180.0" cy="268.0" r="1.8" fill="rgba(184,152,90,.5)"/><circle cx="191.7" cy="239.7" r="2.6" fill="#e8bf70"/>
-          <text x="220" y="272" fill="#e8bf70" font-family="Fraunces,serif" font-weight="600" font-size="17" text-anchor="middle">7.4</text>
+          <text x="220" y="272" fill="#e8bf70" font-family="Playfair Display,Georgia,serif" font-weight="600" font-size="17" text-anchor="middle">7.4</text>
         </g>
         <text x="220" y="324" fill="#9a9486" font-family="JetBrains Mono,monospace" font-size="7.5" letter-spacing="2" text-anchor="middle">THE READ</text>
       </svg>
@@ -249,7 +250,7 @@
         </div>
       </div>
     </div>
-    <p class="lede" style="margin-top:22px">No grade for sale. No pay-to-play tier. The read is the read — that’s the whole point. <a href="/coverage" style="color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px">See your number →</a> &nbsp;·&nbsp; <a href="/lovb" style="color:var(--t3);text-decoration:underline;text-underline-offset:3px">or watch it live on the LOVB board →</a></p>
+    <p class="lede" style="margin-top:22px">No grade for sale. No pay-to-play tier. The read is the read — that’s the whole point. <a href="/#grade" style="color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px">Get your grade →</a> &nbsp;·&nbsp; <a href="/leaderboard" style="color:var(--t3);text-decoration:underline;text-underline-offset:3px">or see the leaderboard →</a></p>
   </section>
 
   <!-- HOW THE NUMBER IS BUILT -->
@@ -266,7 +267,7 @@
         <div class="etruth"><div class="et-h">Evidence in, or no grade</div><div class="et-p">A read is only as good as the signal behind it. Thin evidence earns a careful read, <b>never a confident fake</b> — which is exactly why more data makes every number sharper.</div></div>
       </div>
 
-      <div class="ladder">
+      <div class="ladder" id="scale" style="scroll-margin-top:24px">
         <div class="lcap">One ladder · no inflation</div>
         <div class="rung apex"><div class="rn">10</div><div class="rt"><b>The ceiling.</b> Perfection — reachable in principle, so it’s always worth chasing. No one’s there yet.</div></div>
         <div class="rung goat"><div class="rn">9</div><div class="rt"><b>The GOATs.</b> The greatest to ever play sit near the top, with a little room left — even they aren’t a 10. That’s how demanding the read is.</div></div>
@@ -289,24 +290,26 @@
       <div class="loop"><div class="lh">Human corrections</div><div class="lp">A coach or athlete who disagrees with a read teaches the engine something real.</div></div>
       <div class="loop"><div class="lh">The upload flywheel</div><div class="lp">Honest reads pull players in; their clips make the next read better.</div></div>
       <div class="loop"><div class="lh">Usage signal</div><div class="lp">What coaches actually watch and share tells us which reads matter.</div></div>
-      <div class="loop spine"><div class="lh">Outcome calibration — the long game <span class="status live" style="margin-left:6px">the record is live</span></div><div class="lp">As athletes commit and reach their level, reality scores our read. Every read is now logged the day we make it — append-only, timestamped — so reality can grade us. <a href="/ledger" style="color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px">See The Record →</a> First sealed ledger resolved: 6 of 6 (June 2026). Every call is sealed before the outcome. <a href="/loop" style="color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px">See the full loop we're building →</a></div></div>
+      <div class="loop spine"><div class="lh">Outcome calibration — the long game <span class="status live" style="margin-left:6px">the record is live</span></div><div class="lp">As athletes commit and reach their level, reality scores our read. Every read is now logged the day we make it — append-only, timestamped — so reality can grade us. First sealed batch resolved: six of six at the 2026 NBA Draft. <a href="/sealed-calls" style="color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px">See the sealed calls →</a> <a href="/loop" style="color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px">See the full loop we're building →</a></div></div>
     </div>
   </section>
 
   <!-- THE AGENTS -->
   <section class="block reveal">
     <div class="khead">The agents</div>
-    <h2>An <em>agentic</em> layer — the labor recruiting charges for, free.</h2>
-    <p class="lede">The read is the start. On top of it, a roster of autonomous AI agents runs the work a $3,000 service sells to anxious parents — each agent grounded in a grade that can't be inflated, every interaction feeding the graph.</p>
+    <h2>An <em>agentic</em> layer — the work families pay recruiting services for, free.</h2>
+    <p class="lede">The read is the start. On top of it, a roster of autonomous AI agents runs the work families usually pay a recruiting service for — each agent grounded in a grade that can't be inflated, every interaction feeding the graph.</p>
     <div class="agents">
-      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span><div class="abody"><div class="an">The Scout <span class="status live">live</span></div><div class="ad">The verdict — 8 facets, the invisible four, one number.</div></div></div>
-      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><div class="abody"><div class="an">The Editor <span class="status live">live</span></div><div class="ad">Watches your film and builds your reel — surfacing the moments other highlight tapes skip.</div></div></div>
-      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></span><div class="abody"><div class="an">The Strategist <span class="status live">live</span></div><div class="ad">Turns your read into a real target list — the schools where you actually fit, and why.</div></div></div>
-      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><div class="abody"><div class="an">The Messenger <span class="status live">live</span></div><div class="ad">Turns a verdict into a grounded message — player to coach, or coach to player. It carries the read, not the hype, and references the number on the public record so it can be checked. Drafts; never sends.</div></div></div>
-      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M5 8v8l7 4 7-4V8"/></svg></span><div class="abody"><div class="an">The Developer <span class="status live">live</span></div><div class="ad">Reads your gap, hands you an honest plan — the two facets that move your number most — and re-grades you when the work shows on film.</div></div></div>
-      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div class="abody"><div class="an">The Discovery agent <span class="status live">live</span></div><div class="ad">For college coaches — ask in plain words and surface the players who fit, each with a provisional read. Reads the real public record, never fabricates.</div></div></div>
-      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Coverage <span class="status live">live</span></div><div class="ad">&ldquo;We already see you.&rdquo; Reads the public record across independent sources and shows a provisional number before you ever sign up — corroborated, never fabricated.</div></div></div>
+      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Coverage agent <span class="status live">runs today</span></div><div class="ad">Reads the public record across independent sources and shows a provisional grade before an athlete ever signs up.</div></div></div>
+      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Verdict agent <span class="status live">runs today</span></div><div class="ad">Grades the eight facets against the greatest to ever play the position, with the evidence shown.</div></div></div>
+      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Scout copilot <span class="status live">runs today</span></div><div class="ad">Filters, compares and finds true comparables by shape.</div></div></div>
+      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Development coach <span class="status live">runs today</span></div><div class="ad">The one or two facets that move the number most, and a re-grade when the work shows on film.</div></div></div>
+      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Recruiting agent <span class="status live">runs today</span></div><div class="ad">Matches athletes to programs on position, scheme and track record.</div></div></div>
+      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Messenger <span class="status live">runs today</span></div><div class="ad">Drafts a grounded note, player to coach or coach to player. Drafts only; a person sends.</div></div></div>
+      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Ledger keeper <span class="status live">runs today</span></div><div class="ad">Seals calls before the outcome and publishes how they land.</div></div></div>
+      <div class="agent"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg></span><div class="abody"><div class="an">Film agent <span class="status soon">coming</span></div><div class="ad">Will grade uploaded clips and build the reel from the moments that matter.</div></div></div>
     </div>
+    <p class="lede" style="margin-top:18px"><a href="/agents" style="color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px">Meet the agents →</a></p>
   </section>
 
   <!-- FIREWALL -->
@@ -325,8 +328,8 @@
   <section class="cta reveal">
     <h2 style="font-family:var(--cg);font-weight:500;font-size:clamp(26px,5.5vw,36px);letter-spacing:-.4px">See the player the world overlooked.</h2>
     <div class="btns">
-      <a class="btn prime" href="/login">Get your read</a>
-      <a class="btn ghost" href="/lovb">Explore the LOVB board</a>
+      <a class="btn prime" href="/#grade">Get your grade</a>
+      <a class="btn ghost" href="/leaderboard">See the leaderboard</a>
     </div>
   </section>
 </div>

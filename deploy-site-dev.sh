@@ -21,7 +21,7 @@ set +eo pipefail  # checks below must run to the end and report, never die midwa
 HOME_T=$(curl -s "$DEV/" | grep -o '<title>[^<]*' | head -1)
 FAIL=0
 for r in /verdict /players /coaches /franchises /methodology /login /lovb /lovb-vs-mlv /leaderboard \
-         /nba-draft /about /fit /loop /feed /gems /video-iq /more /coverage /discovery /sealed-calls /agents /fc-iq-api /calibration /diverge /sports /sports/football /sports/basketball /sports/soccer /pricing /demo; do
+         /nba-draft /about /fit /loop /feed /video-iq /more /coverage /discovery /sealed-calls /agents /fc-iq-api /about /players /coverage /discovery /sports /sports/football /sports/basketball /sports/soccer /pricing /demo; do
   T=$(curl -s "$DEV$r" | grep -o '<title>[^<]*' | head -1)
   if [ "$T" = "$HOME_T" ] || [ -z "$T" ]; then echo "FAIL $r"; FAIL=1; else echo "ok   $r  ${T#<title>}"; fi
 done
@@ -35,6 +35,7 @@ HOMEB=$(curl -s "$DEV/")
 printf "%s" "$HOMEB" | grep -q 'class="fctn"' && echo "ok   home has the three-menu bar" || { echo "FAIL home missing three-menu bar"; FAIL=1; }
 printf "%s" "$HOMEB" | grep -q 'Run a verdict</a></div>' && { echo "FAIL old Run a verdict link still in the top bar"; FAIL=1; } || echo "ok   Run a verdict out of the top bar"
 curl -s -o /dev/null -w "%{http_code}" "$DEV/accuracy" | grep -q 301 && echo "ok   /accuracy -> /sealed-calls" || { echo "FAIL /accuracy not redirecting"; FAIL=1; }
+for r in /calibration /gems /diverge; do curl -s -o /dev/null -w "%{http_code}" "$DEV$r" | grep -q 301 && echo "ok   $r retired (301)" || { echo "FAIL $r not redirecting"; FAIL=1; }; done
 curl -s "$DEV/fc-topnav.js" | grep -q 'fctn-inner' && echo "ok   shared bar script served" || { echo "FAIL fc-topnav.js not served"; FAIL=1; }
 curl -s -o /dev/null -w "%{http_code}" "$DEV/moat" | grep -q 301 && echo "ok   /moat -> /loop" || { echo "FAIL /moat not redirecting"; FAIL=1; }
 [ $FAIL -eq 0 ] && echo "GATE PASSED. Review $DEV, then promote to prod only when you say so." || { echo "GATE FAILED. Do not promote."; exit 1; }

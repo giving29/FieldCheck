@@ -144,7 +144,7 @@
 </style>
 </head>
 <body>
-<script src="/fc-topnav.js" data-hide="body > nav"></script>
+<script src="/fc-topnav.js" data-hide="body > nav" data-footer="1"></script>
   <nav>
     <a class="brand" href="/"><span class="f">Field</span>Check<span class="iq">IQ</span></a>
     <div class="links"><a class="link" href="/">Home</a><a class="link" href="/fc_canonical_state_v1">How it works</a></div>
@@ -241,9 +241,9 @@
   var SPORTLBL={basketball:'Basketball',football:'Football',soccer:'Soccer',tennis:'Tennis',baseball:'Baseball',volleyball:'Volleyball'};
   var state={seg:'all',sport:'all',level:'all',gender:'all',st:'all',cls:'all'};
 
-  function tierOf(r){ if(r>=9)return['ICON','#E4B86A']; if(r>=8.5)return['ELITE+','#9DBE92']; if(r>=7)return['ELITE','#D4A24C']; if(r>=5)return['ON TRACK','#D4A24C']; if(r>=4)return['PROSPECT','#9a8f7d']; return['BUILDING','#7d756a']; }
+  function tierOf(r){ if(r>=9)return['ICON','#E4B86A']; if(r>=8.5)return['ELITE+','#9DBE92']; if(r>=7)return['STAR','#D4A24C']; if(r>=5)return['ON TRACK','#D4A24C']; if(r>=4)return['PROSPECT','#9a8f7d']; return['BUILDING','#7d756a']; }
   function sportParam(a){ if(a.sp==='basketball')return a.g==='w'?'womens-basketball':'mens-basketball'; if(a.sp==='volleyball')return a.g==='w'?'womens-volleyball':'mens-volleyball'; return a.sp; }
-  function goatOf(a){ return GOAT[a.sp+'|'+a.g]||'—'; }
+  function goatOf(a){ if(a.sp==='football'&&/WR/.test(a.pos||''))return 'Jerry Rice'; return GOAT[a.sp+'|'+a.g]||'—'; }
 
   // mini octagon polygon
   function poly(f,size,big){
@@ -400,6 +400,7 @@
   DATA.forEach(function(a,i){a.idx=i;});
   // animate ticker a touch
   /* scale ticker is static: modeled scale, not a live count */
+  try{var qs=new URLSearchParams(location.search),qsp=qs.get('sport');if(qsp&&SPORTS.some(function(x){return x[0]===qsp;}))state.sport=qsp;}catch(e){}
   buildControls(); render();
 </script>
 </body>

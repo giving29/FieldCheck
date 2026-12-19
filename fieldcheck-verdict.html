@@ -20,7 +20,7 @@
 body{background:var(--bg);color:var(--t);font-family:"Inter",-apple-system,sans-serif;font-size:16px;line-height:1.55;min-height:100vh}
 nav{position:sticky;top:0;z-index:99;background:rgba(7,6,10,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--ge)}
 .ni{max-width:1180px;margin:0 auto;padding:0 28px;height:58px;display:flex;align-items:center;gap:12px}
-.brand{text-decoration:none;display:flex;align-items:baseline}.bf{font-family:"Anton",sans-serif;font-size:24px;color:var(--t)}.bf b{color:var(--gold)}.biq{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(212,162,76,.65);margin-left:4px}
+.brand{text-decoration:none;display:flex;align-items:baseline}.bf{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--t);font-weight:500}.bf b{color:var(--gold)}.biq{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(212,162,76,.65);margin-left:4px}
 .bb{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t4);text-decoration:none;padding:6px 12px;border-radius:7px;border:1px solid rgba(255,255,255,.07);transition:color .15s}.bb:hover{color:var(--t)}
 .nr{margin-left:auto;display:flex;gap:8px}
 .nb{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:7px 14px;border-radius:9999px;border:1px solid var(--ge);color:var(--t4);background:transparent;cursor:pointer;transition:all .15s;text-decoration:none}.nb:hover{border-color:var(--goldl);color:var(--gold)}.nb.gld{background:var(--gold);color:#07060A;border-color:var(--gold)}
@@ -28,19 +28,19 @@ nav{position:sticky;top:0;z-index:99;background:rgba(7,6,10,.96);backdrop-filter
 #LS{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72vh;gap:16px;text-align:center}
 .spin{width:42px;height:42px;border:3px solid rgba(212,162,76,.14);border-top-color:var(--gold);border-radius:50%;animation:spn .85s linear infinite}
 @keyframes spn{to{transform:rotate(360deg)}}
-.ln{font-family:"Anton",sans-serif;font-size:32px;color:var(--t2);letter-spacing:-.005em}
+.ln{font-family:'Playfair Display',Georgia,serif;font-size:32px;color:var(--t2);letter-spacing:-.005em;font-weight:500}
 .lstep{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--t4);max-width:520px;word-break:break-word}
 #VW{display:none}#VW.show{display:block}
 /* ── HERO ── */
 .hero{display:flex;gap:28px;align-items:flex-start;padding:32px 0 26px;border-bottom:1px solid var(--ge);flex-wrap:wrap}
-.hphoto{width:120px;height:120px;border-radius:50%;background:var(--bg2);border:2px solid var(--ge);display:flex;align-items:center;justify-content:center;font-family:"Anton",sans-serif;font-size:48px;color:var(--t3);flex-shrink:0;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.4)}
+.hphoto{width:120px;height:120px;border-radius:50%;background:var(--bg2);border:2px solid var(--ge);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:48px;color:var(--t3);flex-shrink:0;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.4);font-weight:500}
 .hphoto img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .hident{flex:1;min-width:280px}
 .edge-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;background:rgba(212,162,76,.06);border:1px solid rgba(212,162,76,.2);border-radius:9999px;margin-bottom:12px;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(212,162,76,.85)}
 .edge-pulse{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite;box-shadow:0 0 12px rgba(212,162,76,.5)}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.8)}}
 .hey{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:10px}.hey::before{content:"";width:18px;height:1px;background:var(--gold)}
-.hname{font-family:"Anton",sans-serif;font-size:clamp(40px,7vw,76px);letter-spacing:-.022em;line-height:.96;margin-bottom:12px}
+.hname{font-family:'Playfair Display',Georgia,serif;font-size:clamp(40px,7vw,76px);letter-spacing:-.022em;line-height:.96;margin-bottom:12px;font-weight:500}
 .hmeta{font-size:15px;color:var(--t3);line-height:1.7;margin-bottom:14px;font-weight:400}
 .hmeta strong{color:var(--t2);font-weight:500}
 .bdgs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
@@ -51,7 +51,7 @@ nav{position:sticky;top:0;z-index:99;background:rgba(7,6,10,.96);backdrop-filter
 .act.watch-btn.on{background:rgba(212,162,76,.08);border-color:var(--goldl);color:var(--gold)}
 .hscore{flex-shrink:0;text-align:center}
 .scard{background:linear-gradient(135deg,rgba(212,162,76,.09),rgba(7,6,10,.95));border:1px solid var(--goldl);border-radius:18px;padding:20px 26px;min-width:160px;box-shadow:0 16px 48px rgba(212,162,76,.04)}
-.snum{font-family:"Anton",sans-serif;font-size:clamp(64px,11vw,100px);color:var(--gold);line-height:.95;letter-spacing:-.02em}
+.snum{font-family:'Playfair Display',Georgia,serif;font-size:clamp(64px,11vw,100px);color:var(--gold);line-height:.95;letter-spacing:-.02em;font-weight:500}
 .stier{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:1.4px;padding:5px 12px;border-radius:9999px;display:inline-block;margin-top:6px}
 .sci{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--t4);margin-top:6px;letter-spacing:.4px}
 .t-icon{background:var(--golds);color:var(--gold);border:1px solid var(--goldl)}.t-ep{background:var(--mossl);color:var(--moss);border:1px solid var(--mossd)}.t-hi{background:rgba(255,255,255,.05);color:var(--t3);border:1px solid rgba(255,255,255,.09)}.t-vf{background:rgba(255,92,58,.08);color:var(--red);border:1px solid rgba(255,92,58,.2)}.t-nr{background:rgba(255,255,255,.04);color:rgba(245,241,232,.5);border:1px solid rgba(255,255,255,.12);letter-spacing:.06em}
@@ -82,12 +82,12 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .sec.teal{border-color:rgba(78,201,192,.22);background:linear-gradient(135deg,var(--teall),var(--bg1))}
 .sec.empty{border-style:dashed;border-color:var(--ge)}
 .ey{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:rgba(212,162,76,.55);margin-bottom:14px}
-.h2{font-family:"Anton",sans-serif;font-size:28px;letter-spacing:-.005em;margin-bottom:8px;line-height:1.1}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:28px;letter-spacing:-.005em;margin-bottom:8px;line-height:1.1;font-weight:500}
 /* SUMMARY */
 .readtxt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);color:var(--t);line-height:1.5;letter-spacing:-.005em}
 .snapg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:6px}
 .snapc{background:rgba(0,0,0,.32);border:1px solid var(--ge2);border-radius:11px;padding:14px 12px;text-align:center}
-.snapv{font-family:"Anton",sans-serif;font-size:26px;margin-bottom:4px;line-height:1}
+.snapv{font-family:'Playfair Display',Georgia,serif;font-size:26px;margin-bottom:4px;line-height:1;font-weight:500}
 .snapl{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t4)}
 .awrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ge2)}.awrow:last-child{border-bottom:none}
 .awdot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}.awdot.reg{background:var(--moss)}.awdot.conf{background:var(--teal)}
@@ -106,8 +106,8 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .qbatt{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--gold);letter-spacing:.5px;font-weight:700;margin-top:8px}
 /* COMP */
 .comphead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
-.compinit{width:52px;height:52px;border-radius:50%;background:var(--teall);border:1px solid rgba(78,201,192,.25);display:flex;align-items:center;justify-content:center;font-family:"Anton",sans-serif;font-size:16px;color:var(--teal);flex-shrink:0}
-.compname{font-family:"Anton",sans-serif;font-size:22px}.comppct{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;padding:3px 10px;border-radius:9999px;background:rgba(78,201,192,.09);color:var(--teal);border:1px solid rgba(78,201,192,.22);margin-top:4px;display:inline-block}.compteam{font-size:13px;color:var(--t3);margin-top:3px}.compread{font-size:14px;color:var(--t2);line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid rgba(78,201,192,.12)}
+.compinit{width:52px;height:52px;border-radius:50%;background:var(--teall);border:1px solid rgba(78,201,192,.25);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:16px;color:var(--teal);flex-shrink:0;font-weight:500}
+.compname{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500}.comppct{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;padding:3px 10px;border-radius:9999px;background:rgba(78,201,192,.09);color:var(--teal);border:1px solid rgba(78,201,192,.22);margin-top:4px;display:inline-block}.compteam{font-size:13px;color:var(--t3);margin-top:3px}.compread{font-size:14px;color:var(--t2);line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid rgba(78,201,192,.12)}
 /* EVAL */
 .evalgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;margin-bottom:18px}
 @media(max-width:820px){.evalgrid{grid-template-columns:1fr}}
@@ -118,18 +118,18 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .radhow{font-size:12px;color:var(--t4);text-align:center;margin-top:10px;line-height:1.6;max-width:340px}
 .scpanel{background:var(--bg1);border:1px solid var(--ge2);border-radius:16px;padding:24px}
 .scrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.scname{font-family:"Anton",sans-serif;font-size:17px;flex:0 0 110px;letter-spacing:-.004em}
+.scname{font-family:'Playfair Display',Georgia,serif;font-size:17px;flex:0 0 110px;letter-spacing:-.004em;font-weight:500}
 .scbar{flex:1;height:9px;background:rgba(255,255,255,.06);border-radius:9999px;overflow:hidden}
 .scfill{height:100%;border-radius:9999px;transition:width 1s cubic-bezier(.34,1.56,.64,1)}
-.scval{font-family:"Anton",sans-serif;font-size:24px;width:46px;text-align:right;flex-shrink:0;letter-spacing:-.005em}
+.scval{font-family:'Playfair Display',Georgia,serif;font-size:24px;width:46px;text-align:right;flex-shrink:0;letter-spacing:-.005em;font-weight:500}
 .layers{display:flex;flex-direction:column;gap:10px}
 .layer{background:var(--bg2);border:1px solid var(--ge2);border-radius:12px;overflow:hidden}
 .layerh{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;transition:background .15s}.layerh:hover{background:rgba(255,255,255,.025)}
 .lnum{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;color:var(--t4);width:22px;flex-shrink:0}
-.lname{font-family:"Anton",sans-serif;font-size:20px;letter-spacing:-.005em;flex:1}
+.lname{font-family:'Playfair Display',Georgia,serif;font-size:20px;letter-spacing:-.005em;flex:1;font-weight:500}
 .lbar{flex:2;height:6px;background:rgba(255,255,255,.05);border-radius:9999px;overflow:hidden}
 .lfill{height:100%;border-radius:9999px}
-.lval{font-family:"Anton",sans-serif;font-size:24px;width:46px;text-align:right;flex-shrink:0}
+.lval{font-family:'Playfair Display',Georgia,serif;font-size:24px;width:46px;text-align:right;flex-shrink:0;font-weight:500}
 .larr{font-size:11px;color:var(--t4);transition:transform .2s;flex-shrink:0}.layer.op .larr{transform:rotate(180deg)}
 .layerb{display:none;padding:6px 18px 18px}.layer.op .layerb{display:block}
 .dimrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--ge2)}.dimrow:last-child{border-bottom:none}
@@ -144,7 +144,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .arch{background:var(--bg2);border:1px solid var(--ge2);border-radius:12px;padding:16px 18px}
 .archh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .archnum{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;color:var(--t4);width:22px}
-.archnm{font-family:"Anton",sans-serif;font-size:20px;letter-spacing:-.005em;flex:1}
+.archnm{font-family:'Playfair Display',Georgia,serif;font-size:20px;letter-spacing:-.005em;flex:1;font-weight:500}
 .archpill{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:3px 10px;border-radius:9999px;background:rgba(255,255,255,.04);color:var(--t4);border:1px solid var(--ge2)}
 .archcopy{font-size:13.5px;color:var(--t3);line-height:1.7;padding-left:34px}
 /* CAREER EVOLUTION (Block 7) */
@@ -157,7 +157,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .evo-poly{margin-bottom:8px}
 .evo-stage-label{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.4px;color:var(--t2);line-height:1.3}
 .evo-stage-year{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--t4);letter-spacing:.4px;margin-top:3px}
-.evo-stage-comp{font-family:"Anton",sans-serif;font-size:16px;color:var(--gold);margin-top:6px;line-height:1}
+.evo-stage-comp{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:var(--gold);margin-top:6px;line-height:1;font-weight:500}
 .evo-arrow{flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--t4);width:18px;align-self:center}
 .evo-note{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:var(--t2);line-height:1.6;padding:14px 16px;background:rgba(0,0,0,.22);border-radius:10px;border-left:3px solid var(--gold);margin-top:12px}
 /* STRESS TEST (Block 10) */
@@ -166,7 +166,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .stress-btn{text-align:left;padding:14px 16px;background:rgba(0,0,0,.28);border:1px solid var(--ge2);border-radius:12px;cursor:pointer;transition:all .15s;color:var(--t);font-family:"Inter",-apple-system,sans-serif}
 .stress-btn:hover{border-color:var(--goldl);transform:translateY(-2px)}
 .stress-btn.on{border-color:var(--gold);background:rgba(212,162,76,.08);box-shadow:0 6px 20px rgba(212,162,76,.1)}
-.stress-btn-label{font-family:"Anton",sans-serif;font-size:18px;line-height:1.15;letter-spacing:-.005em;margin-bottom:4px;color:var(--t)}
+.stress-btn-label{font-family:'Playfair Display',Georgia,serif;font-size:18px;line-height:1.15;letter-spacing:-.005em;margin-bottom:4px;color:var(--t);font-weight:500}
 .stress-btn.on .stress-btn-label{color:var(--gold)}
 .stress-btn-mult{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px;letter-spacing:.4px}
 .stress-btn-note{font-size:11.5px;color:var(--t3);line-height:1.4}
@@ -174,23 +174,23 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .stress-row{display:flex;align-items:center;gap:14px;padding:10px 0}
 .stress-row+.stress-row{border-top:1px solid var(--ge2)}
 .stress-row-lbl{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--t4);text-transform:uppercase;width:110px;flex-shrink:0}
-.stress-row-bar{flex:1;font-family:"Anton",sans-serif;font-size:22px;letter-spacing:-.005em;color:var(--t2);line-height:1.2}
+.stress-row-bar{flex:1;font-family:'Playfair Display',Georgia,serif;font-size:22px;letter-spacing:-.005em;color:var(--t2);line-height:1.2;font-weight:500}
 .stress-row-proj .stress-row-bar{color:var(--gold)}
 .stress-bar-low,.stress-bar-high{font-size:15px;color:var(--t3)}
 .stress-bar-mid{font-size:24px;color:var(--gold);font-weight:600}
 .stress-delta{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(212,162,76,.08);border:1px solid var(--goldl);border-radius:10px;margin-top:10px}
-.stress-delta-pct{font-family:"Anton",sans-serif;font-size:36px;color:var(--gold);line-height:1;letter-spacing:-.01em}
+.stress-delta-pct{font-family:'Playfair Display',Georgia,serif;font-size:36px;color:var(--gold);line-height:1;letter-spacing:-.01em;font-weight:500}
 .stress-delta-txt{font-size:13px;color:var(--t2);line-height:1.5}
 /* VERDICT DRIFT (Block 11) */
 .drift-sec{background:linear-gradient(135deg,rgba(212,162,76,.04),var(--bg1));border-color:var(--goldl)}
 .drift-row{display:flex;align-items:center;gap:18px;padding:14px 16px;background:rgba(0,0,0,.28);border:1px solid var(--ge2);border-radius:12px;margin-bottom:10px}
-.drift-arrow{font-family:"Anton",sans-serif;font-size:38px;line-height:1;flex-shrink:0}
+.drift-arrow{font-family:'Playfair Display',Georgia,serif;font-size:38px;line-height:1;flex-shrink:0;font-weight:500}
 .drift-meta{flex:1;min-width:0}
 .drift-date{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--t4);text-transform:uppercase;margin-bottom:4px}
-.drift-trigger{font-family:"Anton",sans-serif;font-size:18px;line-height:1.2;letter-spacing:-.005em}
+.drift-trigger{font-family:'Playfair Display',Georgia,serif;font-size:18px;line-height:1.2;letter-spacing:-.005em;font-weight:500}
 .drift-shift{text-align:right;flex-shrink:0}
-.drift-from{font-family:"Anton",sans-serif;font-size:18px;color:var(--t4);text-decoration:line-through;margin-right:6px}
-.drift-to{font-family:"Anton",sans-serif;font-size:30px;line-height:1;letter-spacing:-.01em}
+.drift-from{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--t4);text-decoration:line-through;margin-right:6px;font-weight:500}
+.drift-to{font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1;letter-spacing:-.01em;font-weight:500}
 .drift-delta{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--t3);margin-top:2px;letter-spacing:.3px}
 .drift-evidence{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--t2);line-height:1.6;padding:12px 14px;background:rgba(0,0,0,.18);border-radius:8px;border-left:3px solid var(--moss);margin-bottom:14px}
 .drift-polys{display:flex;align-items:center;gap:14px;justify-content:center;padding:14px 0;flex-wrap:wrap}
@@ -200,11 +200,11 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .trajbox{background:var(--bg1);border:1px solid var(--ge2);border-radius:14px;padding:22px 24px;margin-bottom:16px}
 .trajgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:center}
 @media(max-width:760px){.trajgrid{grid-template-columns:1fr}}
-.trajclass{font-family:"Anton",sans-serif;font-size:24px;color:var(--moss);margin-bottom:6px}
+.trajclass{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--moss);margin-bottom:6px;font-weight:500}
 .trajmeta{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--t4);margin-bottom:14px;letter-spacing:.4px}
 .trajproj{padding:14px 16px;background:rgba(107,170,90,.06);border:1px solid rgba(107,170,90,.18);border-radius:10px}
 .trajprojk{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--moss);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-.trajprojv{font-family:"Anton",sans-serif;font-size:32px;color:var(--t);line-height:1}
+.trajprojv{font-family:'Playfair Display',Georgia,serif;font-size:32px;color:var(--t);line-height:1;font-weight:500}
 .trajprojband{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--t4);margin-top:4px}
 .trajyoy{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--t3);margin-top:10px}
 .trajsvg{width:100%;height:auto;max-height:160px}
@@ -220,16 +220,16 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* COACH CULTURE INDEX — Block 12 */
 .coachcultbox{background:linear-gradient(135deg,rgba(168,159,140,.05),var(--bg1));border:1px solid rgba(168,159,140,.22);border-radius:16px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden}
 .coachcultbox::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(168,159,140,.5),transparent)}
-.cc-h{font-family:"Anton",sans-serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1}
+.cc-h{font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1;font-weight:500}
 .cc-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--t3);margin-bottom:18px;line-height:1.55}
 .cc-coach-card{display:flex;gap:16px;align-items:center;padding:16px 18px;background:rgba(212,162,76,.04);border:1px solid var(--goldl);border-radius:12px;margin-bottom:16px}
-.cc-coach-avatar{flex:0 0 56px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#403524,#231C0F);border:1px solid rgba(212,162,76,.4);display:flex;align-items:center;justify-content:center;font-family:"Anton",sans-serif;font-size:22px;color:var(--gold)}
+.cc-coach-avatar{flex:0 0 56px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#403524,#231C0F);border:1px solid rgba(212,162,76,.4);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--gold);font-weight:500}
 .cc-coach-body{flex:1;min-width:0}
-.cc-coach-name{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:-.005em;line-height:1.1;color:var(--t);margin-bottom:2px}
+.cc-coach-name{font-family:'Playfair Display',Georgia,serif;font-size:22px;letter-spacing:-.005em;line-height:1.1;color:var(--t);margin-bottom:2px;font-weight:500}
 .cc-coach-role{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--t3);letter-spacing:.5px;margin-bottom:4px}
 .cc-coach-snap{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--gold);line-height:1.5}
 .cc-coach-comp{flex:0 0 auto;text-align:right}
-.cc-coach-comp-num{font-family:"Anton",sans-serif;font-size:32px;color:var(--gold);line-height:1}
+.cc-coach-comp-num{font-family:'Playfair Display',Georgia,serif;font-size:32px;color:var(--gold);line-height:1;font-weight:500}
 .cc-coach-comp-lbl{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--t4);margin-top:2px}
 .cc-dim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
 .cc-dim-cell{padding:11px 13px;background:rgba(0,0,0,.28);border:1px solid var(--ge2);border-radius:9px}
@@ -258,7 +258,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* HIDDEN GEM DETECTOR — Block 13 */
 .gembox{background:linear-gradient(135deg,rgba(212,162,76,.05),var(--bg1));border:1px solid var(--goldl);border-radius:16px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden}
 .gembox::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.gem-h{font-family:"Anton",sans-serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1}
+.gem-h{font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1;font-weight:500}
 .gem-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--t3);margin-bottom:18px;line-height:1.55}
 .gem-intro{padding:12px 16px;background:rgba(0,0,0,.28);border:1px solid var(--ge2);border-left:3px solid var(--gold);border-radius:9px;font-size:13.5px;color:var(--t2);line-height:1.6;margin-bottom:16px}
 .gem-grid{display:flex;flex-direction:column;gap:14px}
@@ -266,11 +266,11 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .gem-card:hover{border-color:var(--goldl);transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,162,76,.05)}
 .gem-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}
 .gem-name-blk{flex:1;min-width:0}
-.gem-name{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:-.005em;color:var(--t);line-height:1.1;margin-bottom:3px}
+.gem-name{font-family:'Playfair Display',Georgia,serif;font-size:22px;letter-spacing:-.005em;color:var(--t);line-height:1.1;margin-bottom:3px;font-weight:500}
 .gem-program{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--t3);margin-bottom:4px}
 .gem-position{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--gold);text-transform:uppercase;background:rgba(212,162,76,.08);border:1px solid var(--goldl);padding:3px 8px;border-radius:9999px;display:inline-block}
 .gem-signal{text-align:right;flex-shrink:0}
-.gem-signal-num{font-family:"Anton",sans-serif;font-size:30px;color:var(--gold);line-height:1}
+.gem-signal-num{font-family:'Playfair Display',Georgia,serif;font-size:30px;color:var(--gold);line-height:1;font-weight:500}
 .gem-signal-lbl{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--t4);margin-top:2px}
 .gem-why{font-size:13.5px;color:var(--t2);line-height:1.65;margin-bottom:10px}
 .gem-gap{padding:10px 14px;background:rgba(78,201,192,.04);border:1px solid rgba(78,201,192,.18);border-left:3px solid var(--teal);border-radius:8px;font-size:12.5px;color:var(--t2);line-height:1.55;margin-bottom:10px;font-style:italic}
@@ -288,14 +288,14 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* 16 VOICES FRAMEWORK — Block 14 */
 .voicesbox{background:linear-gradient(135deg,rgba(78,201,192,.04),var(--bg1));border:1px solid rgba(78,201,192,.22);border-radius:16px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden}
 .voicesbox::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
-.vf-h{font-family:"Anton",sans-serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1}
+.vf-h{font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1;font-weight:500}
 .vf-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--t3);margin-bottom:6px;line-height:1.55}
 .vf-meta{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--t4);letter-spacing:.6px;margin-bottom:18px}
 .vf-primary-card{display:flex;align-items:center;gap:16px;padding:16px 18px;background:rgba(212,162,76,.06);border:1px solid var(--goldl);border-radius:12px;margin-bottom:18px}
-.vf-primary-num{font-family:"Anton",sans-serif;font-size:42px;color:var(--gold);line-height:1;flex-shrink:0}
+.vf-primary-num{font-family:'Playfair Display',Georgia,serif;font-size:42px;color:var(--gold);line-height:1;flex-shrink:0;font-weight:500}
 .vf-primary-body{flex:1;min-width:0}
 .vf-primary-tag{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
-.vf-primary-name{font-family:"Anton",sans-serif;font-size:24px;letter-spacing:-.005em;color:var(--t);line-height:1.1}
+.vf-primary-name{font-family:'Playfair Display',Georgia,serif;font-size:24px;letter-spacing:-.005em;color:var(--t);line-height:1.1;font-weight:500}
 .vf-primary-brief{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--t3);margin-top:3px}
 .vf-strip-h{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
 .vf-strip{display:flex;flex-direction:column;gap:5px;margin-bottom:18px}
@@ -305,7 +305,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .vf-row.anti{opacity:.6}
 .vf-rank{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--t4);width:22px;text-align:center;font-weight:700}
 .vf-row.top .vf-rank{color:var(--gold)}
-.vf-name{font-family:"Anton",sans-serif;font-size:15px;letter-spacing:-.005em;color:var(--t2);width:115px;flex-shrink:0;line-height:1.2}
+.vf-name{font-family:'Playfair Display',Georgia,serif;font-size:15px;letter-spacing:-.005em;color:var(--t2);width:115px;flex-shrink:0;line-height:1.2;font-weight:500}
 .vf-row.top .vf-name{color:var(--t)}
 .vf-tag{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--t4);width:120px;flex-shrink:0;letter-spacing:.4px;font-weight:700}
 .vf-bar{flex:1;height:5px;background:rgba(255,255,255,.04);border-radius:9999px;overflow:hidden;min-width:80px}
@@ -335,7 +335,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* POSITION POOL HEATMAP — Block 14 */
 .poolbox{background:linear-gradient(135deg,rgba(212,162,76,.04),var(--bg1));border:1px solid var(--goldl);border-radius:16px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden}
 .poolbox::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.pool-h{font-family:"Anton",sans-serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1}
+.pool-h{font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1;font-weight:500}
 .pool-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--t3);margin-bottom:6px;line-height:1.55}
 .pool-meta{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--t4);letter-spacing:.6px;margin-bottom:18px}
 .pool-shapes{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin;margin-bottom:16px}
@@ -345,7 +345,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .pool-shape.self{border-color:var(--gold);background:rgba(212,162,76,.08);box-shadow:0 6px 22px rgba(212,162,76,.1)}
 .pool-shape-rank{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.6px;color:var(--t4);margin-bottom:4px}
 .pool-shape.self .pool-shape-rank{color:var(--gold)}
-.pool-shape-name{font-family:"Anton",sans-serif;font-size:13.5px;letter-spacing:-.003em;line-height:1.15;color:var(--t2);margin-bottom:2px;min-height:32px}
+.pool-shape-name{font-family:'Playfair Display',Georgia,serif;font-size:13.5px;letter-spacing:-.003em;line-height:1.15;color:var(--t2);margin-bottom:2px;min-height:32px;font-weight:500}
 .pool-shape.self .pool-shape-name{color:var(--t)}
 .pool-shape-prog{font-family:"JetBrains Mono",monospace;font-size:8.5px;color:var(--t4);letter-spacing:.3px;margin-bottom:6px;line-height:1.3;min-height:22px}
 .pool-shape-tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:7.5px;font-weight:700;letter-spacing:.6px;color:var(--gold);background:rgba(212,162,76,.1);border:1px solid var(--goldl);padding:1px 6px;border-radius:9999px;margin-bottom:4px;text-transform:uppercase}
@@ -364,7 +364,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .pool-cell.s80{background:rgba(212,162,76,.12);color:var(--gold)}
 .pool-cell.s75{background:rgba(212,162,76,.06);color:var(--t2)}
 .pool-cell.s00{background:rgba(255,255,255,.02);color:var(--t3)}
-.pool-cell.comp{font-family:"Anton",sans-serif;font-size:15px;letter-spacing:-.005em;color:var(--gold);background:rgba(212,162,76,.06);border-left:2px solid var(--gold);padding-left:6px}
+.pool-cell.comp{font-family:'Playfair Display',Georgia,serif;font-size:15px;letter-spacing:-.005em;color:var(--gold);background:rgba(212,162,76,.06);border-left:2px solid var(--gold);padding-left:6px;font-weight:500}
 .pool-foot{margin-top:14px;padding:10px 14px;background:rgba(78,201,192,.04);border:1px solid rgba(78,201,192,.18);border-left:3px solid var(--teal);border-radius:9px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--t2);line-height:1.6}
 .pool-foot-lbl{display:block;font-family:"JetBrains Mono",monospace;font-style:normal;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--teal);text-transform:uppercase;margin-bottom:4px}
 
@@ -381,7 +381,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .watch-status.LIVE .watch-status-dot{animation:watchPulse 1.4s ease-in-out infinite}
 @keyframes watchPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
 .watch-status-note{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--t3);letter-spacing:.4px;flex:1;min-width:200px}
-.watch-h{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:-.005em;margin-bottom:4px;line-height:1.15}
+.watch-h{font-family:'Playfair Display',Georgia,serif;font-size:22px;letter-spacing:-.005em;margin-bottom:4px;line-height:1.15;font-weight:500}
 .watch-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--t3);margin-bottom:14px;line-height:1.55}
 .watch-list{display:flex;flex-direction:column;gap:6px}
 .watch-row{display:flex;gap:12px;padding:11px 14px;background:rgba(0,0,0,.32);border:1px solid var(--ge2);border-radius:10px;align-items:flex-start;transition:border-color .15s}
@@ -391,7 +391,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .watch-row-body{flex:1;min-width:0}
 .watch-why{font-size:11.5px;color:var(--t3);line-height:1.55;font-family:"Cormorant Garamond",serif;font-style:italic}
 .watch-delta{flex-shrink:0;text-align:right;min-width:80px}
-.watch-delta-num{font-family:"Anton",sans-serif;font-size:18px;line-height:1;letter-spacing:-.005em}
+.watch-delta-num{font-family:'Playfair Display',Georgia,serif;font-size:18px;line-height:1;letter-spacing:-.005em;font-weight:500}
 .watch-delta-num.up{color:var(--moss)}
 .watch-delta-num.down{color:var(--red)}
 .watch-delta-num.neutral{color:var(--t3)}
@@ -401,7 +401,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* VOICE CLUSTER MAP — Block 18 */
 .vcbox{background:linear-gradient(135deg,rgba(78,201,192,.04),var(--bg1));border:1px solid rgba(78,201,192,.22);border-radius:16px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden}
 .vcbox::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
-.vc-h{font-family:"Anton",sans-serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1}
+.vc-h{font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:-.005em;margin-bottom:6px;line-height:1.1;font-weight:500}
 .vc-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--t3);margin-bottom:18px;line-height:1.55}
 .vc-section{margin-bottom:14px}
 .vc-section-h{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
@@ -409,7 +409,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .vc-row{display:flex;gap:12px;padding:13px 14px;background:rgba(0,0,0,.32);border:1px solid var(--ge2);border-radius:11px;margin-bottom:7px;align-items:center;transition:border-color .15s}
 .vc-row:hover{border-color:rgba(78,201,192,.32)}
 .vc-row.anti{background:rgba(255,92,58,.03);border-color:rgba(255,92,58,.18)}
-.vc-rank{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:rgba(78,201,192,.08);border:1px solid rgba(78,201,192,.3);display:flex;align-items:center;justify-content:center;font-family:"Anton",sans-serif;font-size:14px;color:var(--teal)}
+.vc-rank{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:rgba(78,201,192,.08);border:1px solid rgba(78,201,192,.3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:14px;color:var(--teal);font-weight:500}
 .vc-row.anti .vc-rank{background:rgba(255,92,58,.06);border-color:rgba(255,92,58,.3);color:var(--red)}
 .vc-info{flex:1;min-width:0}
 .vc-name{font-size:15px;color:var(--t);font-weight:600;line-height:1.3;margin-bottom:2px}
@@ -420,7 +420,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .vc-sim-bar{width:80px;height:5px;background:rgba(255,255,255,.04);border-radius:9999px;overflow:hidden;margin-bottom:4px}
 .vc-sim-fill{height:100%;background:linear-gradient(90deg,rgba(78,201,192,.4),var(--teal));border-radius:9999px}
 .vc-row.anti .vc-sim-fill{background:linear-gradient(90deg,rgba(255,92,58,.4),var(--red))}
-.vc-sim-num{font-family:"Anton",sans-serif;font-size:18px;color:var(--teal);line-height:1;letter-spacing:-.005em}
+.vc-sim-num{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--teal);line-height:1;letter-spacing:-.005em;font-weight:500}
 .vc-row.anti .vc-sim-num{color:var(--red)}
 .vc-sim-lbl{font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.7px;color:var(--t4);text-transform:uppercase;margin-top:2px}
 .vc-go{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--teal);text-decoration:none;padding:6px 10px;border-radius:9999px;border:1px solid rgba(78,201,192,.3);background:transparent;text-transform:uppercase;flex-shrink:0;transition:all .15s}
@@ -433,7 +433,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* HISTORICAL ANALOG — Block 6 (canonical) */
 .analogbox{background:linear-gradient(135deg,rgba(184,140,232,.04),var(--bg1));border:1px solid rgba(184,140,232,.22);border-radius:16px;padding:22px 24px;margin-bottom:18px;position:relative;overflow:hidden}
 .analogbox::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#B88CE8,transparent)}
-.an-h{font-family:"Anton",sans-serif;font-size:24px;letter-spacing:-.005em;margin-bottom:4px;line-height:1.1}
+.an-h{font-family:'Playfair Display',Georgia,serif;font-size:24px;letter-spacing:-.005em;margin-bottom:4px;line-height:1.1;font-weight:500}
 .an-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--t3);margin-bottom:16px;line-height:1.55}
 .an-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-bottom:14px}
 @media(max-width:680px){.an-grid{grid-template-columns:1fr;text-align:center}}
@@ -443,11 +443,11 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .an-side-lbl{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--t4);margin-bottom:6px}
 .an-side.player .an-side-lbl{color:var(--gold)}
 .an-side.mirror .an-side-lbl{color:#B88CE8}
-.an-side-name{font-family:"Anton",sans-serif;font-size:20px;letter-spacing:-.005em;line-height:1.15;color:var(--t);margin-bottom:4px}
+.an-side-name{font-family:'Playfair Display',Georgia,serif;font-size:20px;letter-spacing:-.005em;line-height:1.15;color:var(--t);margin-bottom:4px;font-weight:500}
 .an-side-ep{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--t3);letter-spacing:.4px;font-weight:700;line-height:1.3}
 .an-mid{display:flex;flex-direction:column;align-items:center;gap:4px}
 @media(max-width:680px){.an-mid{flex-direction:row;justify-content:center;gap:10px}}
-.an-mid-sym{font-family:"Anton",sans-serif;font-size:28px;color:#B88CE8;line-height:1;letter-spacing:-.01em}
+.an-mid-sym{font-family:'Playfair Display',Georgia,serif;font-size:28px;color:#B88CE8;line-height:1;letter-spacing:-.01em;font-weight:500}
 .an-mid-lbl{font-family:"JetBrains Mono",monospace;font-size:8.5px;color:var(--t4);letter-spacing:.7px;text-transform:uppercase;font-weight:700}
 .an-tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 11px;border-radius:9999px;background:rgba(184,140,232,.08);border:1px solid rgba(184,140,232,.3);color:#B88CE8;margin-bottom:12px}
 .an-read{padding:14px 18px;background:rgba(212,162,76,.04);border:1px solid var(--goldl);border-left:3px solid var(--gold);border-radius:10px}
@@ -460,35 +460,35 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* SIMILAR */
 .simgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:6px}
 .simcard{background:rgba(0,0,0,.32);border:1px solid var(--ge2);border-radius:11px;padding:14px;text-decoration:none;display:block;transition:border-color .15s,transform .15s}.simcard:hover{border-color:rgba(212,162,76,.22);transform:translateY(-2px)}
-.simname{font-family:"Anton",sans-serif;font-size:17px;color:var(--t);margin-bottom:4px}.simmeta{font-size:12px;color:var(--t3);margin-bottom:7px}.simscore{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--gold)}
+.simname{font-family:'Playfair Display',Georgia,serif;font-size:17px;color:var(--t);margin-bottom:4px;font-weight:500}.simmeta{font-size:12px;color:var(--t3);margin-bottom:7px}.simscore{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--gold)}
 /* CROSS-SPORT */
 .crossgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:6px}
 .crosscell{background:rgba(0,0,0,.32);border:1px solid var(--ge2);border-radius:11px;padding:14px;text-align:center}
 .crosssp{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;text-transform:uppercase;color:var(--t4);margin-bottom:8px;letter-spacing:.6px}
-.crossnum{font-family:"Anton",sans-serif;font-size:32px;color:var(--gold);line-height:1}.crossdenom{font-size:16px;color:var(--t4)}
+.crossnum{font-family:'Playfair Display',Georgia,serif;font-size:32px;color:var(--gold);line-height:1;font-weight:500}.crossdenom{font-size:16px;color:var(--t4)}
 .crosstier{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;color:var(--moss);margin-top:5px;letter-spacing:.5px}
 .crosspool{font-size:11px;color:var(--t4);margin-top:3px}
 /* STATS */
 .syr{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;margin-top:18px}.syr:first-child{margin-top:0}
 .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-bottom:10px}
 .si{background:rgba(0,0,0,.32);border:1px solid var(--ge2);border-radius:10px;padding:10px 12px;text-align:center}
-.siv{font-family:"Anton",sans-serif;font-size:24px;margin-bottom:3px}.sil{font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--t4)}
+.siv{font-family:'Playfair Display',Georgia,serif;font-size:24px;margin-bottom:3px;font-weight:500}.sil{font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--t4)}
 .hlt{background:rgba(78,201,192,.05);border:1px solid rgba(78,201,192,.14);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--t2);margin-bottom:8px;line-height:1.55}.hlt strong{color:var(--teal)}
 .agg-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;padding:14px 16px;background:rgba(0,0,0,.22);border-radius:10px;align-items:center}
-.agg-num{font-family:"Anton",sans-serif;font-size:28px;color:var(--gold);line-height:1}
+.agg-num{font-family:'Playfair Display',Georgia,serif;font-size:28px;color:var(--gold);line-height:1;font-weight:500}
 .agg-lbl{font-family:"JetBrains Mono",monospace;font-size:9px;text-transform:uppercase;color:var(--t4);letter-spacing:.7px;margin-right:14px}
 .awfull{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--ge2)}.awfull:last-child{border-bottom:none}
 .awtier{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;text-transform:uppercase;width:72px;flex-shrink:0;letter-spacing:.6px}
 .awname{flex:1;font-size:14px;color:var(--t2)}.awyr2{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--t4);flex-shrink:0}
 .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px;margin-top:6px}
 .mi{background:rgba(0,0,0,.32);border:1px solid var(--ge2);border-radius:10px;padding:11px 12px;text-align:center}
-.miv{font-family:"Anton",sans-serif;font-size:21px;color:var(--gold);margin-bottom:3px}
+.miv{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--gold);margin-bottom:3px;font-weight:500}
 .mil{font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;text-transform:uppercase;color:var(--t4);letter-spacing:.5px}
 /* NIL */
 .nil-grid{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:1px;background:var(--ge2);border-radius:14px;overflow:hidden;margin-bottom:6px}
 .nil-col{background:var(--bg);padding:24px 14px;text-align:center}
 .nil-lbl{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t4);margin-bottom:8px}
-.nil-num{font-family:"Anton",sans-serif;font-size:32px;color:var(--t2);line-height:1;letter-spacing:-.005em}.nil-mid .nil-num{font-size:44px;color:var(--gold)}
+.nil-num{font-family:'Playfair Display',Georgia,serif;font-size:32px;color:var(--t2);line-height:1;letter-spacing:-.005em;font-weight:500}.nil-mid .nil-num{font-size:44px;color:var(--gold)}
 .nil-sub{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--t4);margin-top:6px;letter-spacing:.5px}
 .nil-mults{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .nil-mult-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.02);border:1px solid var(--ge2);border-radius:9px}
@@ -516,12 +516,12 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .evg-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ge2);border-radius:14px;overflow:hidden;margin-bottom:18px}
 @media(max-width:640px){.evg-hero{grid-template-columns:1fr}}
 .evg-hcell{background:var(--bg);padding:22px 16px;text-align:center}
-.evg-hnum{font-family:"Anton",sans-serif;font-size:46px;color:var(--gold);line-height:1;letter-spacing:-.01em}
+.evg-hnum{font-family:'Playfair Display',Georgia,serif;font-size:46px;color:var(--gold);line-height:1;letter-spacing:-.01em;font-weight:500}
 .evg-hnum.calm{color:var(--t2)}
 .evg-hlbl{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t4);margin-top:10px;line-height:1.55}
 .evg-intro{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--t2);line-height:1.6;padding:14px 0 22px;border-bottom:1px solid var(--ge2);margin-bottom:24px}
 .evg-block{margin-bottom:24px}
-.evg-block-h{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:-.005em;margin-bottom:14px;color:var(--t)}
+.evg-block-h{font-family:'Playfair Display',Georgia,serif;font-size:22px;letter-spacing:-.005em;margin-bottom:14px;color:var(--t);font-weight:500}
 .evg-block-count{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;color:var(--t4);letter-spacing:.4px;text-transform:none}
 .evg-pipeline{display:flex;flex-direction:column;gap:0}
 .evg-step{display:flex;gap:16px;padding:6px 0}
@@ -551,7 +551,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .evg-src-link:hover{color:var(--gold)}
 .evg-prop{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .evg-prop-row{display:flex;align-items:flex-start;gap:14px;padding:12px 14px;background:rgba(212,162,76,.03);border:1px solid var(--goldl);border-radius:10px}
-.evg-prop-name{font-family:"Anton",sans-serif;font-size:16px;color:var(--gold);min-width:170px;letter-spacing:-.003em;flex-shrink:0}
+.evg-prop-name{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:var(--gold);min-width:170px;letter-spacing:-.003em;flex-shrink:0;font-weight:500}
 .evg-prop-detail{font-size:13px;color:var(--t3);line-height:1.6;flex:1}
 .hashbar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(0,0,0,.32);border:1px solid var(--ge2);border-radius:10px;margin-top:14px;flex-wrap:wrap}
 .hl{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;text-transform:uppercase;color:var(--t4);letter-spacing:.7px}
@@ -560,7 +560,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* VOICE MATCH */
 .voicebox{background:linear-gradient(135deg,rgba(78,201,192,.06),rgba(212,162,76,.04));border:1px solid rgba(78,201,192,.2);border-radius:14px;padding:22px 26px;margin-bottom:16px}
 .voicelbl{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
-.voicename{font-family:"Anton",sans-serif;font-size:24px;letter-spacing:-.005em;margin-bottom:8px;color:var(--t)}
+.voicename{font-family:'Playfair Display',Georgia,serif;font-size:24px;letter-spacing:-.005em;margin-bottom:8px;color:var(--t);font-weight:500}
 .voicetake{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--t2);line-height:1.6;margin-bottom:10px}
 .voicewhy{font-size:12.5px;color:var(--t4);line-height:1.6;font-style:italic}
 
@@ -568,11 +568,11 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .calbox{background:linear-gradient(135deg,rgba(212,162,76,.04),var(--bg1));border:1px solid var(--goldl);border-radius:14px;padding:18px 20px;margin-bottom:18px}
 .cal-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;gap:14px;flex-wrap:wrap}
 .cal-head-l{flex:1;min-width:200px}
-.cal-h{font-family:"Anton",sans-serif;font-size:20px;letter-spacing:-.005em;line-height:1.15;margin-bottom:2px}
+.cal-h{font-family:'Playfair Display',Georgia,serif;font-size:20px;letter-spacing:-.005em;line-height:1.15;margin-bottom:2px;font-weight:500}
 .cal-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;color:var(--t3);line-height:1.5}
 .cal-stats{display:flex;gap:14px;flex-shrink:0}
 .cal-stat{text-align:center}
-.cal-stat-num{font-family:"Anton",sans-serif;font-size:22px;line-height:1;color:var(--gold)}
+.cal-stat-num{font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1;color:var(--gold);font-weight:500}
 .cal-stat-lbl{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t4);margin-top:2px}
 .cal-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin;align-items:stretch;position:relative}
 .cal-strip::-webkit-scrollbar{height:5px}.cal-strip::-webkit-scrollbar-thumb{background:var(--ge);border-radius:3px}
@@ -587,7 +587,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .cal-chip-year{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--gold);margin-bottom:4px}
 .cal-chip.past .cal-chip-year{color:var(--moss)}
 .cal-chip.future .cal-chip-year{color:var(--t3)}
-.cal-chip-label{font-family:"Anton",sans-serif;font-size:13px;line-height:1.2;letter-spacing:-.003em;color:var(--t);margin-bottom:4px;min-height:30px}
+.cal-chip-label{font-family:'Playfair Display',Georgia,serif;font-size:13px;line-height:1.2;letter-spacing:-.003em;color:var(--t);margin-bottom:4px;min-height:30px;font-weight:500}
 .cal-chip.future .cal-chip-label{color:var(--t2)}
 .cal-chip-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:11.5px;color:var(--t3);line-height:1.4}
 .cal-chip-icon{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700}
@@ -607,16 +607,16 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .snapcard::after{content:"";position:absolute;bottom:-30%;right:-15%;width:300px;height:300px;background:radial-gradient(circle,rgba(212,162,76,.08) 0%,transparent 70%);pointer-events:none}
 @media(max-width:680px){.snapcard{grid-template-columns:1fr;gap:14px;padding:20px}}
 .snap-tier-blk{flex-shrink:0;text-align:center;position:relative;z-index:1}
-.snap-tier{font-family:"Anton",sans-serif;font-size:14px;color:var(--gold);letter-spacing:1.8px;line-height:1;margin-bottom:6px}
-.snap-comp{font-family:"Anton",sans-serif;font-size:64px;letter-spacing:-.02em;color:var(--gold);line-height:.85;font-weight:400}
+.snap-tier{font-family:'Playfair Display',Georgia,serif;font-size:14px;color:var(--gold);letter-spacing:1.8px;line-height:1;margin-bottom:6px;font-weight:500}
+.snap-comp{font-family:'Playfair Display',Georgia,serif;font-size:64px;letter-spacing:-.02em;color:var(--gold);line-height:.85;font-weight:500}
 @media(max-width:680px){.snap-comp{font-size:48px}}
 .snap-comp-sub{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:1.2px;color:var(--t4);text-transform:uppercase;margin-top:6px;font-weight:700}
 .snap-body{flex:1;min-width:0;position:relative;z-index:1}
-.snap-name{font-family:"Anton",sans-serif;font-size:clamp(28px,4vw,38px);line-height:1.05;letter-spacing:-.012em;color:var(--t);margin-bottom:5px}
+.snap-name{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,38px);line-height:1.05;letter-spacing:-.012em;color:var(--t);margin-bottom:5px;font-weight:500}
 .snap-program{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--t3);letter-spacing:.6px;margin-bottom:12px;font-weight:700;text-transform:uppercase}
 .snap-sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:var(--t2);line-height:1.55;margin-bottom:12px;max-width:560px}
 .snap-voice{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(212,162,76,.06);border:1px solid var(--goldl);border-radius:9999px;margin-bottom:14px}
-.snap-voice-name{font-family:"Anton",sans-serif;font-size:14px;letter-spacing:-.005em;color:var(--gold)}
+.snap-voice-name{font-family:'Playfair Display',Georgia,serif;font-size:14px;letter-spacing:-.005em;color:var(--gold);font-weight:500}
 .snap-voice-tag{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--t3);text-transform:uppercase}
 .snap-voice-score{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.4px}
 .snap-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -633,7 +633,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 
 /* TIER CALIBRATION — Block 8 (canonical) */
 .snap-calibration{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(107,170,90,.06);border:1px solid rgba(107,170,90,.25);border-radius:9999px;margin-bottom:14px;margin-left:8px}
-.snap-cal-rate{font-family:"Anton",sans-serif;font-size:14px;color:var(--moss);letter-spacing:-.005em}
+.snap-cal-rate{font-family:'Playfair Display',Georgia,serif;font-size:14px;color:var(--moss);letter-spacing:-.005em;font-weight:500}
 .snap-cal-lbl{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--t3);text-transform:uppercase}
 .snap-cal-link{text-decoration:none;color:inherit;cursor:help}
 .snap-cal-link:hover .snap-cal-rate{color:var(--gold)}
@@ -679,7 +679,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 /* ============ EVAL-GRID POLISH PASS · Apple lens ============ */
 /* --- DRIFT: themed hierarchy + horizontal before/after --- */
 .driftbox{color:var(--t2)}
-.drift-h{font-family:"Anton",sans-serif;font-size:clamp(20px,3vw,28px);line-height:1.12;letter-spacing:-.01em;color:rgba(245,241,232,.96);margin:2px 0 6px}
+.drift-h{font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,3vw,28px);line-height:1.12;letter-spacing:-.01em;color:rgba(245,241,232,.96);margin:2px 0 6px;font-weight:500}
 .drift-sub{color:var(--t3);font-size:13px;line-height:1.55;max-width:640px;margin-bottom:18px}
 .drift-trigger{display:flex!important;align-items:center;gap:14px;font-family:inherit!important;font-size:inherit!important;line-height:1.4!important;background:linear-gradient(135deg,rgba(212,162,76,.07),rgba(0,0,0,.18));border:1px solid var(--ge2);border-left:3px solid var(--gold);border-radius:12px;padding:13px 16px;margin-bottom:22px}
 .drift-trigger-icon{font-size:22px;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(212,162,76,.45))}
@@ -690,10 +690,10 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .drift-side.after{border-color:rgba(107,170,90,.30)}
 .drift-side-lbl{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--gold)}
 .drift-side.after .drift-side-lbl{color:var(--moss)}
-.drift-side-year{font-family:"Anton",sans-serif;font-size:20px;color:rgba(245,241,232,.95);line-height:1;margin:5px 0 3px}
+.drift-side-year{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:rgba(245,241,232,.95);line-height:1;margin:5px 0 3px;font-weight:500}
 .drift-side-ctx{color:var(--t3);font-size:10.5px;line-height:1.35;min-height:28px;margin-bottom:4px}
 .drift-side-comp{font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:700;color:rgba(245,241,232,.95);margin-top:6px}
-.drift-arrow{font-family:"Anton",sans-serif;font-size:26px;line-height:1;flex:0 0 auto;text-align:center;min-width:62px;color:var(--t2)}
+.drift-arrow{font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1;flex:0 0 auto;text-align:center;min-width:62px;color:var(--t2);font-weight:500}
 .drift-delta-pos{color:var(--moss)}.drift-delta-neg{color:var(--red)}.drift-delta-zero{color:var(--t4)}
 .drift-changes-h{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t4);margin:6px 0 10px}
 .drift-changes{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
@@ -736,7 +736,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .eg-subpanel .voices-h,.eg-subpanel .cc-h,.eg-subpanel .gem-h,.eg-subpanel .vf-h,
 .eg-subpanel .pool-h,.eg-subpanel .vc-h,.eg-subpanel .cal-h,.eg-subpanel .watch-h,
 .eg-subpanel .overlay-h,.eg-subpanel .stress-h,.eg-subpanel .vf-strip-h{
-  font-family:"Big Shoulders Display","Anton",sans-serif;font-weight:700;
+  font-family:'Playfair Display',Georgia,serif;font-weight:500;
   font-size:clamp(18px,2.4vw,23px);line-height:1.15;letter-spacing:-.005em;
   color:rgba(245,241,232,.96);margin:2px 0 6px}
 /* section sub-headers */
@@ -799,7 +799,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
   border-radius:12px;padding:14px 16px}
 .eg-subpanel .precon-gap{background:linear-gradient(135deg,rgba(212,162,76,.06),rgba(0,0,0,.18));
   border:1px solid var(--goldl);border-radius:12px;padding:14px 16px;margin-top:14px;text-align:center}
-.eg-subpanel .precon-gap-num{font-size:30px;color:var(--gold);font-family:"Anton",sans-serif}
+.eg-subpanel .precon-gap-num{font-size:30px;color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-weight:500}
 .eg-subpanel .an-shapes,.eg-subpanel .an-grid{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
 .eg-subpanel .an-side{text-align:center}
 .eg-subpanel .an-mid-sym{font-size:24px;color:var(--gold)}
@@ -829,7 +829,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 .eg-subpanel .ledger-stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--moss)}
 .eg-subpanel .ledger-stat.pending::after{background:var(--t4)}
 .eg-subpanel .ledger-stat:not(.verified):not(.pending)::after{background:var(--gold)}
-.eg-subpanel .ledger-stat-num{font-family:"Anton",sans-serif;font-size:42px;line-height:1;color:rgba(245,241,232,.96)}
+.eg-subpanel .ledger-stat-num{font-family:'Playfair Display',Georgia,serif;font-size:42px;line-height:1;color:rgba(245,241,232,.96);font-weight:500}
 .eg-subpanel .ledger-stat.verified .ledger-stat-num{color:var(--moss)}
 .eg-subpanel .ledger-stat-lbl{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--t3);margin-top:6px}
 .eg-subpanel .ledger-section-h{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);margin:8px 0 22px}
@@ -874,7 +874,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 [data-vtab="evalgrid"] .voices-h,[data-vtab="evalgrid"] .cc-h,[data-vtab="evalgrid"] .gem-h,[data-vtab="evalgrid"] .vf-h,
 [data-vtab="evalgrid"] .pool-h,[data-vtab="evalgrid"] .vc-h,[data-vtab="evalgrid"] .cal-h,[data-vtab="evalgrid"] .watch-h,
 [data-vtab="evalgrid"] .overlay-h,[data-vtab="evalgrid"] .stress-h,[data-vtab="evalgrid"] .vf-strip-h{
-  font-family:"Big Shoulders Display","Anton",sans-serif;font-weight:700;
+  font-family:'Playfair Display',Georgia,serif;font-weight:500;
   font-size:clamp(18px,2.4vw,23px);line-height:1.15;letter-spacing:-.005em;
   color:rgba(245,241,232,.96);margin:2px 0 6px}
 /* section sub-headers */
@@ -937,7 +937,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
   border-radius:12px;padding:14px 16px}
 [data-vtab="evalgrid"] .precon-gap{background:linear-gradient(135deg,rgba(212,162,76,.06),rgba(0,0,0,.18));
   border:1px solid var(--goldl);border-radius:12px;padding:14px 16px;margin-top:14px;text-align:center}
-[data-vtab="evalgrid"] .precon-gap-num{font-size:30px;color:var(--gold);font-family:"Anton",sans-serif}
+[data-vtab="evalgrid"] .precon-gap-num{font-size:30px;color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-weight:500}
 [data-vtab="evalgrid"] .an-shapes,[data-vtab="evalgrid"] .an-grid{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
 [data-vtab="evalgrid"] .an-side{text-align:center}
 [data-vtab="evalgrid"] .an-mid-sym{font-size:24px;color:var(--gold)}
@@ -967,7 +967,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 [data-vtab="evalgrid"] .ledger-stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--moss)}
 [data-vtab="evalgrid"] .ledger-stat.pending::after{background:var(--t4)}
 [data-vtab="evalgrid"] .ledger-stat:not(.verified):not(.pending)::after{background:var(--gold)}
-[data-vtab="evalgrid"] .ledger-stat-num{font-family:"Anton",sans-serif;font-size:42px;line-height:1;color:rgba(245,241,232,.96)}
+[data-vtab="evalgrid"] .ledger-stat-num{font-family:'Playfair Display',Georgia,serif;font-size:42px;line-height:1;color:rgba(245,241,232,.96);font-weight:500}
 [data-vtab="evalgrid"] .ledger-stat.verified .ledger-stat-num{color:var(--moss)}
 [data-vtab="evalgrid"] .ledger-stat-lbl{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--t3);margin-top:6px}
 [data-vtab="evalgrid"] .ledger-section-h{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);margin:8px 0 22px}
@@ -1022,7 +1022,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 [data-vtab="evalgrid"] .cc-coach-role{color:var(--t3);font-size:11.5px;margin:2px 0 4px}
 [data-vtab="evalgrid"] .cc-coach-snap{color:var(--t2);font-size:12.5px;line-height:1.45}
 [data-vtab="evalgrid"] .cc-coach-comp{text-align:center;flex:0 0 auto;padding-left:8px}
-[data-vtab="evalgrid"] .cc-coach-comp-num{font-family:"Anton",sans-serif;font-size:30px;color:var(--gold);line-height:1}
+[data-vtab="evalgrid"] .cc-coach-comp-num{font-family:'Playfair Display',Georgia,serif;font-size:30px;color:var(--gold);line-height:1;font-weight:500}
 [data-vtab="evalgrid"] .cc-coach-comp-lbl{font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--t3);margin-top:2px}
 [data-vtab="evalgrid"] .cc-dim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
 [data-vtab="evalgrid"] .cc-dim-cell{background:rgba(0,0,0,.2);border:1px solid var(--ge2);border-radius:10px;padding:11px 13px}
@@ -1046,7 +1046,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 [data-vtab="evalgrid"] .vf-sub{color:var(--t3);font-size:13px;line-height:1.55;margin-bottom:12px;max-width:660px}
 [data-vtab="evalgrid"] .vf-meta{color:var(--t4);font-family:"JetBrains Mono",monospace;font-size:10px;margin-bottom:18px}
 [data-vtab="evalgrid"] .vf-primary-card{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,rgba(212,162,76,.09),rgba(0,0,0,.22));border:1px solid var(--goldl);border-radius:16px;padding:18px 20px;margin-bottom:20px}
-[data-vtab="evalgrid"] .vf-primary-num{font-family:"Anton",sans-serif;font-size:46px;line-height:1;color:var(--gold);flex:0 0 auto}
+[data-vtab="evalgrid"] .vf-primary-num{font-family:'Playfair Display',Georgia,serif;font-size:46px;line-height:1;color:var(--gold);flex:0 0 auto;font-weight:500}
 [data-vtab="evalgrid"] .vf-primary-body{flex:1}
 [data-vtab="evalgrid"] .vf-primary-tag{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
 [data-vtab="evalgrid"] .vf-primary-name{font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:20px;color:rgba(245,241,232,.96);margin:3px 0}
@@ -1089,7 +1089,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 [data-vtab="evalgrid"] .vc-section.anti .vc-section-h{color:var(--t3)}
 [data-vtab="evalgrid"] .vc-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(0,0,0,.2) !important;border:1px solid var(--ge2) !important;border-radius:12px !important;padding:12px 14px !important;margin-bottom:9px !important}
 [data-vtab="evalgrid"] .vc-row.anti{border-style:dashed !important;opacity:.75}
-[data-vtab="evalgrid"] .vc-rank{font-family:"Anton",sans-serif;font-size:22px;color:var(--gold);flex:0 0 auto;min-width:26px;line-height:1}
+[data-vtab="evalgrid"] .vc-rank{font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--gold);flex:0 0 auto;min-width:26px;line-height:1;font-weight:500}
 [data-vtab="evalgrid"] .vc-row.anti .vc-rank{color:var(--t4)}
 [data-vtab="evalgrid"] .vc-info{flex:1 1 200px;min-width:0}
 [data-vtab="evalgrid"] .vc-name{color:rgba(245,241,232,.95);font-weight:700;font-size:14px}
@@ -1105,6 +1105,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 [data-vtab="evalgrid"] .vc-go{flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--gold);text-decoration:none;border:1px solid var(--goldl);border-radius:6px;padding:5px 9px}
 
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <!-- FCBase47 . Phase 5 polish . Multi-Source Photo Resolver (2026-06-08) -->
 <script>
@@ -1276,7 +1277,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
       '<rect width="240" height="240" fill="#2a1f0f"/>' +
-      '<text x="120" y="120" font-family="Anton, Bebas Neue, sans-serif" font-size="110" fill="#f0c66e" text-anchor="middle" dy=".34em" font-weight="700" letter-spacing="2">' + ini + '</text>' +
+      '<text x="120" y="120" font-family="Playfair Display, Georgia, serif" font-size="110" fill="#f0c66e" text-anchor="middle" dy=".34em" font-weight="700" letter-spacing="2">' + ini + '</text>' +
       '</svg>'
     );
   }
@@ -1446,7 +1447,7 @@ svg.drift-side-poly{max-width:170px!important;max-height:170px!important;width:1
 <nav><div class="ni">
   <a href="/" class="brand"><span class="bf">Field<b>Check</b></span><span class="biq">IQ</span></a>
   <a href="/" class="bb">&#8592; All players</a>
-  <div class="nr"><a href="/fieldcheck-gems.html" class="nb">Discover</a><a href="/fieldcheck-watchlist.html" class="nb">Watchlist</a><a href="/methodology" class="nb">How it works</a><button class="nb" id="SHR" onclick="shareV()">Share</button><a href="/" class="nb gld">Search &#8594;</a></div>
+  <div class="nr"><a href="/leaderboard" class="nb">Leaderboard</a><a href="/fieldcheck-watchlist.html" class="nb">Watchlist</a><a href="/methodology" class="nb">How it works</a><button class="nb" id="SHR" onclick="shareV()">Share</button><a href="/" class="nb gld">Search &#8594;</a></div>
 </div></nav>
 <div class="wrap">
   <div id="LS"><div class="spin"></div><div class="ln" id="LN"></div><div class="lstep" id="LST">Connecting to FieldCheck IQ.</div></div>
@@ -1965,7 +1966,7 @@ function buildMiniRadar(dims,compLabel,size){
     var lbl=shortLabel(d.id||d.label||d.name);
     out+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-family="JetBrains Mono,monospace" font-size="6" font-weight="700" fill="rgba(245,241,232,.55)" text-anchor="'+anc+'" dominant-baseline="middle" letter-spacing=".2">'+esc(lbl)+'</text>';
   });
-  out+='<text x="'+cx+'" y="'+(cy+3)+'" font-family="Anton,sans-serif" font-size="13" fill="rgba(212,162,76,.95)" text-anchor="middle">'+esc(String(compLabel))+'</text>';
+  out+='<text x="'+cx+'" y="'+(cy+3)+'" font-family="Playfair Display,Georgia,serif" font-size="13" fill="rgba(212,162,76,.95)" text-anchor="middle">'+esc(String(compLabel))+'</text>';
   out+='</svg>';
   return out;
 }
@@ -2252,7 +2253,7 @@ function buildRadar(dims,compLabel,compDims,compName){
     }
   });
   out+='<circle cx="'+cx+'" cy="'+cy+'" r="34" fill="#07060A" stroke="rgba(212,162,76,.3)" stroke-width="1.5"/>';
-  out+='<text x="'+cx+'" y="'+(cy-3)+'" font-family="Anton,sans-serif" font-size="26" fill="rgba(212,162,76,.95)" text-anchor="middle">'+esc(String(compLabel))+'</text>';
+  out+='<text x="'+cx+'" y="'+(cy-3)+'" font-family="Playfair Display,Georgia,serif" font-size="26" fill="rgba(212,162,76,.95)" text-anchor="middle">'+esc(String(compLabel))+'</text>';
   out+='<text x="'+cx+'" y="'+(cy+16)+'" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(245,241,232,.35)" text-anchor="middle">/10</text>';
   out+='</svg>';
   return out;
@@ -2311,7 +2312,7 @@ async function toggleOverlay(){
     fc17MaybeMountOrSet(container, buildRadar(baseDims,baseComposite!=null?f1(baseComposite):'?',alignedCompDims,compName));
     info.innerHTML='<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;background:rgba(78,201,192,.06);border:1px solid rgba(78,201,192,.22);border-radius:10px;margin-top:14px">'
       +'<div style="font-family:JetBrains Mono,monospace;font-size:10px;color:#4EC9C0;letter-spacing:1.2px;font-weight:700">SHAPE MATCH</div>'
-      +'<div style="font-family:Anton,sans-serif;font-size:32px;color:#4EC9C0;line-height:1">'+shapeMatch+'%</div>'
+      +'<div style="font-family:Playfair Display,Georgia,serif;font-size:32px;color:#4EC9C0;line-height:1;font-weight:500">'+shapeMatch+'%</div>'
       +'<div style="flex:1;min-width:200px;font-size:13px;color:rgba(245,241,232,.7);line-height:1.55"><strong style="color:#4EC9C0">'+esc(compName)+'</strong> \u00b7 composite '+(compComposite!=null?f1(compComposite):'?')+' \u00b7 '+esc(btn.dataset.compReason||'')+'</div>'
       +'</div>';
     info.style.display='block';
@@ -2348,7 +2349,7 @@ function miniRadar(dims,composite){
     out+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-family="JetBrains Mono,monospace" font-size="6.8" font-weight="700" fill="rgba(245,241,232,.55)" text-anchor="'+anc+'" dominant-baseline="middle" letter-spacing=".25">'+esc(lbl)+'</text>';
   });
   out+='<circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#07060A" stroke="rgba(212,162,76,.25)" stroke-width=".8"/>';
-  out+='<text x="'+cx+'" y="'+(cy+4)+'" font-family="Anton,sans-serif" font-size="13" fill="rgba(212,162,76,.9)" text-anchor="middle">'+composite+'</text>';
+  out+='<text x="'+cx+'" y="'+(cy+4)+'" font-family="Playfair Display,Georgia,serif" font-size="13" fill="rgba(212,162,76,.9)" text-anchor="middle">'+composite+'</text>';
   out+='</svg>';
   return out;
 }
@@ -4507,7 +4508,7 @@ function renderVerdict(name,sport,data){
   var heroSvgFallback = 'data:image/svg+xml;utf8,'+encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">'+
     '<rect width="240" height="240" fill="#2a1f0f"/>'+
-    '<text x="120" y="120" font-family="Anton, Bebas Neue, sans-serif" font-size="110" fill="#f0c66e" text-anchor="middle" dy=".34em" font-weight="700" letter-spacing="2">'+heroInitials+'</text>'+
+    '<text x="120" y="120" font-family="Playfair Display, Georgia, serif" font-size="110" fill="#f0c66e" text-anchor="middle" dy=".34em" font-weight="700" letter-spacing="2">'+heroInitials+'</text>'+
     '</svg>'
   );
   h+='<div class="hero">';
@@ -4701,7 +4702,7 @@ function renderVerdict(name,sport,data){
       var npStateInterp=(interp||'').trim();
       h+='<div style="padding:60px 24px;text-align:center;max-width:680px;margin:0 auto">';
       h+='<div style="display:inline-block;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:700;letter-spacing:1.4px;color:rgba(245,241,232,.4);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:6px 14px;border-radius:9999px;text-transform:uppercase;margin-bottom:24px">// Coverage gap</div>';
-      h+='<div style="font-family:Anton,sans-serif;font-size:34px;line-height:1.1;color:var(--t);margin-bottom:14px">Not yet ranked.</div>';
+      h+='<div style="font-family:Playfair Display,Georgia,serif;font-size:34px;line-height:1.1;color:var(--t);margin-bottom:14px;font-weight:500">Not yet ranked.</div>';
       h+='<div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:18px;line-height:1.5;color:var(--t2);max-width:560px;margin:0 auto 28px">FieldCheck doesn\u2019t have a curated profile for '+esc(name)+' yet. The eval grid stays empty until we have verified data \u2014 no fake scores, no guessed rankings.</div>';
       if(npStateInterp){
         h+='<div style="background:linear-gradient(135deg,rgba(212,162,76,.03),var(--bg1));border:1px solid rgba(212,162,76,.18);border-radius:14px;padding:22px;text-align:left;max-width:620px;margin:0 auto 28px">';
@@ -5267,7 +5268,7 @@ function renderVerdict(name,sport,data){
       h+='<div class="sec gld"><div class="ey">// Defining moments \u00b7 curated from the record</div>';
       moments.forEach(function(m){
         h+='<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--ge2)">';
-        h+='<div style="font-family:Anton,sans-serif;font-size:18px;color:var(--gold);min-width:110px;flex-shrink:0;letter-spacing:-.003em">'+esc(m.year)+'</div>';
+        h+='<div style="font-family:Playfair Display,Georgia,serif;font-size:18px;color:var(--gold);min-width:110px;flex-shrink:0;letter-spacing:-.003em;font-weight:500">'+esc(m.year)+'</div>';
         h+='<div style="font-size:14px;color:var(--t2);line-height:1.7">'+esc(m.text)+'</div>';
         h+='</div>';
       });
@@ -7067,100 +7068,97 @@ window.addEventListener('scroll',function(){if(window.__scrollDebounce)return;wi
      this hardcoded set gets replaced with a live fetch. */
   var CORPUS = {
     'mens-basketball': [
-      { name: 'Michael Jordan',     composite: 9.8, tier: 'ICON',    position: 'SG', school: 'UNC (alumnus)',         sport: 'mens-basketball' },
-      { name: 'Magic Johnson',      composite: 9.7, tier: 'ICON',    position: 'PG', school: 'Michigan St (alum)',    sport: 'mens-basketball' },
-      { name: 'Kobe Bryant',        composite: 9.7, tier: 'ICON',    position: 'SG', school: 'Lower Merion HS',       sport: 'mens-basketball' },
-      { name: 'Bill Russell',       composite: 9.6, tier: 'ICON',    position: 'C',  school: 'San Francisco (alum)',  sport: 'mens-basketball' },
-      { name: 'Larry Bird',         composite: 9.5, tier: 'ICON',    position: 'SF', school: 'Indiana St (alum)',     sport: 'mens-basketball' },
-      { name: 'LeBron James',       composite: 9.3, tier: 'ELITE+',  position: 'SF', school: 'St Vincent HS',         sport: 'mens-basketball' },
-      { name: 'Stephen Curry',      composite: 9.3, tier: 'ELITE+',  position: 'PG', school: 'Davidson (alum)',       sport: 'mens-basketball' },
-      { name: 'Kevin Durant',       composite: 9.3, tier: 'ELITE+',  position: 'SF', school: 'Texas (alum)',          sport: 'mens-basketball' },
-      { name: 'Jayson Tatum',       composite: 9.3, tier: 'ELITE+',  position: 'SF', school: 'Duke (alum)',           sport: 'mens-basketball' },
-      { name: 'Anthony Davis',      composite: 9.3, tier: 'ELITE+',  position: 'PF', school: 'Kentucky (alum)',       sport: 'mens-basketball' },
-      { name: 'Victor Wembanyama',  composite: 9.3, tier: 'ELITE+',  position: 'C',  school: 'Metropolitans 92',      sport: 'mens-basketball' },
-      { name: 'Anthony Edwards',    composite: 9.3, tier: 'ELITE+',  position: 'SG', school: 'Georgia (alum)',        sport: 'mens-basketball' },
-      { name: 'Cooper Flagg',       composite: 9.3, tier: 'ELITE+',  position: 'SF', school: 'Duke (NBA-bound)',      sport: 'mens-basketball' },
-      { name: 'Paolo Banchero',     composite: 9.2, tier: 'ELITE+',  position: 'PF', school: 'Duke (alum)',           sport: 'mens-basketball' },
-      { name: 'Cade Cunningham',    composite: 9.2, tier: 'ELITE+',  position: 'PG', school: 'Oklahoma St (alum)',    sport: 'mens-basketball' },
-      { name: 'Cameron Boozer',     composite: 7.4, tier: 'STAR',    position: 'PF', school: 'Duke (fr)',             sport: 'mens-basketball' },
-      { name: 'AJ Dybantsa',        composite: 7.4, tier: 'STAR',    position: 'SF', school: 'BYU (fr)',              sport: 'mens-basketball' },
-      { name: 'Darryn Peterson',    composite: 7.4, tier: 'STAR',    position: 'SG', school: 'Kansas (fr)',           sport: 'mens-basketball' },
-      { name: 'Mikel Brown Jr',     composite: 7.4, tier: 'STAR',    position: 'PG', school: 'Louisville (fr)',       sport: 'mens-basketball' },
-      { name: 'Nate Ament',         composite: 7.4, tier: 'STAR',    position: 'SF', school: 'Tennessee (fr)',        sport: 'mens-basketball' },
-      { name: 'Caleb Wilson',       composite: 7.4, tier: 'STAR',    position: 'PF', school: 'UNC (fr)',              sport: 'mens-basketball' },
-      { name: 'Tyran Stokes',       composite: 5.4, tier: 'SCOUT',   position: 'SF', school: 'Kansas (signee)',       sport: 'mens-basketball' },
-      { name: 'Jordan Smith Jr',    composite: 5.3, tier: 'SCOUT',   position: 'CG', school: 'Arkansas (signee)',     sport: 'mens-basketball' },
-      { name: 'Cameron Williams',   composite: 5.2, tier: 'SCOUT',   position: 'PF', school: 'Duke (signee)',         sport: 'mens-basketball' }
+      { name: 'Michael Jordan', composite: 9.0, tier: 'ICON',    position: 'SG', school: 'UNC (alumnus)',         sport: 'mens-basketball' },
+      { name: 'Magic Johnson', composite: 8.9, tier: 'ELITE+',    position: 'PG', school: 'Michigan St (alum)',    sport: 'mens-basketball' },
+      { name: 'Kobe Bryant', composite: 8.9, tier: 'ELITE+',    position: 'SG', school: 'Lower Merion HS',       sport: 'mens-basketball' },
+      { name: 'Bill Russell', composite: 8.8, tier: 'ELITE+',    position: 'C',  school: 'San Francisco (alum)',  sport: 'mens-basketball' },
+      { name: 'Larry Bird', composite: 8.7, tier: 'ELITE+',    position: 'SF', school: 'Indiana St (alum)',     sport: 'mens-basketball' },
+      { name: 'LeBron James', composite: 8.5, tier: 'ELITE+',  position: 'SF', school: 'St Vincent HS',         sport: 'mens-basketball' },
+      { name: 'Stephen Curry', composite: 8.5, tier: 'ELITE+',  position: 'PG', school: 'Davidson (alum)',       sport: 'mens-basketball' },
+      { name: 'Kevin Durant', composite: 8.5, tier: 'ELITE+',  position: 'SF', school: 'Texas (alum)',          sport: 'mens-basketball' },
+      { name: 'Jayson Tatum', composite: 8.5, tier: 'ELITE+',  position: 'SF', school: 'Duke (alum)',           sport: 'mens-basketball' },
+      { name: 'Anthony Davis', composite: 8.5, tier: 'ELITE+',  position: 'PF', school: 'Kentucky (alum)',       sport: 'mens-basketball' },
+      { name: 'Victor Wembanyama', composite: 8.5, tier: 'ELITE+',  position: 'C',  school: 'Metropolitans 92',      sport: 'mens-basketball' },
+      { name: 'Anthony Edwards', composite: 8.5, tier: 'ELITE+',  position: 'SG', school: 'Georgia (alum)',        sport: 'mens-basketball' },
+      { name: 'Cooper Flagg', composite: 8.5, tier: 'ELITE+',  position: 'SF', school: 'Duke (NBA-bound)',      sport: 'mens-basketball' },
+      { name: 'Paolo Banchero', composite: 8.4, tier: 'STAR',  position: 'PF', school: 'Duke (alum)',           sport: 'mens-basketball' },
+      { name: 'Cade Cunningham', composite: 8.4, tier: 'STAR',  position: 'PG', school: 'Oklahoma St (alum)',    sport: 'mens-basketball' },
+      { name: 'Cameron Boozer', composite: 6.8, tier: 'ON TRACK',    position: 'PF', school: 'Duke (fr)',             sport: 'mens-basketball' },
+      { name: 'AJ Dybantsa', composite: 6.8, tier: 'ON TRACK',    position: 'SF', school: 'BYU (fr)',              sport: 'mens-basketball' },
+      { name: 'Darryn Peterson', composite: 6.8, tier: 'ON TRACK',    position: 'SG', school: 'Kansas (fr)',           sport: 'mens-basketball' },
+      { name: 'Mikel Brown Jr', composite: 6.8, tier: 'ON TRACK',    position: 'PG', school: 'Louisville (fr)',       sport: 'mens-basketball' },
+      { name: 'Nate Ament', composite: 6.8, tier: 'ON TRACK',    position: 'SF', school: 'Tennessee (fr)',        sport: 'mens-basketball' },
+      { name: 'Caleb Wilson', composite: 6.8, tier: 'ON TRACK',    position: 'PF', school: 'UNC (fr)',              sport: 'mens-basketball' },
+      
     ],
     'football': [
-      { name: 'Tom Brady',          composite: 9.8, tier: 'ICON',    position: 'QB', school: 'Michigan (alum)',       sport: 'football' },
-      { name: 'Peyton Manning',     composite: 9.7, tier: 'ICON',    position: 'QB', school: 'Tennessee (alum)',      sport: 'football' },
-      { name: 'Patrick Mahomes',    composite: 9.3, tier: 'ELITE+',  position: 'QB', school: 'Texas Tech (alum)',     sport: 'football' },
-      { name: 'Joe Burrow',         composite: 9.3, tier: 'ELITE+',  position: 'QB', school: 'LSU (alum)',            sport: 'football' },
-      { name: 'Trevor Lawrence',    composite: 9.3, tier: 'ELITE+',  position: 'QB', school: 'Clemson (alum)',        sport: 'football' },
-      { name: 'Lamar Jackson',      composite: 9.3, tier: 'ELITE+',  position: 'QB', school: 'Louisville (alum)',     sport: 'football' },
-      { name: 'Josh Allen',         composite: 9.3, tier: 'ELITE+',  position: 'QB', school: 'Wyoming (alum)',        sport: 'football' },
-      { name: 'CJ Stroud',          composite: 9.3, tier: 'ELITE+',  position: 'QB', school: 'Ohio St (alum)',        sport: 'football' },
-      { name: 'Brock Bowers',       composite: 9.3, tier: 'ELITE+',  position: 'TE', school: 'Georgia (alum)',        sport: 'football' },
-      { name: 'Aidan Hutchinson',   composite: 9.3, tier: 'ELITE+',  position: 'EDGE',school: 'Michigan (alum)',      sport: 'football' },
-      { name: 'JJ McCarthy',        composite: 8.8, tier: 'ELITE',   position: 'QB', school: 'Michigan (alum)',       sport: 'football' },
-      { name: 'Cam Skattebo',       composite: 8.8, tier: 'ELITE',   position: 'RB', school: 'Arizona St (alum)',     sport: 'football' },
-      { name: 'Faizon Brandon',     composite: 5.3, tier: 'SCOUT',   position: 'QB', school: 'Tennessee (signee)',    sport: 'football' }
+      { name: 'Tom Brady', composite: 9.0, tier: 'ICON',    position: 'QB', school: 'Michigan (alum)',       sport: 'football' },
+      { name: 'Peyton Manning', composite: 8.9, tier: 'ELITE+',    position: 'QB', school: 'Tennessee (alum)',      sport: 'football' },
+      { name: 'Patrick Mahomes', composite: 8.5, tier: 'ELITE+',  position: 'QB', school: 'Texas Tech (alum)',     sport: 'football' },
+      { name: 'Joe Burrow', composite: 8.5, tier: 'ELITE+',  position: 'QB', school: 'LSU (alum)',            sport: 'football' },
+      { name: 'Trevor Lawrence', composite: 8.5, tier: 'ELITE+',  position: 'QB', school: 'Clemson (alum)',        sport: 'football' },
+      { name: 'Lamar Jackson', composite: 8.5, tier: 'ELITE+',  position: 'QB', school: 'Louisville (alum)',     sport: 'football' },
+      { name: 'Josh Allen', composite: 8.5, tier: 'ELITE+',  position: 'QB', school: 'Wyoming (alum)',        sport: 'football' },
+      { name: 'CJ Stroud', composite: 8.5, tier: 'ELITE+',  position: 'QB', school: 'Ohio St (alum)',        sport: 'football' },
+      { name: 'Brock Bowers', composite: 8.5, tier: 'ELITE+',  position: 'TE', school: 'Georgia (alum)',        sport: 'football' },
+      { name: 'Aidan Hutchinson', composite: 8.5, tier: 'ELITE+',  position: 'EDGE',school: 'Michigan (alum)',      sport: 'football' },
+      { name: 'JJ McCarthy', composite: 8.1, tier: 'STAR',   position: 'QB', school: 'Michigan (alum)',       sport: 'football' },
+      { name: 'Cam Skattebo', composite: 8.1, tier: 'STAR',   position: 'RB', school: 'Arizona St (alum)',     sport: 'football' }
     ],
     'womens-basketball': [
-      { name: 'Diana Taurasi',      composite: 9.8, tier: 'ICON',    position: 'G',  school: 'UConn (alum)',          sport: 'womens-basketball' },
-      { name: 'Candace Parker',     composite: 9.6, tier: 'ICON',    position: 'F',  school: 'Tennessee (alum)',      sport: 'womens-basketball' },
-      { name: 'Maya Moore',         composite: 9.5, tier: 'ICON',    position: 'F',  school: 'UConn (alum)',          sport: 'womens-basketball' },
-      { name: 'Sue Bird',           composite: 9.5, tier: 'ICON',    position: 'G',  school: 'UConn (alum)',          sport: 'womens-basketball' },
-      { name: 'A\u2019ja Wilson',     composite: 9.3, tier: 'ELITE+',  position: 'F',  school: 'South Carolina (alum)', sport: 'womens-basketball' },
-      { name: 'Breanna Stewart',    composite: 9.3, tier: 'ELITE+',  position: 'F',  school: 'UConn (alum)',          sport: 'womens-basketball' },
-      { name: 'Joyce Edwards',      composite: 8.3, tier: 'ELITE',   position: 'G',  school: 'South Carolina',        sport: 'womens-basketball' },
-      { name: 'Caitlin Clark',      composite: 8.3, tier: 'ELITE',   position: 'G',  school: 'LSU',                   sport: 'womens-basketball' },
-      { name: 'JuJu Watkins',       composite: 7.4, tier: 'STAR',    position: 'G',  school: 'USC',                   sport: 'womens-basketball' },
-      { name: 'Lauren Betts',       composite: 7.4, tier: 'STAR',    position: 'C',  school: 'UCLA',                  sport: 'womens-basketball' },
-      { name: 'Hannah Hidalgo',     composite: 7.4, tier: 'STAR',    position: 'G',  school: 'Notre Dame',            sport: 'womens-basketball' },
-      { name: 'Sarah Strong',       composite: 7.4, tier: 'STAR',    position: 'F',  school: 'UConn',                 sport: 'womens-basketball' }
+      { name: 'Diana Taurasi', composite: 9.0, tier: 'ICON',    position: 'G',  school: 'UConn (alum)',          sport: 'womens-basketball' },
+      { name: 'Candace Parker', composite: 8.8, tier: 'ELITE+',    position: 'F',  school: 'Tennessee (alum)',      sport: 'womens-basketball' },
+      { name: 'Maya Moore', composite: 8.7, tier: 'ELITE+',    position: 'F',  school: 'UConn (alum)',          sport: 'womens-basketball' },
+      { name: 'Sue Bird', composite: 8.7, tier: 'ELITE+',    position: 'G',  school: 'UConn (alum)',          sport: 'womens-basketball' },
+      { name: 'A\u2019ja Wilson', composite: 8.5, tier: 'ELITE+',  position: 'F',  school: 'South Carolina (alum)', sport: 'womens-basketball' },
+      { name: 'Breanna Stewart', composite: 8.5, tier: 'ELITE+',  position: 'F',  school: 'UConn (alum)',          sport: 'womens-basketball' },
+      { name: 'Joyce Edwards', composite: 7.6, tier: 'STAR',   position: 'G',  school: 'South Carolina',        sport: 'womens-basketball' },
+      { name: 'Caitlin Clark', composite: 7.6, tier: 'STAR',   position: 'G',  school: 'LSU',                   sport: 'womens-basketball' },
+      { name: 'JuJu Watkins', composite: 6.8, tier: 'ON TRACK',    position: 'G',  school: 'USC',                   sport: 'womens-basketball' },
+      { name: 'Lauren Betts', composite: 6.8, tier: 'ON TRACK',    position: 'C',  school: 'UCLA',                  sport: 'womens-basketball' },
+      { name: 'Hannah Hidalgo', composite: 6.8, tier: 'ON TRACK',    position: 'G',  school: 'Notre Dame',            sport: 'womens-basketball' },
+      { name: 'Sarah Strong', composite: 6.8, tier: 'ON TRACK',    position: 'F',  school: 'UConn',                 sport: 'womens-basketball' }
     ],
     'womens-volleyball': [
-      { name: 'Kerri Walsh Jennings',composite: 9.8,tier: 'ICON',   position: 'OH', school: 'Stanford (alum)',       sport: 'womens-volleyball' },
-      { name: 'Misty May-Treanor',  composite: 9.7, tier: 'ICON',    position: 'S',  school: 'Long Beach St (alum)',  sport: 'womens-volleyball' },
-      { name: 'Foluke Akinradewo',  composite: 9.7, tier: 'ICON',    position: 'MB', school: 'Stanford (alum)',       sport: 'womens-volleyball' },
-      { name: 'Logan Tom',          composite: 9.4, tier: 'ELITE+',  position: 'OH', school: 'Stanford (alum)',       sport: 'womens-volleyball' },
-      { name: 'Madisen Skinner',    composite: 9.3, tier: 'ELITE+',  position: 'OH', school: 'LOVB Austin (pro)',     sport: 'womens-volleyball' },
-      { name: 'Jordan Larson',      composite: 9.3, tier: 'ELITE+',  position: 'OH', school: 'LOVB Nebraska (pro)',   sport: 'womens-volleyball' },
-      { name: 'Chiaka Ogbogu',      composite: 9.3, tier: 'ELITE+',  position: 'MB', school: 'Texas (alum)',          sport: 'womens-volleyball' },
-      { name: 'Kelsey Robinson-Cook',composite: 9.2,tier: 'ELITE+',  position: 'OH', school: 'LOVB Atlanta (pro)',    sport: 'womens-volleyball' },
-      { name: 'Logan Eggleston',    composite: 9.0, tier: 'ELITE+',  position: 'OH', school: 'LOVB Austin (pro)',     sport: 'womens-volleyball' },
-      { name: 'Lexi Sun',           composite: 8.9, tier: 'ELITE',   position: 'OH', school: 'Nebraska (alum)',       sport: 'womens-volleyball' },
-      { name: 'Carli Lloyd',        composite: 8.7, tier: 'ELITE',   position: 'S',  school: 'LOVB Austin (pro)',     sport: 'womens-volleyball' }
+      { name: 'Kerri Walsh Jennings', composite: 9.0,tier: 'ICON',   position: 'OH', school: 'Stanford (alum)',       sport: 'womens-volleyball' },
+      { name: 'Misty May-Treanor', composite: 8.9, tier: 'ELITE+',    position: 'S',  school: 'Long Beach St (alum)',  sport: 'womens-volleyball' },
+      { name: 'Foluke Akinradewo', composite: 8.9, tier: 'ELITE+',    position: 'MB', school: 'Stanford (alum)',       sport: 'womens-volleyball' },
+      { name: 'Logan Tom', composite: 8.6, tier: 'ELITE+',  position: 'OH', school: 'Stanford (alum)',       sport: 'womens-volleyball' },
+      { name: 'Madisen Skinner', composite: 8.5, tier: 'ELITE+',  position: 'OH', school: 'LOVB Austin (pro)',     sport: 'womens-volleyball' },
+      { name: 'Jordan Larson', composite: 8.5, tier: 'ELITE+',  position: 'OH', school: 'LOVB Nebraska (pro)',   sport: 'womens-volleyball' },
+      { name: 'Chiaka Ogbogu', composite: 8.5, tier: 'ELITE+',  position: 'MB', school: 'Texas (alum)',          sport: 'womens-volleyball' },
+      { name: 'Kelsey Robinson-Cook', composite: 8.4,tier: 'STAR',  position: 'OH', school: 'LOVB Atlanta (pro)',    sport: 'womens-volleyball' },
+      { name: 'Logan Eggleston', composite: 8.3, tier: 'STAR',  position: 'OH', school: 'LOVB Austin (pro)',     sport: 'womens-volleyball' },
+      { name: 'Lexi Sun', composite: 8.2, tier: 'STAR',   position: 'OH', school: 'Nebraska (alum)',       sport: 'womens-volleyball' },
+      { name: 'Carli Lloyd', composite: 8.0, tier: 'STAR',   position: 'S',  school: 'LOVB Austin (pro)',     sport: 'womens-volleyball' }
     ],
     'mens-volleyball': [
-      { name: 'Karch Kiraly',       composite: 9.8, tier: 'ICON',    position: 'OH', school: 'UCLA (alum)',           sport: 'mens-volleyball' },
-      { name: 'Micah Christenson',  composite: 9.3, tier: 'ELITE+',  position: 'S',  school: 'USC (alum)',            sport: 'mens-volleyball' },
-      { name: 'Aaron Russell',      composite: 9.1, tier: 'ELITE+',  position: 'OH', school: 'Penn State (alum)',     sport: 'mens-volleyball' },
-      { name: 'Erik Shoji',         composite: 9.0, tier: 'ELITE+',  position: 'L',  school: 'Stanford (alum)',       sport: 'mens-volleyball' },
-      { name: 'Matt Anderson',      composite: 9.0, tier: 'ELITE+',  position: 'OPP',school: 'Penn State (alum)',     sport: 'mens-volleyball' },
-      { name: 'Taylor Sander',      composite: 8.8, tier: 'ELITE',   position: 'OH', school: 'BYU (alum)',            sport: 'mens-volleyball' }
+      { name: 'Karch Kiraly', composite: 9.0, tier: 'ICON',    position: 'OH', school: 'UCLA (alum)',           sport: 'mens-volleyball' },
+      { name: 'Micah Christenson', composite: 8.5, tier: 'ELITE+',  position: 'S',  school: 'USC (alum)',            sport: 'mens-volleyball' },
+      { name: 'Aaron Russell', composite: 8.4, tier: 'STAR',  position: 'OH', school: 'Penn State (alum)',     sport: 'mens-volleyball' },
+      { name: 'Erik Shoji', composite: 8.3, tier: 'STAR',  position: 'L',  school: 'Stanford (alum)',       sport: 'mens-volleyball' },
+      { name: 'Matt Anderson', composite: 8.3, tier: 'STAR',  position: 'OPP',school: 'Penn State (alum)',     sport: 'mens-volleyball' },
+      { name: 'Taylor Sander', composite: 8.1, tier: 'STAR',   position: 'OH', school: 'BYU (alum)',            sport: 'mens-volleyball' }
     ],
     'baseball': [
-      { name: 'Stephen Strasburg',  composite: 9.5, tier: 'ICON',    position: 'P',  school: 'San Diego St (alum)',   sport: 'baseball' },
-      { name: 'Adley Rutschman',    composite: 9.3, tier: 'ELITE+',  position: 'C',  school: 'Oregon St (alum)',      sport: 'baseball' },
-      { name: 'Bobby Witt Jr',      composite: 9.3, tier: 'ELITE+',  position: 'SS', school: 'Colleyville Heritage',  sport: 'baseball' },
-      { name: 'Bryce Harper',       composite: 9.3, tier: 'ELITE+',  position: 'OF', school: 'C Southern Nevada',     sport: 'baseball' },
-      { name: 'Marcelo Mayer',      composite: 9.1, tier: 'ELITE+',  position: 'SS', school: 'Eastlake HS',           sport: 'baseball' },
-      { name: 'Liam Doyle',         composite: 9.1, tier: 'ELITE+',  position: 'P',  school: 'Tennessee (alum)',      sport: 'baseball' },
-      { name: 'Spencer Torkelson',  composite: 9.0, tier: 'ELITE+',  position: '1B', school: 'Arizona St (alum)',     sport: 'baseball' },
-      { name: 'Devin Taylor',       composite: 8.9, tier: 'ELITE',   position: 'OF', school: 'Indiana (alum)',        sport: 'baseball' },
-      { name: 'Andrew Vaughn',      composite: 8.6, tier: 'ELITE',   position: '1B', school: 'California (alum)',     sport: 'baseball' },
-      { name: 'Henry Davis',        composite: 8.6, tier: 'ELITE',   position: 'C',  school: 'Louisville (alum)',     sport: 'baseball' }
+      { name: 'Stephen Strasburg', composite: 9.0, tier: 'ICON',    position: 'P',  school: 'San Diego St (alum)',   sport: 'baseball' },
+      { name: 'Adley Rutschman', composite: 8.8, tier: 'ELITE+',  position: 'C',  school: 'Oregon St (alum)',      sport: 'baseball' },
+      { name: 'Bobby Witt Jr', composite: 8.8, tier: 'ELITE+',  position: 'SS', school: 'Colleyville Heritage',  sport: 'baseball' },
+      { name: 'Bryce Harper', composite: 8.8, tier: 'ELITE+',  position: 'OF', school: 'C Southern Nevada',     sport: 'baseball' },
+      { name: 'Marcelo Mayer', composite: 8.6, tier: 'ELITE+',  position: 'SS', school: 'Eastlake HS',           sport: 'baseball' },
+      { name: 'Liam Doyle', composite: 8.6, tier: 'ELITE+',  position: 'P',  school: 'Tennessee (alum)',      sport: 'baseball' },
+      { name: 'Spencer Torkelson', composite: 8.5, tier: 'ELITE+',  position: '1B', school: 'Arizona St (alum)',     sport: 'baseball' },
+      { name: 'Devin Taylor', composite: 8.4, tier: 'STAR',   position: 'OF', school: 'Indiana (alum)',        sport: 'baseball' },
+      { name: 'Andrew Vaughn', composite: 8.1, tier: 'STAR',   position: '1B', school: 'California (alum)',     sport: 'baseball' },
+      { name: 'Henry Davis', composite: 8.1, tier: 'STAR',   position: 'C',  school: 'Louisville (alum)',     sport: 'baseball' }
     ],
     'softball': [
-      { name: 'Jennie Finch',       composite: 9.5, tier: 'ICON',    position: 'P',  school: 'Arizona (alum)',        sport: 'softball' },
-      { name: 'Cat Osterman',       composite: 9.4, tier: 'ELITE+',  position: 'P',  school: 'Texas (alum)',          sport: 'softball' },
-      { name: 'Monica Abbott',      composite: 9.3, tier: 'ELITE+',  position: 'P',  school: 'Tennessee (alum)',      sport: 'softball' },
-      { name: 'Jocelyn Alo',        composite: 9.2, tier: 'ELITE+',  position: 'C',  school: 'Oklahoma (alum)',       sport: 'softball' },
-      { name: 'Tiare Jennings',     composite: 7.4, tier: 'STAR',    position: 'IF', school: 'Oklahoma',              sport: 'softball' },
-      { name: 'Jordy Bahl',         composite: 7.4, tier: 'STAR',    position: 'P',  school: 'Nebraska',              sport: 'softball' }
+      { name: 'Jennie Finch', composite: 9.0, tier: 'ICON',    position: 'P',  school: 'Arizona (alum)',        sport: 'softball' },
+      { name: 'Cat Osterman', composite: 8.9, tier: 'ELITE+',  position: 'P',  school: 'Texas (alum)',          sport: 'softball' },
+      { name: 'Monica Abbott', composite: 8.8, tier: 'ELITE+',  position: 'P',  school: 'Tennessee (alum)',      sport: 'softball' },
+      { name: 'Jocelyn Alo', composite: 8.7, tier: 'ELITE+',  position: 'C',  school: 'Oklahoma (alum)',       sport: 'softball' },
+      { name: 'Tiare Jennings', composite: 7.0, tier: 'STAR',    position: 'IF', school: 'Oklahoma',              sport: 'softball' },
+      { name: 'Jordy Bahl', composite: 7.0, tier: 'STAR',    position: 'P',  school: 'Nebraska',              sport: 'softball' }
     ]
   };
 
@@ -7739,7 +7737,7 @@ window.addEventListener('scroll',function(){if(window.__scrollDebounce)return;wi
 .fc-alerts-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border:0;background:rgba(255,255,255,0.04);border-radius:50%;color:rgba(255,255,255,0.55);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s ease}
 .fc-alerts-close:hover{background:rgba(255,255,255,0.10);color:#fff}
 .fc-alerts-eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:0.18em;color:#D4A24C;text-transform:uppercase;margin-bottom:8px}
-.fc-alerts-title{font-family:"Anton","Big Shoulders Display",sans-serif;font-size:30px;line-height:1.06;letter-spacing:-0.005em;color:#F5F1E8;margin:0 0 12px;font-weight:400}
+.fc-alerts-title{font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1.06;letter-spacing:-0.005em;color:#F5F1E8;margin:0 0 12px;font-weight:500}
 .fc-alerts-title strong{color:#EEC067;font-weight:400}
 .fc-alerts-body{color:rgba(245,241,232,0.72);font-size:14px;line-height:1.55;margin-bottom:22px}
 .fc-alerts-form{display:flex;flex-direction:column;gap:12px}
@@ -7963,7 +7961,7 @@ window.addEventListener('scroll',function(){if(window.__scrollDebounce)return;wi
   window._fcGemInit = true;
 
   /* Embedded CORPUS for cross-sport access (row-scrape only sees same-sport) */
-  var ALL_ATHLETES = [{"name":"Michael Jordan","composite":9.8,"tier":"ICON","position":"SG","school":"UNC (alumnus)","sport":"mens-basketball"},{"name":"Magic Johnson","composite":9.7,"tier":"ICON","position":"PG","school":"Michigan St (alum)","sport":"mens-basketball"},{"name":"Kobe Bryant","composite":9.7,"tier":"ICON","position":"SG","school":"Lower Merion HS","sport":"mens-basketball"},{"name":"Bill Russell","composite":9.6,"tier":"ICON","position":"C","school":"San Francisco (alum)","sport":"mens-basketball"},{"name":"Larry Bird","composite":9.5,"tier":"ICON","position":"SF","school":"Indiana St (alum)","sport":"mens-basketball"},{"name":"LeBron James","composite":9.3,"tier":"ELITE+","position":"SF","school":"St Vincent HS","sport":"mens-basketball"},{"name":"Stephen Curry","composite":9.3,"tier":"ELITE+","position":"PG","school":"Davidson (alum)","sport":"mens-basketball"},{"name":"Kevin Durant","composite":9.3,"tier":"ELITE+","position":"SF","school":"Texas (alum)","sport":"mens-basketball"},{"name":"Jayson Tatum","composite":9.3,"tier":"ELITE+","position":"SF","school":"Duke (alum)","sport":"mens-basketball"},{"name":"Anthony Davis","composite":9.3,"tier":"ELITE+","position":"PF","school":"Kentucky (alum)","sport":"mens-basketball"},{"name":"Victor Wembanyama","composite":9.3,"tier":"ELITE+","position":"C","school":"Metropolitans 92","sport":"mens-basketball"},{"name":"Anthony Edwards","composite":9.3,"tier":"ELITE+","position":"SG","school":"Georgia (alum)","sport":"mens-basketball"},{"name":"Cooper Flagg","composite":9.3,"tier":"ELITE+","position":"SF","school":"Duke (NBA-bound)","sport":"mens-basketball"},{"name":"Paolo Banchero","composite":9.2,"tier":"ELITE+","position":"PF","school":"Duke (alum)","sport":"mens-basketball"},{"name":"Cade Cunningham","composite":9.2,"tier":"ELITE+","position":"PG","school":"Oklahoma St (alum)","sport":"mens-basketball"},{"name":"Cameron Boozer","composite":7.4,"tier":"STAR","position":"PF","school":"Duke (fr)","sport":"mens-basketball"},{"name":"AJ Dybantsa","composite":7.4,"tier":"STAR","position":"SF","school":"BYU (fr)","sport":"mens-basketball"},{"name":"Darryn Peterson","composite":7.4,"tier":"STAR","position":"SG","school":"Kansas (fr)","sport":"mens-basketball"},{"name":"Mikel Brown Jr","composite":7.4,"tier":"STAR","position":"PG","school":"Louisville (fr)","sport":"mens-basketball"},{"name":"Nate Ament","composite":7.4,"tier":"STAR","position":"SF","school":"Tennessee (fr)","sport":"mens-basketball"},{"name":"Caleb Wilson","composite":7.4,"tier":"STAR","position":"PF","school":"UNC (fr)","sport":"mens-basketball"},{"name":"Tyran Stokes","composite":5.4,"tier":"SCOUT","position":"SF","school":"Kansas (signee)","sport":"mens-basketball"},{"name":"Jordan Smith Jr","composite":5.3,"tier":"SCOUT","position":"CG","school":"Arkansas (signee)","sport":"mens-basketball"},{"name":"Cameron Williams","composite":5.2,"tier":"SCOUT","position":"PF","school":"Duke (signee)","sport":"mens-basketball"},{"name":"Tom Brady","composite":9.8,"tier":"ICON","position":"QB","school":"Michigan (alum)","sport":"football"},{"name":"Peyton Manning","composite":9.7,"tier":"ICON","position":"QB","school":"Tennessee (alum)","sport":"football"},{"name":"Patrick Mahomes","composite":9.3,"tier":"ELITE+","position":"QB","school":"Texas Tech (alum)","sport":"football"},{"name":"Joe Burrow","composite":9.3,"tier":"ELITE+","position":"QB","school":"LSU (alum)","sport":"football"},{"name":"Trevor Lawrence","composite":9.3,"tier":"ELITE+","position":"QB","school":"Clemson (alum)","sport":"football"},{"name":"Lamar Jackson","composite":9.3,"tier":"ELITE+","position":"QB","school":"Louisville (alum)","sport":"football"},{"name":"Josh Allen","composite":9.3,"tier":"ELITE+","position":"QB","school":"Wyoming (alum)","sport":"football"},{"name":"CJ Stroud","composite":9.3,"tier":"ELITE+","position":"QB","school":"Ohio St (alum)","sport":"football"},{"name":"Brock Bowers","composite":9.3,"tier":"ELITE+","position":"TE","school":"Georgia (alum)","sport":"football"},{"name":"Aidan Hutchinson","composite":9.3,"tier":"ELITE+","position":"EDGE","school":"Michigan (alum)","sport":"football"},{"name":"JJ McCarthy","composite":8.8,"tier":"ELITE","position":"QB","school":"Michigan (alum)","sport":"football"},{"name":"Cam Skattebo","composite":8.8,"tier":"ELITE","position":"RB","school":"Arizona St (alum)","sport":"football"},{"name":"Faizon Brandon","composite":5.3,"tier":"SCOUT","position":"QB","school":"Tennessee (signee)","sport":"football"},{"name":"Diana Taurasi","composite":9.8,"tier":"ICON","position":"G","school":"UConn (alum)","sport":"womens-basketball"},{"name":"Candace Parker","composite":9.6,"tier":"ICON","position":"F","school":"Tennessee (alum)","sport":"womens-basketball"},{"name":"Maya Moore","composite":9.5,"tier":"ICON","position":"F","school":"UConn (alum)","sport":"womens-basketball"},{"name":"Sue Bird","composite":9.5,"tier":"ICON","position":"G","school":"UConn (alum)","sport":"womens-basketball"},{"name":"A\\u2019ja Wilson","composite":9.3,"tier":"ELITE+","position":"F","school":"South Carolina (alum)","sport":"womens-basketball"},{"name":"Breanna Stewart","composite":9.3,"tier":"ELITE+","position":"F","school":"UConn (alum)","sport":"womens-basketball"},{"name":"Joyce Edwards","composite":8.3,"tier":"ELITE","position":"G","school":"South Carolina","sport":"womens-basketball"},{"name":"Caitlin Clark","composite":8.3,"tier":"ELITE","position":"G","school":"LSU","sport":"womens-basketball"},{"name":"JuJu Watkins","composite":7.4,"tier":"STAR","position":"G","school":"USC","sport":"womens-basketball"},{"name":"Lauren Betts","composite":7.4,"tier":"STAR","position":"C","school":"UCLA","sport":"womens-basketball"},{"name":"Hannah Hidalgo","composite":7.4,"tier":"STAR","position":"G","school":"Notre Dame","sport":"womens-basketball"},{"name":"Sarah Strong","composite":7.4,"tier":"STAR","position":"F","school":"UConn","sport":"womens-basketball"},{"name":"Kerri Walsh Jennings","composite":9.8,"tier":"ICON","position":"OH","school":"Stanford (alum)","sport":"womens-volleyball"},{"name":"Misty May-Treanor","composite":9.7,"tier":"ICON","position":"S","school":"Long Beach St (alum)","sport":"womens-volleyball"},{"name":"Foluke Akinradewo","composite":9.7,"tier":"ICON","position":"MB","school":"Stanford (alum)","sport":"womens-volleyball"},{"name":"Logan Tom","composite":9.4,"tier":"ELITE+","position":"OH","school":"Stanford (alum)","sport":"womens-volleyball"},{"name":"Madisen Skinner","composite":9.3,"tier":"ELITE+","position":"OH","school":"LOVB Austin (pro)","sport":"womens-volleyball"},{"name":"Jordan Larson","composite":9.3,"tier":"ELITE+","position":"OH","school":"LOVB Nebraska (pro)","sport":"womens-volleyball"},{"name":"Chiaka Ogbogu","composite":9.3,"tier":"ELITE+","position":"MB","school":"Texas (alum)","sport":"womens-volleyball"},{"name":"Kelsey Robinson-Cook","composite":9.2,"tier":"ELITE+","position":"OH","school":"LOVB Atlanta (pro)","sport":"womens-volleyball"},{"name":"Logan Eggleston","composite":9.0,"tier":"ELITE+","position":"OH","school":"LOVB Austin (pro)","sport":"womens-volleyball"},{"name":"Lexi Sun","composite":8.9,"tier":"ELITE","position":"OH","school":"Nebraska (alum)","sport":"womens-volleyball"},{"name":"Carli Lloyd","composite":8.7,"tier":"ELITE","position":"S","school":"LOVB Austin (pro)","sport":"womens-volleyball"},{"name":"Karch Kiraly","composite":9.8,"tier":"ICON","position":"OH","school":"UCLA (alum)","sport":"mens-volleyball"},{"name":"Micah Christenson","composite":9.3,"tier":"ELITE+","position":"S","school":"USC (alum)","sport":"mens-volleyball"},{"name":"Aaron Russell","composite":9.1,"tier":"ELITE+","position":"OH","school":"Penn State (alum)","sport":"mens-volleyball"},{"name":"Erik Shoji","composite":9.0,"tier":"ELITE+","position":"L","school":"Stanford (alum)","sport":"mens-volleyball"},{"name":"Matt Anderson","composite":9.0,"tier":"ELITE+","position":"OPP","school":"Penn State (alum)","sport":"mens-volleyball"},{"name":"Taylor Sander","composite":8.8,"tier":"ELITE","position":"OH","school":"BYU (alum)","sport":"mens-volleyball"},{"name":"Stephen Strasburg","composite":9.5,"tier":"ICON","position":"P","school":"San Diego St (alum)","sport":"baseball"},{"name":"Adley Rutschman","composite":9.3,"tier":"ELITE+","position":"C","school":"Oregon St (alum)","sport":"baseball"},{"name":"Bobby Witt Jr","composite":9.3,"tier":"ELITE+","position":"SS","school":"Colleyville Heritage","sport":"baseball"},{"name":"Bryce Harper","composite":9.3,"tier":"ELITE+","position":"OF","school":"C Southern Nevada","sport":"baseball"},{"name":"Marcelo Mayer","composite":9.1,"tier":"ELITE+","position":"SS","school":"Eastlake HS","sport":"baseball"},{"name":"Liam Doyle","composite":9.1,"tier":"ELITE+","position":"P","school":"Tennessee (alum)","sport":"baseball"},{"name":"Spencer Torkelson","composite":9.0,"tier":"ELITE+","position":"1B","school":"Arizona St (alum)","sport":"baseball"},{"name":"Devin Taylor","composite":8.9,"tier":"ELITE","position":"OF","school":"Indiana (alum)","sport":"baseball"},{"name":"Andrew Vaughn","composite":8.6,"tier":"ELITE","position":"1B","school":"California (alum)","sport":"baseball"},{"name":"Henry Davis","composite":8.6,"tier":"ELITE","position":"C","school":"Louisville (alum)","sport":"baseball"},{"name":"Jennie Finch","composite":9.5,"tier":"ICON","position":"P","school":"Arizona (alum)","sport":"softball"},{"name":"Cat Osterman","composite":9.4,"tier":"ELITE+","position":"P","school":"Texas (alum)","sport":"softball"},{"name":"Monica Abbott","composite":9.3,"tier":"ELITE+","position":"P","school":"Tennessee (alum)","sport":"softball"},{"name":"Jocelyn Alo","composite":9.2,"tier":"ELITE+","position":"C","school":"Oklahoma (alum)","sport":"softball"},{"name":"Tiare Jennings","composite":7.4,"tier":"STAR","position":"IF","school":"Oklahoma","sport":"softball"},{"name":"Jordy Bahl","composite":7.4,"tier":"STAR","position":"P","school":"Nebraska","sport":"softball"}];
+  var ALL_ATHLETES = [{"name":"Michael Jordan","composite":9.0,"tier":"ICON","position":"SG","school":"UNC (alumnus)","sport":"mens-basketball"},{"name":"Magic Johnson","composite":8.9,"tier":"ELITE+","position":"PG","school":"Michigan St (alum)","sport":"mens-basketball"},{"name":"Kobe Bryant","composite":8.9,"tier":"ELITE+","position":"SG","school":"Lower Merion HS","sport":"mens-basketball"},{"name":"Bill Russell","composite":8.8,"tier":"ELITE+","position":"C","school":"San Francisco (alum)","sport":"mens-basketball"},{"name":"Larry Bird","composite":8.7,"tier":"ELITE+","position":"SF","school":"Indiana St (alum)","sport":"mens-basketball"},{"name":"LeBron James","composite":8.5,"tier":"ELITE+","position":"SF","school":"St Vincent HS","sport":"mens-basketball"},{"name":"Stephen Curry","composite":8.5,"tier":"ELITE+","position":"PG","school":"Davidson (alum)","sport":"mens-basketball"},{"name":"Kevin Durant","composite":8.5,"tier":"ELITE+","position":"SF","school":"Texas (alum)","sport":"mens-basketball"},{"name":"Jayson Tatum","composite":8.5,"tier":"ELITE+","position":"SF","school":"Duke (alum)","sport":"mens-basketball"},{"name":"Anthony Davis","composite":8.5,"tier":"ELITE+","position":"PF","school":"Kentucky (alum)","sport":"mens-basketball"},{"name":"Victor Wembanyama","composite":8.5,"tier":"ELITE+","position":"C","school":"Metropolitans 92","sport":"mens-basketball"},{"name":"Anthony Edwards","composite":8.5,"tier":"ELITE+","position":"SG","school":"Georgia (alum)","sport":"mens-basketball"},{"name":"Cooper Flagg","composite":8.5,"tier":"ELITE+","position":"SF","school":"Duke (NBA-bound)","sport":"mens-basketball"},{"name":"Paolo Banchero","composite":8.4,"tier":"STAR","position":"PF","school":"Duke (alum)","sport":"mens-basketball"},{"name":"Cade Cunningham","composite":8.4,"tier":"STAR","position":"PG","school":"Oklahoma St (alum)","sport":"mens-basketball"},{"name":"Cameron Boozer","composite":6.8,"tier":"ON TRACK","position":"PF","school":"Duke (fr)","sport":"mens-basketball"},{"name":"AJ Dybantsa","composite":6.8,"tier":"ON TRACK","position":"SF","school":"BYU (fr)","sport":"mens-basketball"},{"name":"Darryn Peterson","composite":6.8,"tier":"ON TRACK","position":"SG","school":"Kansas (fr)","sport":"mens-basketball"},{"name":"Mikel Brown Jr","composite":6.8,"tier":"ON TRACK","position":"PG","school":"Louisville (fr)","sport":"mens-basketball"},{"name":"Nate Ament","composite":6.8,"tier":"ON TRACK","position":"SF","school":"Tennessee (fr)","sport":"mens-basketball"},{"name":"Caleb Wilson","composite":6.8,"tier":"ON TRACK","position":"PF","school":"UNC (fr)","sport":"mens-basketball"},{"name":"Tom Brady","composite":9.0,"tier":"ICON","position":"QB","school":"Michigan (alum)","sport":"football"},{"name":"Peyton Manning","composite":8.9,"tier":"ELITE+","position":"QB","school":"Tennessee (alum)","sport":"football"},{"name":"Patrick Mahomes","composite":8.5,"tier":"ELITE+","position":"QB","school":"Texas Tech (alum)","sport":"football"},{"name":"Joe Burrow","composite":8.5,"tier":"ELITE+","position":"QB","school":"LSU (alum)","sport":"football"},{"name":"Trevor Lawrence","composite":8.5,"tier":"ELITE+","position":"QB","school":"Clemson (alum)","sport":"football"},{"name":"Lamar Jackson","composite":8.5,"tier":"ELITE+","position":"QB","school":"Louisville (alum)","sport":"football"},{"name":"Josh Allen","composite":8.5,"tier":"ELITE+","position":"QB","school":"Wyoming (alum)","sport":"football"},{"name":"CJ Stroud","composite":8.5,"tier":"ELITE+","position":"QB","school":"Ohio St (alum)","sport":"football"},{"name":"Brock Bowers","composite":8.5,"tier":"ELITE+","position":"TE","school":"Georgia (alum)","sport":"football"},{"name":"Aidan Hutchinson","composite":8.5,"tier":"ELITE+","position":"EDGE","school":"Michigan (alum)","sport":"football"},{"name":"JJ McCarthy","composite":8.1,"tier":"STAR","position":"QB","school":"Michigan (alum)","sport":"football"},{"name":"Cam Skattebo","composite":8.1,"tier":"STAR","position":"RB","school":"Arizona St (alum)","sport":"football"},{"name":"Diana Taurasi","composite":9.0,"tier":"ICON","position":"G","school":"UConn (alum)","sport":"womens-basketball"},{"name":"Candace Parker","composite":8.8,"tier":"ELITE+","position":"F","school":"Tennessee (alum)","sport":"womens-basketball"},{"name":"Maya Moore","composite":8.7,"tier":"ELITE+","position":"F","school":"UConn (alum)","sport":"womens-basketball"},{"name":"Sue Bird","composite":8.7,"tier":"ELITE+","position":"G","school":"UConn (alum)","sport":"womens-basketball"},{"name":"A\\u2019ja Wilson","composite":8.5,"tier":"ELITE+","position":"F","school":"South Carolina (alum)","sport":"womens-basketball"},{"name":"Breanna Stewart","composite":8.5,"tier":"ELITE+","position":"F","school":"UConn (alum)","sport":"womens-basketball"},{"name":"Joyce Edwards","composite":7.6,"tier":"STAR","position":"G","school":"South Carolina","sport":"womens-basketball"},{"name":"Caitlin Clark","composite":7.6,"tier":"STAR","position":"G","school":"LSU","sport":"womens-basketball"},{"name":"JuJu Watkins","composite":6.8,"tier":"ON TRACK","position":"G","school":"USC","sport":"womens-basketball"},{"name":"Lauren Betts","composite":6.8,"tier":"ON TRACK","position":"C","school":"UCLA","sport":"womens-basketball"},{"name":"Hannah Hidalgo","composite":6.8,"tier":"ON TRACK","position":"G","school":"Notre Dame","sport":"womens-basketball"},{"name":"Sarah Strong","composite":6.8,"tier":"ON TRACK","position":"F","school":"UConn","sport":"womens-basketball"},{"name":"Kerri Walsh Jennings","composite":9.0,"tier":"ICON","position":"OH","school":"Stanford (alum)","sport":"womens-volleyball"},{"name":"Misty May-Treanor","composite":8.9,"tier":"ELITE+","position":"S","school":"Long Beach St (alum)","sport":"womens-volleyball"},{"name":"Foluke Akinradewo","composite":8.9,"tier":"ELITE+","position":"MB","school":"Stanford (alum)","sport":"womens-volleyball"},{"name":"Logan Tom","composite":8.6,"tier":"ELITE+","position":"OH","school":"Stanford (alum)","sport":"womens-volleyball"},{"name":"Madisen Skinner","composite":8.5,"tier":"ELITE+","position":"OH","school":"LOVB Austin (pro)","sport":"womens-volleyball"},{"name":"Jordan Larson","composite":8.5,"tier":"ELITE+","position":"OH","school":"LOVB Nebraska (pro)","sport":"womens-volleyball"},{"name":"Chiaka Ogbogu","composite":8.5,"tier":"ELITE+","position":"MB","school":"Texas (alum)","sport":"womens-volleyball"},{"name":"Kelsey Robinson-Cook","composite":8.4,"tier":"STAR","position":"OH","school":"LOVB Atlanta (pro)","sport":"womens-volleyball"},{"name":"Logan Eggleston","composite":8.3,"tier":"STAR","position":"OH","school":"LOVB Austin (pro)","sport":"womens-volleyball"},{"name":"Lexi Sun","composite":8.2,"tier":"STAR","position":"OH","school":"Nebraska (alum)","sport":"womens-volleyball"},{"name":"Carli Lloyd","composite":8.0,"tier":"STAR","position":"S","school":"LOVB Austin (pro)","sport":"womens-volleyball"},{"name":"Karch Kiraly","composite":9.0,"tier":"ICON","position":"OH","school":"UCLA (alum)","sport":"mens-volleyball"},{"name":"Micah Christenson","composite":8.5,"tier":"ELITE+","position":"S","school":"USC (alum)","sport":"mens-volleyball"},{"name":"Aaron Russell","composite":8.4,"tier":"STAR","position":"OH","school":"Penn State (alum)","sport":"mens-volleyball"},{"name":"Erik Shoji","composite":8.3,"tier":"STAR","position":"L","school":"Stanford (alum)","sport":"mens-volleyball"},{"name":"Matt Anderson","composite":8.3,"tier":"STAR","position":"OPP","school":"Penn State (alum)","sport":"mens-volleyball"},{"name":"Taylor Sander","composite":8.1,"tier":"STAR","position":"OH","school":"BYU (alum)","sport":"mens-volleyball"},{"name":"Stephen Strasburg","composite":9.0,"tier":"ICON","position":"P","school":"San Diego St (alum)","sport":"baseball"},{"name":"Adley Rutschman","composite":8.8,"tier":"ELITE+","position":"C","school":"Oregon St (alum)","sport":"baseball"},{"name":"Bobby Witt Jr","composite":8.8,"tier":"ELITE+","position":"SS","school":"Colleyville Heritage","sport":"baseball"},{"name":"Bryce Harper","composite":8.8,"tier":"ELITE+","position":"OF","school":"C Southern Nevada","sport":"baseball"},{"name":"Marcelo Mayer","composite":8.6,"tier":"ELITE+","position":"SS","school":"Eastlake HS","sport":"baseball"},{"name":"Liam Doyle","composite":8.6,"tier":"ELITE+","position":"P","school":"Tennessee (alum)","sport":"baseball"},{"name":"Spencer Torkelson","composite":8.5,"tier":"ELITE+","position":"1B","school":"Arizona St (alum)","sport":"baseball"},{"name":"Devin Taylor","composite":8.4,"tier":"STAR","position":"OF","school":"Indiana (alum)","sport":"baseball"},{"name":"Andrew Vaughn","composite":8.1,"tier":"STAR","position":"1B","school":"California (alum)","sport":"baseball"},{"name":"Henry Davis","composite":8.1,"tier":"STAR","position":"C","school":"Louisville (alum)","sport":"baseball"},{"name":"Jennie Finch","composite":9.0,"tier":"ICON","position":"P","school":"Arizona (alum)","sport":"softball"},{"name":"Cat Osterman","composite":8.9,"tier":"ELITE+","position":"P","school":"Texas (alum)","sport":"softball"},{"name":"Monica Abbott","composite":8.8,"tier":"ELITE+","position":"P","school":"Tennessee (alum)","sport":"softball"},{"name":"Jocelyn Alo","composite":8.7,"tier":"ELITE+","position":"C","school":"Oklahoma (alum)","sport":"softball"},{"name":"Tiare Jennings","composite":7.0,"tier":"STAR","position":"IF","school":"Oklahoma","sport":"softball"},{"name":"Jordy Bahl","composite":7.0,"tier":"STAR","position":"P","school":"Nebraska","sport":"softball"}];
 
   function _harvestCurrent(){
     var p = new URLSearchParams(location.search);
@@ -7984,7 +7982,7 @@ window.addEventListener('scroll',function(){if(window.__scrollDebounce)return;wi
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
       '<rect width="240" height="240" fill="#2a1f0f"/>' +
-      '<text x="120" y="120" font-family="Anton, Bebas Neue, sans-serif" font-size="110" fill="#f0c66e" text-anchor="middle" dy=".34em" font-weight="700" letter-spacing="2">' + ini + '</text>' +
+      '<text x="120" y="120" font-family="Playfair Display, Georgia, serif" font-size="110" fill="#f0c66e" text-anchor="middle" dy=".34em" font-weight="700" letter-spacing="2">' + ini + '</text>' +
       '</svg>'
     );
   }
@@ -8002,7 +8000,7 @@ window.addEventListener('scroll',function(){if(window.__scrollDebounce)return;wi
     '.fc-gem-photo img{width:100%;height:100%;object-fit:cover}',
     '.fc-gem-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}',
     '.fc-gem-eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.16em;color:rgba(167,139,250,.85);text-transform:uppercase;font-weight:600}',
-    '.fc-gem-name{font-family:"Anton","Big Shoulders Display",sans-serif;font-size:22px;line-height:1.1;color:#F5F1E8;letter-spacing:-0.005em;font-weight:400}',
+    '.fc-gem-name{font-family:"Playfair Display","Big Shoulders Display",sans-serif;font-size:22px;line-height:1.1;color:#F5F1E8;letter-spacing:-0.005em;font-weight:400}',
     '.fc-gem-meta{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:rgba(245,241,232,.55);letter-spacing:.04em}',
     '.fc-gem-meta strong{color:rgba(167,139,250,.85);font-weight:600}',
     '.fc-gem-stats{display:flex;align-items:center;gap:8px;flex-shrink:0}',

@@ -21,7 +21,7 @@
     --gold:#d4a24c;--gold-hi:#e8bf70;--goldl:rgba(184,152,90,.24);
     --bone:#f3eee2;--t2:#cfc9bb;--t3:#9a9486;--t4:#6f695d;--line:rgba(184,152,90,.16);--moss:#84a273;
     --prov:#9aa3ae;
-    --cg:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+    --cg:'Playfair Display',Georgia,serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   body{font-family:var(--body);color:var(--bone);background:radial-gradient(130% 80% at 50% 0%,#191510,var(--ink) 62%);min-height:100vh;-webkit-font-smoothing:antialiased;padding-bottom:60px}
@@ -93,15 +93,17 @@
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1c1811;border:1px solid var(--goldl);color:var(--bone);font-size:13px;padding:11px 17px;border-radius:11px;opacity:0;transition:.25s;z-index:90;pointer-events:none;max-width:320px;text-align:center;line-height:1.4}
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<script src="/fc-topnav.js" data-hide="div.top" data-footer="1"></script>
 <div class="shell">
   <div class="top"><div class="brand"><span class="logo">F</span><b>Discovery</b></div><a href="/">Home</a></div>
 
   <div class="lead" id="lead">
     <div class="eye">✦ FieldCheck Discovery · for coaches</div>
     <h1>Find the players the world <em>overlooks.</em></h1>
-    <p>Tell the Strategist what you need in plain words. It reads the field — graded and provisional — and ranks the athletes who actually fit, including the ones no recruiting service surfaced.</p>
+    <p>Tell the recruiting agent what you need in plain words. It reads the field — graded and provisional — and ranks the athletes who actually fit, including the ones no recruiting service surfaced.</p>
   </div>
 
   <div class="ask" id="ask">

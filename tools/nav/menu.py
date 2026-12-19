@@ -2,28 +2,49 @@
 # the home page and inside fc-topnav.js for inner pages.
 MENUS = [
  ("Leaderboard", "/leaderboard", [
-   ("How the scale works", "/leaderboard#scale", "What 4, 7 and 9 mean"),
-   ("The board", "/leaderboard#board", "Every graded athlete, one scale"),
+   ("The board", "/leaderboard", "Every graded athlete, one scale"),
    ("Football", "/sports/football", "Live"),
    ("Basketball", "/sports/basketball", "Live"),
    ("All sports", "/sports", "Soccer, tennis, volleyball and more"),
-   ("Hidden gems", "/gems", "Ahead of the consensus"),
-   ("2026 NBA Draft call", "/nba-draft", "Sealed Jun 11, 6 of 6"),
+   ("2026 NBA Draft call", "/nba-draft", "Sealed June 11, 6 of 6"),
  ]),
  ("Intelligence", "/methodology", [
-   ("How the read works", "/methodology", "Eight facets, against the GOAT"),
+   ("How the read works", "/methodology", "Eight facets, against the greatest"),
+   ("How the scale works", "/methodology#scale", "What 4, 7 and 9 mean"),
    ("The agents", "/agents", "The crew that runs the engine"),
    ("Sealed calls", "/sealed-calls", "Graded before the outcome"),
-   ("Calibration", "/calibration", "Backtest on 36 past draft cases"),
-   ("Pricing", "/pricing", ""),
+   ("Pricing", "/pricing", "Free for athletes"),
  ]),
  ("For teams", "/coaches", [
    ("Coaches & programs", "/coaches", "Find players who fit"),
    ("Scouts & franchises", "/franchises", "A second read on every prospect"),
    ("Platforms & API", "/fc-iq-api", "The grade inside your product"),
-   ("See the demo", "/demo", ""),
+   ("See the demo", "/demo", "A guided look at the product"),
  ]),
 ]
+FOOTER_COLS = [
+ ("Athletes", [("Get your grade","/#grade"),("The leaderboard","/leaderboard"),("Football","/sports/football"),("Basketball","/sports/basketball"),("All sports","/sports")]),
+ ("Intelligence", [("How the read works","/methodology"),("How the scale works","/methodology#scale"),("The agents","/agents"),("Sealed calls","/sealed-calls"),("2026 NBA Draft call","/nba-draft")]),
+ ("Teams", [("Coaches & programs","/coaches"),("Scouts & franchises","/franchises"),("Platforms & API","/fc-iq-api"),("See the demo","/demo"),("Pricing","/pricing")]),
+ ("Company", [("About","/about"),("LOVB case study","/lovb"),("Log in","/login")]),
+]
+def footer():
+    cols=''.join('<div class="fcft-col"><div class="fcft-h">%s</div>%s</div>'%(h,''.join('<a href="%s">%s</a>'%(u,esc(t)) for t,u in items)) for h,items in FOOTER_COLS)
+    return ('<div class="fcft-in"><div class="fcft-brand"><a class="fcft-logo" href="/"><i>Field</i><b>Check</b><em>IQ</em></a>'
+            '<p>Every athlete, every sport, graded against the greatest to ever play.</p></div>'+cols+'</div>'
+            '<div class="fcft-bot">&copy; 2026 ThinkDifferent Holdings &middot; FieldCheck IQ &middot; Free for athletes. No grade for sale.</div>')
+FOOTER_CSS = """
+footer.fcft{position:relative;z-index:1;border-top:1px solid rgba(212,162,76,.14);background:#0A0908;margin-top:40px;padding:48px 30px 28px;font-family:'Inter',system-ui,sans-serif}
+.fcft-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:28px}
+.fcft-logo{font-family:'Playfair Display','Cormorant Garamond',Georgia,serif;font-size:24px;color:#F5F1E8;text-decoration:none;line-height:1}
+.fcft-logo i{font-weight:500}.fcft-logo b{font-weight:600}.fcft-logo em{color:#D4A24C;font-size:.5em;margin-left:2px;vertical-align:.35em}
+.fcft-brand p{font-size:13.5px;line-height:1.6;color:rgba(245,241,232,.55);margin:12px 0 0;max-width:260px}
+.fcft-h{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:#D4A24C;margin-bottom:12px}
+.fcft-col a{display:block;font-size:13.5px;color:rgba(245,241,232,.66);text-decoration:none;padding:4px 0}
+.fcft-col a:hover{color:#D4A24C}
+.fcft-bot{max-width:1180px;margin:34px auto 0;padding-top:18px;border-top:1px solid rgba(212,162,76,.1);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(245,241,232,.38)}
+@media(max-width:820px){.fcft-in{grid-template-columns:1fr 1fr}.fcft-brand{grid-column:1/-1}}
+"""
 def esc(s): return s.replace("&","&amp;")
 def markup(home=False):
     out=['<div class="fctn-menus">']
