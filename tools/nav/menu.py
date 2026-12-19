@@ -10,7 +10,7 @@ MENUS = [
  ]),
  ("Intelligence", "/methodology", [
    ("How the read works", "/methodology", "Eight facets, against the greatest"),
-   ("How the scale works", "/methodology#scale", "What 4, 7 and 9 mean"),
+   ("How the scale works", "/scale", "What 4, 7 and 9 mean"),
    ("The agents", "/agents", "The crew that runs the engine"),
    ("Sealed calls", "/sealed-calls", "Graded before the outcome"),
    ("Pricing", "/pricing", "Free for athletes"),
@@ -24,7 +24,7 @@ MENUS = [
 ]
 FOOTER_COLS = [
  ("Athletes", [("Get your grade","/#grade"),("The leaderboard","/leaderboard"),("Football","/sports/football"),("Basketball","/sports/basketball"),("All sports","/sports")]),
- ("Intelligence", [("How the read works","/methodology"),("How the scale works","/methodology#scale"),("The agents","/agents"),("Sealed calls","/sealed-calls"),("2026 NBA Draft call","/nba-draft")]),
+ ("Intelligence", [("How the read works","/methodology"),("How the scale works","/scale"),("The agents","/agents"),("Sealed calls","/sealed-calls"),("2026 NBA Draft call","/nba-draft")]),
  ("Teams", [("Coaches & programs","/coaches"),("Scouts & franchises","/franchises"),("Platforms & API","/fc-iq-api"),("See the demo","/demo"),("Pricing","/pricing")]),
  ("Company", [("About","/about"),("LOVB case study","/lovb"),("Log in","/login")]),
 ]

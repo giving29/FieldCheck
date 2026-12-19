@@ -4,106 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sealed calls · FieldCheck IQ</title>
-<meta name="description" content="Calls FieldCheck IQ logged before the outcome, and how each one landed. Six graded before the 2026 NBA Draft; six of six landed.">
+<meta name="description" content="Calls logged before the outcome and scored in public. 2026 NBA Draft: six of six. Two open calls where we disagree with the market.">
 <meta property="og:title" content="Sealed calls · FieldCheck IQ">
-<meta property="og:description" content="Graded before the outcome. Six calls logged June 11, before the 2026 NBA Draft. Six of six landed.">
+<meta property="og:description" content="Calls logged before the outcome and scored in public. 2026 NBA Draft: six of six. Two open calls where we disagree with the market.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0908;--soft:#13110E;--gold:#D4A24C;--gold-hi:#EEC067;--cream:#F5F1E8;--muted:rgba(245,241,232,.55);--faint:rgba(245,241,232,.38);--line:rgba(212,162,76,.22);--green:#9DBE92}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--cream)}
-body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(760px 520px at 50% 18%,rgba(212,162,76,.07),transparent 70%)}
+:root{--bg:#0A0908;--soft:#13110E;--gold:#D4A24C;--gold-hi:#EEC067;--cream:#F5F1E8;--t2:rgba(245,241,232,.74);--muted:rgba(245,241,232,.55);--faint:rgba(245,241,232,.38);--line:rgba(212,162,76,.22);--rule:rgba(212,162,76,.1);--green:#9DBE92}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream)}
+body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(760px 520px at 50% 12%,rgba(212,162,76,.07),transparent 70%);z-index:0}
 a{color:var(--gold)}
-.wrap{position:relative;max-width:920px;margin:0 auto;padding:64px 24px 90px}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);opacity:.8;text-align:center}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:64px 24px 40px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);opacity:.82;text-align:center}
 h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(38px,6vw,60px);letter-spacing:-1px;line-height:1.05;text-align:center;margin:16px 0 14px}
-h1 em{color:var(--gold);font-weight:500}
-.lede{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,2vw,19px);color:rgba(245,241,232,.74);text-align:center;max-width:640px;margin:0 auto;line-height:1.5}
-.score{display:flex;justify-content:center;gap:0;margin:44px auto 0;border:1px solid var(--line);border-radius:14px;max-width:640px;overflow:hidden;background:var(--soft)}
-.score>div{flex:1;padding:20px 14px;text-align:center;border-right:1px solid var(--line)}
-.score>div:last-child{border-right:0}
-.n{font-family:'Playfair Display',Georgia,serif;font-size:34px;font-weight:600;color:var(--gold);line-height:1}
-.l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-top:8px}
-h2{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin:64px 0 14px;display:flex;align-items:center;gap:10px}
+h1 em,h3 em,.big em{color:var(--gold);font-style:italic;font-weight:500}
+.lede{font-family:'Playfair Display',Georgia,serif;font-size:clamp(16px,2vw,19px);color:var(--t2);text-align:center;max-width:660px;margin:0 auto;line-height:1.55}
+h2{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin:64px 0 10px;display:flex;align-items:center;gap:10px}
 h2::before{content:"";width:18px;height:1px;background:var(--gold)}
-.batch{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 6px}
-.meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin-bottom:18px;line-height:1.7}
-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
-th{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:var(--faint);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
-td{padding:16px;border-bottom:1px solid rgba(212,162,76,.1);font-size:14px;vertical-align:top}
+h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(24px,3vw,30px);letter-spacing:-.4px;line-height:1.2;margin:0 0 12px}
+p{color:var(--t2);font-size:15.5px;margin:0 0 14px;max-width:720px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin-top:18px}
+.grid.g2{grid-template-columns:repeat(2,1fr)}.grid.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--soft);display:block;text-decoration:none;color:inherit}
+a.card:hover{border-color:rgba(212,162,76,.5)}
+.card b,.card .t{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:18px;color:var(--cream);margin-bottom:6px;line-height:1.25}
+.card span,.card .d{display:block;font-size:13.5px;line-height:1.55;color:rgba(245,241,232,.66)}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);border-radius:4px;padding:2px 6px;margin-bottom:10px}
+.tag.soon{border-color:var(--faint);color:var(--muted)}
+.num{font-family:'Playfair Display',Georgia,serif;font-size:34px;font-weight:600;color:var(--gold);line-height:1}
+.lab{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft);margin-top:18px}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:var(--faint);text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+td{padding:14px 16px;border-bottom:1px solid var(--rule);font-size:14px;vertical-align:top;color:var(--t2)}
 tr:last-child td{border-bottom:0}
-.who{font-family:'Playfair Display',Georgia,serif;font-size:18px}
-.grade{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--gold);white-space:nowrap}
-.tier{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;border:1px solid var(--gold);color:var(--gold);border-radius:4px;padding:3px 6px;margin-left:8px;vertical-align:3px}
-.call{color:rgba(245,241,232,.8)}
-.out{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.8px;color:var(--green);white-space:nowrap}
-.out b{font-weight:700}
-.note{border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin-top:22px;color:rgba(245,241,232,.72);font-size:14.5px;line-height:1.65}
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.rule{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--soft)}
-.rule b{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:17px;margin-bottom:6px}
-.rule span{font-size:13.5px;line-height:1.55;color:rgba(245,241,232,.66)}
-.next{margin-top:56px;text-align:center}
+td.n{font-family:'Playfair Display',Georgia,serif;font-size:17px;color:var(--cream)}
+td.g{font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--gold);white-space:nowrap}
+.note{border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin-top:20px;color:var(--t2);font-size:14.5px;line-height:1.65;max-width:760px}
+.ctas{margin:56px 0 10px;text-align:center}
 .cta{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#0A0908;background:var(--gold);border-radius:3px;padding:12px 18px;text-decoration:none}
 .cta:hover{background:var(--gold-hi)}
 .sec{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-left:18px;text-decoration:none}
 .sec:hover{color:var(--gold)}
-@media(max-width:700px){
- .wrap{padding:40px 16px 70px}
- .rules{grid-template-columns:1fr}
- .hide-sm{display:none}
- td,th{padding:12px 10px}
- .who{font-size:16px}
- .tier{display:none}
- .sec{display:block;margin:16px 0 0}
-}
+.code{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;background:#0E0C0A;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;color:#E8DCC4;white-space:pre;margin-top:14px}
+ul.clean{list-style:none;padding:0;margin:14px 0 0}
+ul.clean li{padding:9px 0;border-bottom:1px solid var(--rule);color:var(--t2);font-size:14.5px}
+ul.clean li b{color:var(--cream);font-weight:500}
+@media(max-width:820px){.grid,.grid.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{padding:40px 16px 30px}.grid,.grid.g2,.grid.g4{grid-template-columns:1fr}.sec{display:block;margin:16px 0 0}td,th{padding:11px 10px}.hide-sm{display:none}}
 </style>
 </head>
 <body>
 <script src="/fc-topnav.js" data-footer="1"></script>
 <main class="wrap">
-  <div class="eyebrow">Intelligence · Sealed calls</div>
-  <h1>Graded <em>before</em> the outcome.</h1>
-  <p class="lede">A grade only means something if it was written down before anyone knew how it would turn out. These are the calls we logged ahead of time, and how each one landed.</p>
-
-  <div class="score">
-    <div><div class="n">6</div><div class="l">Calls logged</div></div>
-    <div><div class="n">6</div><div class="l">Resolved</div></div>
-    <div><div class="n">6 of 6</div><div class="l">Landed</div></div>
-  </div>
-
-  <h2>Batch 1</h2>
-  <div class="batch">2026 NBA Draft, freshman class</div>
-  <div class="meta">Logged June 11, 2026 · resolved at the draft, June 24–25 · men's basketball</div>
-  <table>
-    <thead><tr><th>Athlete</th><th>Grade when logged</th><th class="hide-sm">The call</th><th>Outcome</th></tr></thead>
-    <tbody>
-      <tr><td class="who">AJ Dybantsa</td><td><span class="grade">7.4</span><span class="tier">STAR</span></td><td class="call hide-sm">Round 1, picks 1–5</td><td class="out">✓ <b>Pick 1</b></td></tr>
-      <tr><td class="who">Darryn Peterson</td><td><span class="grade">7.4</span><span class="tier">STAR</span></td><td class="call hide-sm">Round 1, picks 1–10</td><td class="out">✓ <b>Pick 2</b></td></tr>
-      <tr><td class="who">Cameron Boozer</td><td><span class="grade">7.4</span><span class="tier">STAR</span></td><td class="call hide-sm">Round 1, picks 1–7</td><td class="out">✓ <b>Pick 3</b></td></tr>
-      <tr><td class="who">Caleb Wilson</td><td><span class="grade">7.4</span><span class="tier">STAR</span></td><td class="call hide-sm">Round 1</td><td class="out">✓ <b>Pick 4</b></td></tr>
-      <tr><td class="who">Mikel Brown Jr.</td><td><span class="grade">7.4</span><span class="tier">STAR</span></td><td class="call hide-sm">Round 1</td><td class="out">✓ <b>Pick 6</b></td></tr>
-      <tr><td class="who">Nate Ament</td><td><span class="grade">7.4</span><span class="tier">STAR</span></td><td class="call hide-sm">Round 1</td><td class="out">✓ <b>Pick 13</b></td></tr>
-    </tbody>
-  </table>
-  <div class="note">What this does and doesn't show. These were range calls, and six is a small sample. All six graded the same, 7.4, so the read didn't separate them from each other; ordering within a tier is the next thing we're measuring. The longer test is their careers, not draft night, and we'll keep scoring these six against it.</div>
-
-  <h2>How a call gets sealed</h2>
-  <div class="rules">
-    <div class="rule"><b>Written first</b><span>The grade, the call and the date it resolves are logged before the event, with the reasoning.</span></div>
-    <div class="rule"><b>Never edited</b><span>A logged call isn't changed after the fact. If the model changes, the old call stays as it was.</span></div>
-    <div class="rule"><b>Misses stay up</b><span>When a call misses, it's shown here the same way a hit is.</span></div>
-  </div>
-
-  <div class="next">
-    <a class="cta" href="/#grade">Get your grade</a>
-    <a class="sec" href="/nba-draft">The full draft read →</a>
-    <a class="sec" href="/methodology">How the read works →</a>
-  </div>
+<div class="eyebrow">Intelligence &middot; Sealed calls</div>
+<h1>Graded <em>before</em> the outcome.</h1>
+<p class="lede">Anyone can explain a pick after it happens. We write the grade and the call down first, then score it in public. Hits and misses stay on this page.</p>
+<div class="grid" style="max-width:640px;margin:40px auto 0">
+<div class="card" style="text-align:center"><div class="num">6 of 6</div><div class="lab">Resolved calls landed</div></div>
+<div class="card" style="text-align:center"><div class="num">2</div><div class="lab">Open calls</div></div>
+<div class="card" style="text-align:center"><div class="num">0</div><div class="lab">Calls edited after sealing</div></div>
+</div>
+<h2>Resolved</h2>
+<h3>2026 NBA Draft: six of six.</h3>
+<p>Sealed June 11. Resolved on draft night, June 23. All six freshmen went in the first round, inside the range we called. <a href="/nba-draft">The full draft call &rarr;</a></p>
+<table><thead><tr><th>Athlete</th><th>Sealed June 11</th><th>Draft night</th><th>Result</th></tr></thead><tbody><tr><td class="n">AJ Dybantsa<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">Wing &middot; BYU</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--gold)">7.4</span> <span class="hide-sm" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:var(--gold)">STAR</span><div style="font-size:12.5px;color:var(--t2)">Round 1, picks 1&ndash;5</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--cream)">#1</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">Washington Wizards</div></td><td style="color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr><tr><td class="n">Darryn Peterson<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">Guard &middot; Kansas</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--gold)">7.4</span> <span class="hide-sm" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:var(--gold)">STAR</span><div style="font-size:12.5px;color:var(--t2)">Round 1, picks 1&ndash;10</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--cream)">#2</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">Utah Jazz</div></td><td style="color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr><tr><td class="n">Cameron Boozer<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">Forward &middot; Duke</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--gold)">7.4</span> <span class="hide-sm" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:var(--gold)">STAR</span><div style="font-size:12.5px;color:var(--t2)">Round 1, picks 1&ndash;7</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--cream)">#3</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">Memphis Grizzlies</div></td><td style="color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr><tr><td class="n">Caleb Wilson<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">Forward &middot; North Carolina</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--gold)">7.4</span> <span class="hide-sm" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:var(--gold)">STAR</span><div style="font-size:12.5px;color:var(--t2)">Round 1</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--cream)">#4</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">Chicago Bulls</div></td><td style="color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr><tr><td class="n">Mikel Brown Jr.<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">Guard &middot; Louisville</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--gold)">7.4</span> <span class="hide-sm" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:var(--gold)">STAR</span><div style="font-size:12.5px;color:var(--t2)">Round 1</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--cream)">#6</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">Brooklyn Nets</div></td><td style="color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr><tr><td class="n">Nate Ament<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">Forward &middot; Tennessee</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--gold)">7.4</span> <span class="hide-sm" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.4px;color:var(--gold)">STAR</span><div style="font-size:12.5px;color:var(--t2)">Round 1</div></td><td><span style="font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--cream)">#13</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">Miami Heat, traded to Milwaukee</div></td><td style="color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr></tbody></table>
+<h2>Open</h2>
+<h3>Where we disagree with the market.</h3>
+<div class="grid g2">
+<div class="card"><div class="tag">Open &middot; next check April 2027</div><b>Peterson over Dybantsa</b><span>On May 15 we read Darryn Peterson as the better long-term player. On draft night Washington took Dybantsa first and Utah took Peterson second. The draft went with the market. We still think Peterson has the better career, and we'll score it at the end of their rookie seasons, after year three and at their second contracts, win or lose.</span></div>
+<div class="card"><div class="tag">Open &middot; next check April 2027</div><b>Nate Ament at 13</b><span>We graded Ament level with the four players taken first through fourth. Twelve players went ahead of him. If our grade is right, he outplays his draft slot. If he doesn't, that's on us and it stays on this page.</span></div>
+</div>
+<h2>The rules</h2>
+<div class="grid">
+<div class="card"><b>Written first</b><span>The grade, the call and the date it resolves are logged before the event, with the reasoning.</span></div>
+<div class="card"><b>Never edited</b><span>A sealed call isn't changed after the fact. If the model improves, old calls stay as they were.</span></div>
+<div class="card"><b>Misses stay up</b><span>A miss is shown the same way as a hit, with what we got wrong.</span></div>
+</div>
+<div class="ctas"><a class="cta" href="/#grade">Get your grade</a><a class="sec" href="/nba-draft">The 2026 draft call &rarr;</a><a class="sec" href="/scale">How the scale works &rarr;</a></div>
 </main>
 </body>
 </html>

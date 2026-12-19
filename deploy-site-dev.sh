@@ -21,7 +21,7 @@ set +eo pipefail  # checks below must run to the end and report, never die midwa
 HOME_T=$(curl -s "$DEV/" | grep -o '<title>[^<]*' | head -1)
 FAIL=0
 for r in /verdict /players /coaches /franchises /methodology /login /lovb /lovb-vs-mlv /leaderboard \
-         /nba-draft /about /fit /loop /feed /video-iq /more /coverage /discovery /sealed-calls /agents /fc-iq-api /about /players /coverage /discovery /sports /sports/football /sports/basketball /sports/soccer /pricing /demo; do
+         /nba-draft /about /fit /loop /feed /video-iq /more /coverage /discovery /sealed-calls /scale /agents /fc-iq-api /about /players /coverage /discovery /sports /sports/football /sports/basketball /sports/soccer /pricing /demo; do
   T=$(curl -s "$DEV$r" | grep -o '<title>[^<]*' | head -1)
   if [ "$T" = "$HOME_T" ] || [ -z "$T" ]; then echo "FAIL $r"; FAIL=1; else echo "ok   $r  ${T#<title>}"; fi
 done

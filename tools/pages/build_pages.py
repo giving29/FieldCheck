@@ -122,7 +122,7 @@ hub_body = f'''<div class="eyebrow">Leaderboard &middot; All sports</div>
 <h3>Strict on purpose.</h3>
 <p>A grade only means something if it's hard to earn. Most college players land between 5 and 6. A 7 is rare. The greatest to ever play sit at 9, and nobody is a 10.</p>
 {SCALE_STRIP}
-<div class="ctas"><a class="cta" href="/#grade">Get your grade</a><a class="sec" href="/leaderboard">See the board &rarr;</a><a class="sec" href="/methodology#scale">How the scale works &rarr;</a></div>'''
+<div class="ctas"><a class="cta" href="/#grade">Get your grade</a><a class="sec" href="/leaderboard">See the board &rarr;</a><a class="sec" href="/scale">How the scale works &rarr;</a></div>'''
 open(os.path.join(ROOT, 'fieldcheck-sports.html'), 'w').write(page('Sports · One scale, every sport · FieldCheck IQ', 'Football and basketball lead, with soccer, tennis, baseball and volleyball alongside. Every athlete on one scale, graded against the greatest to ever play.', hub_body))
 
 # ---------------- agents ----------------
@@ -230,3 +230,110 @@ about_body = '''<div class="eyebrow">Company &middot; About</div>
 <div class="ctas"><a class="cta" href="/#grade">Get your grade</a><a class="sec" href="/methodology">How the read works &rarr;</a><a class="sec" href="/sealed-calls">Sealed calls &rarr;</a></div>'''
 open(os.path.join(ROOT, 'fieldcheck-about.html'), 'w').write(page('About · FieldCheck IQ', 'Built for the athlete nobody has seen yet: one honest grade, the same way for everyone, free for athletes.', about_body))
 print('built: about')
+
+# ---------------- the scale ----------------
+def pick(name): return next((a for a in DATA if a['n']==name), None)
+ex = lambda n: (lambda a: f'{e(a["n"])} {a["rt"]:.1f}' if a else '')(pick(n))
+scale_body = f'''<div class="eyebrow">Intelligence &middot; The scale</div>
+<h1>One number, <em>every</em> athlete.</h1>
+<p class="lede">Every grade sits on one 0&ndash;10 scale, measured against the greatest to ever play the position. It's strict on purpose, so the number means the same thing for a high school junior, a college starter and an NBA star.</p>
+<h2>The ladder</h2>
+<table><thead><tr><th>Grade</th><th>What it means</th><th class="hide-sm">Who's there</th></tr></thead><tbody>
+<tr><td class="g">10</td><td>The ceiling. Open on purpose: nobody is a 10.</td><td class="hide-sm">No one</td></tr>
+<tr><td class="g">9</td><td>The greatest to ever play the position.</td><td class="hide-sm">{ex("Michael Jordan")}, {ex("Tom Brady")}, {ex("Serena Williams")}</td></tr>
+<tr><td class="g">8&ndash;9</td><td>All-time greats and generational careers.</td><td class="hide-sm">{ex("LeBron James")}, {ex("Patrick Mahomes")}</td></tr>
+<tr><td class="g">7+</td><td>A Hall of Fame trajectory. The rarest air.</td><td class="hide-sm">The six sealed 2026 draft freshmen, 7.4</td></tr>
+<tr><td class="g">5&ndash;6</td><td>A real college track. Genuinely on the path.</td><td class="hide-sm">Most college starters</td></tr>
+<tr><td class="g">4</td><td>About the best high schooler in the country. A 4 is a compliment.</td><td class="hide-sm">The top of a recruiting class</td></tr>
+<tr><td class="g">&lt;4</td><td>Building the base. Where every career starts.</td><td class="hide-sm">Most varsity athletes</td></tr>
+</tbody></table>
+<p class="note">Grades on the board come from the engine and update as the evidence does. <a href="/leaderboard">See everyone on the board &rarr;</a></p>
+<h2>How a grade is built</h2>
+<h3>Eight facets, one number.</h3>
+<p>Four facets you can see on the surface: talent, physical, mental IQ and coachability. Four that only show over time: competitiveness, mental strength, mindset and character. Each is graded against the greatest at the position, and together they make one number. The shape of the eight shows where the number comes from.</p>
+<div class="grid g4">
+<div class="card"><b>Talent</b><span>The tools of the position.</span></div><div class="card"><b>Physical</b><span>Size, speed, strength, durability.</span></div><div class="card"><b>Mental IQ</b><span>Reads, decisions, situational sense.</span></div><div class="card"><b>Coachability</b><span>How fast corrections show up.</span></div>
+<div class="card"><b>Competitiveness</b><span>Every rep, including the unseen ones.</span></div><div class="card"><b>Mental strength</b><span>Late, behind, on a bad night.</span></div><div class="card"><b>Mindset</b><span>Preparation and the drive to improve.</span></div><div class="card"><b>Character</b><span>Teammate, leader, the person.</span></div>
+</div>
+<h2>Why it's this strict</h2>
+<div class="grid">
+<div class="card"><b>For athletes</b><span>A grade that's hard to earn is worth showing. A 5 here is real, and you can see exactly which facets move it.</span></div>
+<div class="card"><b>For coaches</b><span>No inflation means a 6 from a small school reads the same as a 6 from a powerhouse. You compare players, not reputations.</span></div>
+<div class="card"><b>For scouts and GMs</b><span>One scale across levels and sports, with calls sealed before the outcome, so you can check how the grades hold up.</span></div>
+</div>
+<div class="ctas"><a class="cta" href="/#grade">Get your grade</a><a class="sec" href="/leaderboard">See the board &rarr;</a><a class="sec" href="/methodology">How the read works &rarr;</a></div>'''
+open(os.path.join(ROOT, 'scale.html'), 'w').write(page('The scale · FieldCheck IQ', 'One strict 0-10 scale for every athlete in every sport, measured against the greatest to ever play the position. Nobody is a 10.', scale_body))
+
+# ---------------- 2026 draft: shared facts ----------------
+DRAFT = [  # name, pos, school, sealed call, pick, team, note
+ ('AJ Dybantsa','Wing','BYU','Round 1, picks 1&ndash;5',1,'Washington Wizards',''),
+ ('Darryn Peterson','Guard','Kansas','Round 1, picks 1&ndash;10',2,'Utah Jazz',''),
+ ('Cameron Boozer','Forward','Duke','Round 1, picks 1&ndash;7',3,'Memphis Grizzlies',''),
+ ('Caleb Wilson','Forward','North Carolina','Round 1',4,'Chicago Bulls',''),
+ ('Mikel Brown Jr.','Guard','Louisville','Round 1',6,'Brooklyn Nets',''),
+ ('Nate Ament','Forward','Tennessee','Round 1',13,'Miami Heat','traded to Milwaukee'),
+]
+def draft_table():
+    rows=''.join(f'<tr><td class="n">{n}<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">{pos} &middot; {sch}</div></td><td><span style="font-family:\'Playfair Display\',Georgia,serif;font-size:19px;color:var(--gold)">7.4</span> <span class="hide-sm" style="font-family:\'JetBrains Mono\',monospace;font-size:9px;letter-spacing:1.4px;color:var(--gold)">STAR</span><div style="font-size:12.5px;color:var(--t2)">{call}</div></td><td><span style="font-family:\'Playfair Display\',Georgia,serif;font-size:19px;color:var(--cream)">#{pk}</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">{team}{(", "+note) if note else ""}</div></td><td style="color:var(--green);font-family:\'JetBrains Mono\',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr>' for n,pos,sch,call,pk,team,note in DRAFT)
+    return f'<table><thead><tr><th>Athlete</th><th>Sealed June 11</th><th>Draft night</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table>'
+
+STANDS = '''<div class="grid g2">
+<div class="card"><div class="tag">Open &middot; next check April 2027</div><b>Peterson over Dybantsa</b><span>On May 15 we read Darryn Peterson as the better long-term player. On draft night Washington took Dybantsa first and Utah took Peterson second. The draft went with the market. We still think Peterson has the better career, and we'll score it at the end of their rookie seasons, after year three and at their second contracts, win or lose.</span></div>
+<div class="card"><div class="tag">Open &middot; next check April 2027</div><b>Nate Ament at 13</b><span>We graded Ament level with the four players taken first through fourth. Twelve players went ahead of him. If our grade is right, he outplays his draft slot. If he doesn't, that's on us and it stays on this page.</span></div>
+</div>'''
+
+# ---------------- NBA draft call page ----------------
+draft_body = f'''<div class="eyebrow">Leaderboard &middot; 2026 NBA Draft call</div>
+<h1>We called it <em>before</em> the draft.</h1>
+<p class="lede">On June 11, twelve days before the draft, we sealed grades and calls on six freshmen. On June 23, all six went in the first round, each inside the range we called. Here's what we said, what happened and where we still stand.</p>
+<div class="grid" style="max-width:640px;margin:40px auto 0">
+<div class="card" style="text-align:center"><div class="num">6</div><div class="lab">Calls sealed June 11</div></div>
+<div class="card" style="text-align:center"><div class="num">6</div><div class="lab">First-round picks</div></div>
+<div class="card" style="text-align:center"><div class="num">6 of 6</div><div class="lab">Inside the called range</div></div>
+</div>
+<h2>What we said, and what happened</h2>
+{draft_table()}
+<p class="note">All six graded 7.4 STAR, the highest grade a college player could earn on the scale at the time, so the grade put all six in the same tier. The calls were ranges drawn from that tier: the higher the confidence, the tighter the range.</p>
+<h2>What this shows, honestly</h2>
+<div class="grid g2">
+<div class="card"><b>What it shows</b><span>From public evidence alone, twelve days early, the read put the right six players at the top of the class, and every call landed. The grade is on the record before it matters, which is the only kind of grade worth trusting.</span></div>
+<div class="card"><b>What it doesn't</b><span>These were the six most-watched freshmen in the country, and the grade didn't separate them from each other. Ordering inside a tier is the harder test, and the next one we're measuring. Six calls is a small sample.</span></div>
+</div>
+<h2>Where we still stand</h2>
+<h3>Specific and public, win or lose.</h3>
+<p>The draft is one night. Careers are the real test, so we said where we disagree with the market, and we're keeping score.</p>
+{STANDS}
+<h2>What it means for you</h2>
+<div class="grid">
+<div class="card"><b>Players and families</b><span>The same read that called the top of the draft grades you, on the same scale, for free.</span></div>
+<div class="card"><b>Coaches</b><span>A second opinion that's on the record before signing day, not explained after it.</span></div>
+<div class="card"><b>Scouts and GMs</b><span>A grade you can audit. Every call is sealed first and scored in public, including the ones we miss.</span></div>
+</div>
+<div class="ctas"><a class="cta" href="/#grade">Get your grade</a><a class="sec" href="/sealed-calls">All sealed calls &rarr;</a><a class="sec" href="/scale">How the scale works &rarr;</a></div>'''
+open(os.path.join(ROOT, 'fieldcheck-nba-draft.html'), 'w').write(page('2026 NBA Draft call · FieldCheck IQ', 'Six freshmen graded and sealed June 11, twelve days before the 2026 NBA Draft. All six went in the first round, inside the called range. Where we still stand.', draft_body))
+
+# ---------------- sealed calls (the record) ----------------
+sealed_body = f'''<div class="eyebrow">Intelligence &middot; Sealed calls</div>
+<h1>Graded <em>before</em> the outcome.</h1>
+<p class="lede">Anyone can explain a pick after it happens. We write the grade and the call down first, then score it in public. Hits and misses stay on this page.</p>
+<div class="grid" style="max-width:640px;margin:40px auto 0">
+<div class="card" style="text-align:center"><div class="num">6 of 6</div><div class="lab">Resolved calls landed</div></div>
+<div class="card" style="text-align:center"><div class="num">2</div><div class="lab">Open calls</div></div>
+<div class="card" style="text-align:center"><div class="num">0</div><div class="lab">Calls edited after sealing</div></div>
+</div>
+<h2>Resolved</h2>
+<h3>2026 NBA Draft: six of six.</h3>
+<p>Sealed June 11. Resolved on draft night, June 23. All six freshmen went in the first round, inside the range we called. <a href="/nba-draft">The full draft call &rarr;</a></p>
+{draft_table()}
+<h2>Open</h2>
+<h3>Where we disagree with the market.</h3>
+{STANDS}
+<h2>The rules</h2>
+<div class="grid">
+<div class="card"><b>Written first</b><span>The grade, the call and the date it resolves are logged before the event, with the reasoning.</span></div>
+<div class="card"><b>Never edited</b><span>A sealed call isn't changed after the fact. If the model improves, old calls stay as they were.</span></div>
+<div class="card"><b>Misses stay up</b><span>A miss is shown the same way as a hit, with what we got wrong.</span></div>
+</div>
+<div class="ctas"><a class="cta" href="/#grade">Get your grade</a><a class="sec" href="/nba-draft">The 2026 draft call &rarr;</a><a class="sec" href="/scale">How the scale works &rarr;</a></div>'''
+open(os.path.join(ROOT, 'sealed-calls.html'), 'w').write(page('Sealed calls · FieldCheck IQ', 'Calls logged before the outcome and scored in public. 2026 NBA Draft: six of six. Two open calls where we disagree with the market.', sealed_body))
+print('built: scale, nba-draft, sealed-calls')
