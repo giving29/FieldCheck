@@ -20,14 +20,14 @@ echo "== Gate: every nav route must resolve to its own page, not the home title 
 HOME_T=$(curl -s "$DEV/" | grep -o '<title>[^<]*' | head -1)
 FAIL=0
 for r in /verdict /players /coaches /franchises /methodology /login /lovb /lovb-vs-mlv /leaderboard \
-         /nba-draft /about /fit /loop /feed /gems /video-iq /more /coverage /discovery /accuracy /calibration /diverge; do
+         /nba-draft /about /fit /loop /feed /gems /video-iq /more /coverage /discovery /accuracy /calibration /diverge /sports /sports/football /sports/basketball /sports/soccer /pricing /demo; do
   T=$(curl -s "$DEV$r" | grep -o '<title>[^<]*' | head -1)
   if [ "$T" = "$HOME_T" ] || [ -z "$T" ]; then echo "FAIL $r"; FAIL=1; else echo "ok   $r  ${T#<title>}"; fi
 done
 HOME_T=$(curl -s "$DEV/" | grep -o '<title>[^<]*' | head -1)
-for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md /.dev.vars; do
+for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md /.dev.vars /source-dashboard.html /gp-deal-x8k3m1.html /moat.html /fieldcheck-friday-battlecard.html /fieldcheck-roadmap.html; do
   B=$(curl -s "$DEV$p" | head -c 4000 || true); T=$(printf "%s" "$B" | grep -o '<title>[^<]*' | head -1)
   if [ -z "$B" ] || [ "$T" = "$HOME_T" ]; then echo "ok   private $p (not served)"; else echo "FAIL exposed $p"; FAIL=1; fi; done
 grep -q "crew of agents" <(curl -s "$DEV/") && echo "ok   home mentions the agents" || { echo "FAIL home missing agents line"; FAIL=1; }
-curl -s "$DEV/home-legacy" | grep -q "<title>" && echo "ok   /home-legacy (old home, one URL away)"
+curl -s -o /dev/null -w "%{http_code}" "$DEV/moat" | grep -q 301 && echo "ok   /moat -> /loop" || { echo "FAIL /moat not redirecting"; FAIL=1; }
 [ $FAIL -eq 0 ] && echo "GATE PASSED. Review $DEV, then promote to prod only when you say so." || { echo "GATE FAILED. Do not promote."; exit 1; }
