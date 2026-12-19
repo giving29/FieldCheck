@@ -367,6 +367,22 @@ body::before{
     #ephero nav:not(.fctn) .nav-side{gap:12px}
     #ephero nav:not(.fctn) .nav-side.right a:nth-child(2),#ephero nav:not(.fctn) .nav-side.right a:nth-child(3),#ephero nav:not(.fctn) .nav-side.right a:nth-child(4){display:none}
   }
+  /* laptop fit: keep "What's your polygon?" above the fold on shorter laptop screens (spacing only) */
+  @media (min-width:900px) and (max-height:960px){
+    #ephero .stage{padding-top:14px}
+    #ephero .hero-eyebrow{margin-bottom:12px}
+    #ephero .logo{margin-bottom:10px}
+    #ephero .tag-top{margin-bottom:16px}
+    #ephero .tag-bot{margin-top:14px}
+    #ephero .hero-ai-sub{margin-top:12px}
+    #ephero .verdict{margin-top:16px}
+    #ephero #radar{width:clamp(290px,calc(100vh - 510px),340px);height:clamp(290px,calc(100vh - 510px),340px)}
+    #ephero .ask{margin-top:14px}
+  }
+  @media (min-width:900px) and (max-height:820px){
+    #ephero .ask{order:1;margin-top:16px}
+    #ephero .verdict{order:2;margin-top:6px}
+  }
   /* three-menu top bar */
 
 .fctn{position:relative;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 30px;height:57.6px;box-sizing:border-box}
