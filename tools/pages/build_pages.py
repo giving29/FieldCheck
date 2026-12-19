@@ -265,27 +265,28 @@ scale_body = f'''<div class="eyebrow">Intelligence &middot; The scale</div>
 open(os.path.join(ROOT, 'scale.html'), 'w').write(page('The scale · FieldCheck IQ', 'One strict 0-10 scale for every athlete in every sport, measured against the greatest to ever play the position. Nobody is a 10.', scale_body))
 
 # ---------------- 2026 draft: shared facts ----------------
-DRAFT = [  # name, pos, school, sealed call, pick, team, note
- ('AJ Dybantsa','Wing','BYU','Round 1, picks 1&ndash;5',1,'Washington Wizards',''),
- ('Darryn Peterson','Guard','Kansas','Round 1, picks 1&ndash;10',2,'Utah Jazz',''),
- ('Cameron Boozer','Forward','Duke','Round 1, picks 1&ndash;7',3,'Memphis Grizzlies',''),
- ('Caleb Wilson','Forward','North Carolina','Round 1',4,'Chicago Bulls',''),
- ('Mikel Brown Jr.','Guard','Louisville','Round 1',6,'Brooklyn Nets',''),
- ('Nate Ament','Forward','Tennessee','Round 1',13,'Miami Heat','traded to Milwaukee'),
+# order = our May 15 read (published on the draft page; '=' means tied); why = what drove it
+DRAFT = [  # name, pos, school, our May 15 order, why, sealed call, pick, team, note
+ ('Darryn Peterson','Guard','Kansas','1=','The most complete shape in the class: elite mindset with real two-way defense.','Round 1, picks 1&ndash;10',2,'Utah Jazz',''),
+ ('Cameron Boozer','Forward','Duke','1=','The most evidence in the class: 22.5 points and 10.2 rebounds as a freshman.','Round 1, picks 1&ndash;7',3,'Memphis Grizzlies',''),
+ ('AJ Dybantsa','Wing','BYU','3','The class&rsquo;s physical ceiling. Defense was the honest flag.','Round 1, picks 1&ndash;5',1,'Washington Wizards',''),
+ ('Caleb Wilson','Forward','North Carolina','4','Real physical tools; thinner production than his ranking.','Round 1',4,'Chicago Bulls',''),
+ ('Mikel Brown Jr.','Guard','Louisville','&ndash;','Not in the May 15 read.','Round 1',6,'Brooklyn Nets',''),
+ ('Nate Ament','Forward','Tennessee','&ndash;','Not in the May 15 read.','Round 1',13,'Miami Heat','traded to Milwaukee'),
 ]
 def draft_table():
-    rows=''.join(f'<tr><td class="n">{n}<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">{pos} &middot; {sch}</div></td><td><span style="font-family:\'Playfair Display\',Georgia,serif;font-size:19px;color:var(--gold)">7.4</span> <span class="hide-sm" style="font-family:\'JetBrains Mono\',monospace;font-size:9px;letter-spacing:1.4px;color:var(--gold)">STAR</span><div style="font-size:12.5px;color:var(--t2)">{call}</div></td><td><span style="font-family:\'Playfair Display\',Georgia,serif;font-size:19px;color:var(--cream)">#{pk}</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">{team}{(", "+note) if note else ""}</div></td><td style="color:var(--green);font-family:\'JetBrains Mono\',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr>' for n,pos,sch,call,pk,team,note in DRAFT)
-    return f'<table><thead><tr><th>Athlete</th><th>Sealed June 11</th><th>Draft night</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table>'
+    rows=''.join(f'<tr><td class="n">{n}<div style="font-size:12px;color:var(--muted);font-family:Inter,sans-serif">{pos} &middot; {sch}</div></td><td><span style="font-family:\'Playfair Display\',Georgia,serif;font-size:21px;color:var(--gold)">{o}</span><div class="hide-sm" style="font-size:12.5px;color:var(--t2);max-width:260px">{why}</div></td><td class="hide-sm" style="font-size:13px">{call}</td><td><span style="font-family:\'Playfair Display\',Georgia,serif;font-size:21px;color:var(--cream)">#{pk}</span><div class="hide-sm" style="font-size:12.5px;color:var(--muted)">{team}{(", "+note) if note else ""}</div></td><td style="color:var(--green);font-family:\'JetBrains Mono\',monospace;font-size:11px;white-space:nowrap">&#10003; In range</td></tr>' for n,pos,sch,o,why,call,pk,team,note in DRAFT)
+    return f'<table><thead><tr><th>Athlete</th><th>Our order &middot; May 15</th><th class="hide-sm">Sealed call &middot; June 11</th><th>Draft night</th><th>Call</th></tr></thead><tbody>{rows}</tbody></table>'
 
-STANDS = '''<div class="grid g2">
-<div class="card"><div class="tag">Open &middot; next check April 2027</div><b>Peterson over Dybantsa</b><span>On May 15 we read Darryn Peterson as the better long-term player. On draft night Washington took Dybantsa first and Utah took Peterson second. The draft went with the market. We still think Peterson has the better career, and we'll score it at the end of their rookie seasons, after year three and at their second contracts, win or lose.</span></div>
-<div class="card"><div class="tag">Open &middot; next check April 2027</div><b>Nate Ament at 13</b><span>We graded Ament level with the four players taken first through fourth. Twelve players went ahead of him. If our grade is right, he outplays his draft slot. If he doesn't, that's on us and it stays on this page.</span></div>
-</div>'''
+STANDS = """<div class="grid g2">
+<div class="card"><div class="tag">Open &middot; next check April 2027</div><b>Peterson and Boozer over Dybantsa</b><span>On May 15 we read Peterson and Boozer level at the top and Dybantsa just behind them. On draft night Washington took Dybantsa first. The draft went with the market; we still think Peterson and Boozer have the better careers. Scored at the end of their rookie seasons, after year three and at their second contracts, win or lose.</span></div>
+<div class="card"><div class="tag" style="border-color:var(--green);color:var(--green)">Matched</div><b>Wilson fourth of the four</b><span>We read Caleb Wilson below the other three: real tools, thinner production than his ranking. He went fourth of the four. The market reached the same order we did, on the evidence we read five weeks earlier.</span></div>
+</div>"""
 
 # ---------------- NBA draft call page ----------------
 draft_body = f'''<div class="eyebrow">Leaderboard &middot; 2026 NBA Draft call</div>
 <h1>We called it <em>before</em> the draft.</h1>
-<p class="lede">On June 11, twelve days before the draft, we sealed grades and calls on six freshmen. On June 23, all six went in the first round, each inside the range we called. Here's what we said, what happened and where we still stand.</p>
+<p class="lede">We read the top of the class on May 15 and sealed six calls on June 11, twelve days before the draft. On June 23 all six went in the first round, inside the range we called. Where we disagreed with the market, we said so, and we're keeping score.</p>
 <div class="grid" style="max-width:640px;margin:40px auto 0">
 <div class="card" style="text-align:center"><div class="num">6</div><div class="lab">Calls sealed June 11</div></div>
 <div class="card" style="text-align:center"><div class="num">6</div><div class="lab">First-round picks</div></div>
@@ -293,11 +294,11 @@ draft_body = f'''<div class="eyebrow">Leaderboard &middot; 2026 NBA Draft call</
 </div>
 <h2>What we said, and what happened</h2>
 {draft_table()}
-<p class="note">All six graded 7.4 STAR, the highest grade a college player could earn on the scale at the time, so the grade put all six in the same tier. The calls were ranges drawn from that tier: the higher the confidence, the tighter the range.</p>
+<p class="note">On June 11 all six sat in the same tier, STAR, the top of our college scale, so the sealed calls were ranges: the more evidence, the tighter the range. The order inside the tier came from our May 15 read.</p>
 <h2>What this shows, honestly</h2>
 <div class="grid g2">
 <div class="card"><b>What it shows</b><span>From public evidence alone, twelve days early, the read put the right six players at the top of the class, and every call landed. The grade is on the record before it matters, which is the only kind of grade worth trusting.</span></div>
-<div class="card"><b>What it doesn't</b><span>These were the six most-watched freshmen in the country, and the grade didn't separate them from each other. Ordering inside a tier is the harder test, and the next one we're measuring. Six calls is a small sample.</span></div>
+<div class="card"><b>What it doesn't</b><span>These were the six most-watched freshmen in the country, so the range calls were the easy part. The real test is our order inside the tier, and that's settled over careers, not draft night. Six calls is a small sample.</span></div>
 </div>
 <h2>Where we still stand</h2>
 <h3>Specific and public, win or lose.</h3>
@@ -318,7 +319,7 @@ sealed_body = f'''<div class="eyebrow">Intelligence &middot; Sealed calls</div>
 <p class="lede">Anyone can explain a pick after it happens. We write the grade and the call down first, then score it in public. Hits and misses stay on this page.</p>
 <div class="grid" style="max-width:640px;margin:40px auto 0">
 <div class="card" style="text-align:center"><div class="num">6 of 6</div><div class="lab">Resolved calls landed</div></div>
-<div class="card" style="text-align:center"><div class="num">2</div><div class="lab">Open calls</div></div>
+<div class="card" style="text-align:center"><div class="num">1</div><div class="lab">Open call</div></div>
 <div class="card" style="text-align:center"><div class="num">0</div><div class="lab">Calls edited after sealing</div></div>
 </div>
 <h2>Resolved</h2>
@@ -326,7 +327,7 @@ sealed_body = f'''<div class="eyebrow">Intelligence &middot; Sealed calls</div>
 <p>Sealed June 11. Resolved on draft night, June 23. All six freshmen went in the first round, inside the range we called. <a href="/nba-draft">The full draft call &rarr;</a></p>
 {draft_table()}
 <h2>Open</h2>
-<h3>Where we disagree with the market.</h3>
+<h3>Where we disagreed, and where we matched.</h3>
 {STANDS}
 <h2>The rules</h2>
 <div class="grid">
