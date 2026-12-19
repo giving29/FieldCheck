@@ -1,3 +1,4 @@
+// FCBase122 . BASKETBALL SHOOTING: guards/wings TALENT weighs FT%, 3P% + volume, TS% (rookie-year learning, Dec 18); production depth kept Dec18
 // FCBase121 . STAGE C: release d1/college cap for curated apex-facet athletes (facet-avg>=8.0 = phenom-equiv) Jun14
 // FCBase120 . STAGE B: composite DERIVES from GOAT-anchored 8 facets (compress) + retry-on-thin; universal+deterministic Jun14
 // FCBase119 . don't cache empty/partial syntheses (facets_filled>=6 to cache); rejects thin cached reads Jun14
@@ -3807,6 +3808,19 @@ GOAT → 6.8-7.3, NOT 7.8+. Be HARSH on the talent/physical/IQ facets — that i
     approach the GOAT on competitiveness/mental_strength (~8). SPREAD the facets accordingly.
 
   BASKETBALL GOAT: Michael Jordan 1996 (9.9). FOOTBALL: Brady/Rice/Mahomes-peak. BASEBALL: Trout/Bonds-peak.
+
+  BASKETBALL SHOOTING (FCBase122 · guards and wings · TALENT facet):
+    Shooting is the skill that carries to the next level least reliably and matters most for guards and wings.
+    When scoring TALENT for a guard or wing, weigh explicitly:
+      - Free-throw % — the best early indicator that shooting will translate. Below 75% is a real flag; 85%+ is a real plus.
+      - 3-point % AND 3-point volume (attempts per game). A low-volume high % proves less than a high-volume solid %.
+      - Scoring efficiency (true shooting % if available) over raw points per game.
+    A high-volume scorer with free-throw % under 75% and under 33% from three does NOT reach the top of the talent band,
+    whatever the physical tools. For bigs, use free-throw % only as a touch indicator. State the FT% and 3P% you used in
+    the talent reasoning; if they are not in the evidence, say so and keep the talent score conservative.
+  BASKETBALL PRODUCTION DEPTH (FCBase122 · keep): a full season of efficient production with winning impact is the
+    strongest evidence there is (it called Boozer). Two-way impact (steals, blocks, on-ball defense) counts toward
+    MENTAL IQ and COMPETITIVENESS for guards. Do not lower a grade for a weak team record.
 
   MANDATORY SPREAD: your 8 facets MUST span at least 1.5 points (lowest to highest). Explicitly
   identify the athlete's WEAKEST facet vs the GOAT (where the gap is largest — usually raw talent or

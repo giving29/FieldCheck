@@ -79,3 +79,11 @@ FieldCheck has TWO environments. Nothing goes to prod without explicit agreement
 **THE BURNED-IN LESSON (the original sin, June 15):** during the redirect disaster, prod's redirects were recovered from git but the DEV site (which had ~600 files) was left broken at 404. NEVER recover/fix one environment and leave the other broken. When touching redirects/config/recovery, ALWAYS check and fix BOTH dev and prod. A fix that leaves an environment broken is not a fix.
 
 **PROMOTION GATE:** promoting dev→prod (site or worker) runs the full verify gate (nav-by-title for sites, athlete-spread for worker) on the TARGET, and freezes first. Both environments end in a known-good state or the promotion rolls back.
+
+## Tenet 66 - SEAL THE WHOLE FIELD, NOT THE FAMOUS NAMES (Dec 18 2026, Sridhar)
+Sealed calls cover the whole field the market is about to judge, not just the consensus names.
+For a draft: grade and seal EVERY first-round projection (30+), with our order inside each tier, before the event.
+Lesson: the 2026 batch sealed six famous freshmen; the rookie class leader at the quarter mark (Darius Acuff Jr., pick 7)
+and another top rookie (Yaxel Lendeborg, pick 11) were never read. Finding the player the market undervalued IS the product.
+Rookie-year learning that went to the engine (FCBase122, dev first): basketball guards/wings TALENT weighs FT%, 3P% + volume, TS%.
+What held (keep): production depth (Boozer), two-way impact (Peterson). Sealed calls are never edited.
