@@ -17,6 +17,7 @@ netlify deploy --dir dist --functions netlify/functions --alias fieldcheck-dev -
 fi
 
 echo "== Gate: every nav route must resolve to its own page, not the home title =="
+set +eo pipefail  # checks below must run to the end and report, never die midway
 HOME_T=$(curl -s "$DEV/" | grep -o '<title>[^<]*' | head -1)
 FAIL=0
 for r in /verdict /players /coaches /franchises /methodology /login /lovb /lovb-vs-mlv /leaderboard \

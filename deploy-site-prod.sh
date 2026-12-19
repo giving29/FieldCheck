@@ -7,6 +7,7 @@ read -r -p "Deploy branch $(git rev-parse --abbrev-ref HEAD) to PROD? Type PROD 
 bash build-public.sh
 netlify deploy --prod --dir dist --functions netlify/functions --site "$SITE"
 FAIL=0
+set +eo pipefail  # checks below must run to the end and report, never die midway
 HOME_T=$(curl -s "$PROD/" | grep -o '<title>[^<]*' | head -1)
 for p in /worker.js /fieldcheck-worker.js /freezes/ /_private/strategist.html /CLAUDE_TENETS.md /LOVB_KEVIN_PARTNERSHIP.md /.dev.vars /source-dashboard.html /gp-deal-x8k3m1.html /moat.html /fieldcheck-friday-battlecard.html /fieldcheck-roadmap.html; do
   B=$(curl -s "$PROD$p" | head -c 4000 || true); T=$(printf "%s" "$B" | grep -o '<title>[^<]*' | head -1)
