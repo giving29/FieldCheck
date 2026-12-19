@@ -1176,7 +1176,7 @@ function renderPathway(d) {
       <div class="bp-commitment-buttons">
         <button class="btn btn-primary" onclick="restart()">NEW PATHWAY</button>
         <button class="btn btn-secondary" onclick="sharePathway()">SHARE</button>
-        ${d.athlete.slug ? `<a class="btn btn-secondary" href="/verdict/${d.athlete.slug}">FULL VERDICT</a>` : ''}
+        ${d.athlete.slug ? `<a class="btn btn-secondary" href="/verdict?q=${encodeURIComponent(d.athlete.name||d.athlete.slug)}">FULL VERDICT</a>` : ''}
       </div>
       <div class="bp-signature">SIGNED · ${d.signature.methodology} · ${d.signature.signed_at.slice(0, 19).replace('T', ' ')}</div>
     </div>
