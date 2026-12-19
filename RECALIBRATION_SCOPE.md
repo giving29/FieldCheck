@@ -43,3 +43,45 @@ Recalibrate the grading engine (worker.js on `lab`) from the OLD bounded model
 ## NOTE
 This is the single highest-leverage remaining FieldCheck work — it's what makes the
 uncapped model REAL (not just canon + copy). But it's a focused lab session. Do it fresh.
+
+---
+
+## UPDATE · Dec 18 2026 — the re-grade, scoped (STATUS: PARKED, stay put; nothing below is running)
+
+### Decision 0 (Sridhar, before any re-grade): which scale is canon?
+Our own docs disagree, and the site and the engine follow different ones:
+- FIELDCHECK_SCALE_MODEL_V2.md (Jul 2026, marked CANON): uncapped, UTR-style, no 10 ceiling.
+- DECISIONS.md ladder (Jun 13) and the live site (/methodology, /scale, since Aug): 0-10, the GOATs at 9, 10 stays open,
+  best HS about 4, 5-6 real college track, 7+ Hall of Fame trajectory.
+- The engine prompt anchors: Jordan 1996 9.9, Duncan 9.6-9.7, Curry 9.0-9.3, D1 All-American cap 7.4, HS #1 5.3.
+Pick one. Everything below re-derives from it. (Site copy today = the Jun 13 ladder.)
+
+### What we found (Dec 18, engine run locally on all 64 curated marquees, verdict-instant)
+- 56 of 64 return exactly 7.4: every curated football, baseball and women's-basketball player and nearly all
+  men's basketball. The D1 cap is doing all the work; the curated data pins everyone to it.
+  Caden Durham (LSU RB) reads the same as Jeremiah Smith. Doctrine bands say D1 starter 5.8-6.2, conference POY 6.6-7.0,
+  All-American 7.0-7.4.
+- Above 9 for non-GOATs (Tenet 57): Cooper Flagg 9.3, Jordan Larson 9.3, Kelsey Robinson-Cook 9.2, Jordan Thompson 9.2.
+- Facets above 9 on college players (e.g. Jeremiah Smith physical 9.5, production 9.3) while the composite is 7.4.
+- Stale identity data: Dybantsa "BYU freshman", Smith "sophomore", Flagg "NBA-bound".
+- The site board and the verdict page's embedded corpus were rescaled to the Jun 13 ladder (GOAT per sport = 9.0) on
+  Dec 18 so the site is internally consistent. Search results (engine) are not yet.
+
+### Rookie-year learning (2026 draft class, ~quarter season; sealed calls unchanged)
+- Held: production depth (Boozer leads rookies in advanced metrics), two-way impact (Peterson).
+- Missed: coverage (Acuff, pick 7, and Lendeborg, pick 11, lead the class; never read) -> Tenet 66.
+- Missed: shooting under-weighted for guards/wings (Dybantsa 28% 3P / 72% FT; Peterson ~36% 3P)
+  -> FCBase122 on branch engine/shooting-v1: basketball guards/wings TALENT weighs FT%, 3P% + volume, TS%.
+  Verified: all 64 curated composites unchanged by it. Live A/B: engine-shooting-dev-test.sh (dev worker only).
+- Next scored checkpoint: April 2027 (end of rookie season). Publish hits and misses together.
+
+### The re-grade, in order (dev worker only; Tenets 54, 60, 65)
+1. Settle Decision 0. Write the anchor set (about 10 cross-sport GOATs + where they land) into DECISIONS.md.
+2. Align the engine prompt anchors to it (Jordan, Duncan, Curry, Flagg lines) and enforce Tenet 57 in code, not just prompt.
+3. Re-grade the 64 curated college marquees from evidence into the doctrine bands (awards + production + role),
+   instead of all sitting on the cap. Refresh stale identity data (draft picks, class year, current team).
+4. Re-grade the legends/pros list the board uses, so the board is generated from the engine (one source of numbers).
+5. Gates before any promote: anchor set within 0.2; spread test (target moves, others hold, HS capped and varied);
+   no position inversions; 8+ stays rare; college median stays low; sealed calls untouched.
+6. Regenerate the leaderboard, hero, verdict corpus and sport pages from the engine output (tools/pages/build_pages.py).
+7. Promote dev -> prod worker only on Sridhar's say-so.
