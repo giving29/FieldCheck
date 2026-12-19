@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FieldCheck IQ · The Honest Read on Every Athlete</title>
+<meta name="description" content="See the player before the world does. An AI-native engine that grades every athlete, in every sport, against the greatest to ever play. Free forever.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FieldCheck IQ">
+<meta property="og:title" content="FieldCheck IQ · The Honest Read on Every Athlete">
+<meta property="og:description" content="See the player before the world does. An AI-native engine that grades every athlete, in every sport, against the greatest to ever play. Free forever.">
+<meta property="og:url" content="https://fieldcheck-app.netlify.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FieldCheck IQ · The Honest Read on Every Athlete">
+<meta name="twitter:description" content="See the player before the world does. An AI-native engine that grades every athlete, in every sport, against the greatest to ever play. Free forever.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Anton&display=swap" rel="stylesheet">
@@ -352,6 +361,11 @@ body::before{
     #ephero .nav-side{gap:14px}
     #ephero .verdict{flex-direction:column;gap:14px}
     #ephero .vz-meta{text-align:center}
+  }
+  @media (max-width:480px){
+    #ephero nav a{font-size:10px;letter-spacing:1.4px;white-space:nowrap}
+    #ephero .nav-side{gap:12px}
+    #ephero .nav-side.right a:nth-child(2),#ephero .nav-side.right a:nth-child(3),#ephero .nav-side.right a:nth-child(4){display:none}
   }
 </style>
 </head>
